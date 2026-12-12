@@ -1,0 +1,12 @@
+/*
+ * Tailwind CSS v4 entry point.
+ *
+ * We load Tailwind's theme + utilities but intentionally skip Preflight, because
+ * Study Compass already has its own reset/design system in base.css. This keeps
+ * every existing screen unchanged while making Tailwind utility classes
+ * available for new components.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
