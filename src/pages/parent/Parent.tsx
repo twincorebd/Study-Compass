@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { useStore } from "../../state/store";
 import {
   PageHeader, Card, Button, Badge, StatTile, ProgressBar, BarChart, EmptyState, Toggle, Callout,
 } from "../../components/ui";
 import { Icon } from "../../components/Icon";
+import { BrowserAlerts } from "../../components/BrowserAlerts";
 import { navigate } from "../../app/router";
 import { gradePreset } from "../../lib/grade";
 import {
@@ -14,9 +14,6 @@ import {
 } from "../../lib/date";
 import { subjectIcon } from "../../lib/subjects";
 import { reminderFireAt } from "../../lib/date";
-import {
-  notificationPermission, requestNotificationPermission, type PermissionState,
-} from "../../lib/notifications";
 import type { Grade } from "../../types";
 
 function useParentData() {
@@ -37,6 +34,7 @@ function useParentData() {
 export function ParentOverview() {
   const { parent, linked, work, attempts, homework, homeworkDone, tests, state } = useParentData();
   if (!parent || !linked) return null;
+  const child = linked.firstName;
   const grade = (linked.grade ?? 7) as Grade;
   const preset = gradePreset(grade);
   const cards = parent.settings.homeCards;
@@ -79,7 +77,7 @@ export function ParentOverview() {
       <div className="parent-top-grid">
         <Card
           title="Upcoming tests"
-          subtitle="Tests and deadlines Ava is tracking."
+          subtitle={`Tests and deadlines ${child} is tracking.`}
           action={<Button size="sm" variant="ghost" iconAfter="arrow-right" onClick={() => navigate("/parent/progress")}>See progress</Button>}
         >
           {tests.length ? (
@@ -174,7 +172,7 @@ export function ParentOverview() {
       </div>
 
       <div className="parent-bottom-grid">
-        <Card title="Completed recently" subtitle="Work finished by Ava.">
+        <Card title="Completed recently" subtitle={`Work finished by ${child}.`}>
           {recentCompleted.length ? (
             <ul className="completed-list">
               {recentCompleted.map((item) => (
@@ -331,29 +329,13 @@ export function ParentProgress() {
 
 export function ParentReminders() {
   const { parent, linked, tests, state } = useParentData();
-  const { updateSettings, toast } = useStore();
-  const [permission, setPermission] = useState<PermissionState>(() => notificationPermission());
+  const { updateSettings } = useStore();
   if (!parent || !linked) return null;
+  const child = linked.firstName;
 
   const notifications = parent.settings.notifications;
   const setNotification = (key: keyof typeof notifications, value: boolean) => {
     updateSettings({ notifications: { ...notifications, [key]: value } });
-  };
-
-  const enableBrowser = async () => {
-    if (notifications.browser) {
-      setNotification("browser", false);
-      toast("Browser notifications turned off.");
-      return;
-    }
-    const result = await requestNotificationPermission();
-    setPermission(result);
-    if (result === "granted") {
-      setNotification("browser", true);
-      toast("Browser notifications enabled", "success");
-    } else {
-      toast("Browser notifications were not enabled. In-app preferences still save.", "warn");
-    }
   };
 
   const linkedReminders = state.reminders.filter((r) => r.profileId === linked.id);
@@ -367,18 +349,18 @@ export function ParentReminders() {
       <PageHeader
         eyebrow="Family reminders"
         title="Reminders"
-        subtitle="Choose the updates you want about Ava's learning. These preferences belong to your parent profile."
+        subtitle={`Choose the updates you want about ${child}'s learning. These preferences belong to your parent profile.`}
         actions={<Button variant="secondary" icon="settings" onClick={() => navigate("/parent/settings")}>Notification settings</Button>}
       />
 
       <div className="parent-reminder-grid">
-        <Card title="What would you like to receive?" subtitle="Saved separately from Ava's preferences.">
+        <Card title="What would you like to receive?" subtitle={`Saved separately from ${child}'s preferences.`}>
           <div className="settings-stack">
             <Toggle
               checked={notifications.tests}
               onChange={(value) => setNotification("tests", value)}
               label="Upcoming tests (2 days before)"
-              description="A nudge when Ava has a test in the next two days."
+              description={`A nudge when ${child} has a test in the next two days.`}
             />
             <Toggle
               checked={notifications.plan}
@@ -398,36 +380,11 @@ export function ParentReminders() {
               label="Progress updates"
               description="Occasional updates when a subject needs attention."
             />
-            <div className="permission-box">
-              <div className="permission-copy">
-                <span className={`permission-dot ${notifications.browser ? "is-on" : ""}`} />
-                <div>
-                  <strong>Browser notifications</strong>
-                  <p>
-                    {permission === "granted"
-                      ? "Allowed. Alerts can fire while Study Compass is open in a tab."
-                      : permission === "denied"
-                        ? "Blocked in your browser settings. In-app messages still work."
-                        : permission === "unsupported"
-                          ? "Not supported in this browser. In-app messages still work."
-                          : "Enable to let your browser ask permission."}
-                  </p>
-                </div>
-              </div>
-              <Button
-                size="sm"
-                variant={notifications.browser ? "secondary" : "primary"}
-                icon="bell"
-                onClick={enableBrowser}
-                disabled={permission === "unsupported"}
-              >
-                {notifications.browser ? "Turn off" : "Enable"}
-              </Button>
-            </div>
+            <BrowserAlerts />
           </div>
         </Card>
 
-        <Card title="Ava's upcoming tests" subtitle="Reminders set by your child are shown here for context.">
+        <Card title={`${child}'s upcoming tests`} subtitle="Reminders set by your child are shown here for context.">
           {tests.length ? (
             <ul className="parent-reminder-tests">
               {tests.map((test) => {
@@ -458,19 +415,19 @@ export function ParentReminders() {
                         })}
                       </ul>
                     ) : (
-                      <p className="reminder-empty">No reminders set. Ava can add them in Test Reminders.</p>
+                      <p className="reminder-empty">No reminders set. {child} can add them in Test Reminders.</p>
                     )}
                   </li>
                 );
               })}
             </ul>
           ) : (
-            <EmptyState icon="bell" title="No upcoming tests" body="Tests appear here with any reminders Ava has scheduled." />
+            <EmptyState icon="bell" title="No upcoming tests" body={`Tests appear here with any reminders ${child} has scheduled.`} />
           )}
         </Card>
       </div>
 
-      <Card title="Family reminder history" subtitle="Reminders that have fired for Ava's tests.">
+      <Card title="Family reminder history" subtitle={`Reminders that have fired for ${child}'s tests.`}>
         {history.length ? (
           <ul className="history-list">
             {history.map((entry) => (

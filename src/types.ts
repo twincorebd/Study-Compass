@@ -9,6 +9,31 @@ export type WorkKind = "homework" | "revision" | "test";
 export type QuizMode = "practice" | "pop" | "hard" | "assistant" | "global";
 export type PopFrequency = "rare" | "normal" | "often";
 
+export type BackgroundPreset =
+  | "plain"
+  | "aurora" | "sunset" | "ocean" | "meadow" | "glow"
+  | "dots" | "grid" | "notebook" | "waves" | "confetti"
+  | "mountains" | "stars" | "bokeh" | "hills"
+  | "flow" | "bubbles" | "drift"
+  | "northern" | "rain" | "snow" | "fireflies" | "twinkle" | "tide" | "lava";
+
+export interface BackgroundSetting {
+  kind: "preset" | "color" | "gradient" | "image";
+  preset: BackgroundPreset;
+  /** Custom solid colour, #rrggbb. */
+  color: string;
+  /** Custom gradient colours, #rrggbb, and its angle in degrees. */
+  from: string;
+  to: string;
+  angle: number;
+  /** 0–0.85: how much of the page colour is laid over the background, so text stays easy to read. */
+  veil: number;
+  /** Photo blur in px, 0–12. */
+  blur: number;
+  /** Changes whenever a new photo is saved (the photo itself is stored outside AppState). */
+  imageId?: string;
+}
+
 export interface Settings {
   theme: ThemeMode;
   accent: AccentId;
@@ -31,6 +56,7 @@ export interface Settings {
   };
   hardMode?: boolean;
   dailyGoal?: number;
+  background?: BackgroundSetting;
 }
 
 export interface Profile {
@@ -229,10 +255,33 @@ export interface GlobalChallenge {
   entries: ChallengeEntry[];
 }
 
+/** Salted password hash for an account made on the sign-up page (never the password itself). */
+export interface Credential {
+  salt: string;
+  hash: string;
+  iterations: number;
+}
+
+export interface NewAccount {
+  role: Role;
+  name: string;
+  email: string;
+  grade?: Grade;
+  /** Parents link to their child's existing student account by email. */
+  childEmail?: string;
+  credential: Credential;
+  /** Hash of the one-time code that can reset a forgotten password. */
+  recovery: Credential;
+}
+
 export interface AppState {
   version: number;
   activeProfileId: string | null;
   profiles: Record<string, Profile>;
+  /** Password hashes keyed by profile id. Demo profiles have none and use the demo password. */
+  credentials: Record<string, Credential>;
+  /** Recovery-code hashes keyed by profile id, for "Forgot password?". */
+  recovery: Record<string, Credential>;
   subjects: Subject[];
   work: WorkItem[];
   reminders: Reminder[];

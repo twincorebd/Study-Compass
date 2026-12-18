@@ -16,6 +16,8 @@ import type {
   Deck,
   Flashcard,
   Grade,
+  Credential,
+  NewAccount,
   PersonalNote,
   Profile,
   QuizAttempt,
@@ -30,6 +32,8 @@ import type {
 import { createSeedState, STATE_VERSION, settingsForRole } from "../data/seed";
 import { toDayKey, uid } from "../lib/date";
 import { POINT_VALUES, quizKey } from "../lib/scoring";
+import { playSound, playSoundIfQuiet } from "../lib/sound";
+import { removeAllBackgroundImages } from "../lib/background";
 
 const STORAGE_KEY = "study-compass:v1";
 
@@ -132,6 +136,12 @@ function loadState(): AppState {
       profiles,
       work,
       personalNotes: Array.isArray(parsed.personalNotes) ? parsed.personalNotes : [],
+      credentials: Object.fromEntries(
+        Object.entries(parsed.credentials ?? {}).filter(([id]) => Boolean(profiles[id])),
+      ),
+      recovery: Object.fromEntries(
+        Object.entries(parsed.recovery ?? {}).filter(([id]) => Boolean(profiles[id])),
+      ),
       challenges: refreshChallenges(parsed.challenges, createSeedState().challenges),
       pointsLog: Array.isArray(parsed.pointsLog) ? parsed.pointsLog : createSeedState().pointsLog,
     };
@@ -155,6 +165,10 @@ interface StoreValue {
   dismissToast: (id: string) => void;
   signIn: (profileId: string) => void;
   signOut: () => void;
+  /** Creates a student or parent profile from the sign-up page. Returns an error message on failure. */
+  createAccount: (input: NewAccount) => { ok: true; profileId: string } | { ok: false; error: string };
+  /** Replaces an account's password hash and/or recovery-code hash (reset, change, or a parent's reset). */
+  setCredentials: (profileId: string, update: { credential?: Credential; recovery?: Credential }) => void;
   claimDailyCheckIn: () => void;
   updateProfile: (patch: Partial<Profile>) => void;
   updateSettings: (patch: Partial<Settings>) => void;
@@ -209,6 +223,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
   const toast = useCallback((message: string, tone: Toast["tone"] = "info") => {
+    playSoundIfQuiet(tone === "warn" ? "warn" : tone === "success" ? "success" : "pop");
     const id = uid("toast");
     setToasts((prev) => [...prev, { id, message, tone }]);
     const timer = window.setTimeout(() => {
@@ -251,6 +266,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const updateSettings = useCallback(
     (patch: Partial<Settings>) => {
       if (!activeProfile) return;
+      if (patch.theme) {
+        const dark = patch.theme === "dark" || (patch.theme === "system" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+        playSound(dark ? "themeDark" : "themeLight");
+      }
+      if (patch.accent) playSound("accent");
       patchProfile(activeProfile.id, (profile) => ({
         ...profile,
         settings: {
@@ -269,17 +289,70 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetSettings = useCallback(() => {
     if (!activeProfile) return;
+    playSound("reset");
     patchProfile(activeProfile.id, (profile) => ({ ...profile, settings: settingsForRole(profile.role) }));
     toast("Settings reset to defaults", "success");
   }, [activeProfile, patchProfile, toast]);
 
   const signIn = useCallback((profileId: string) => {
+    playSound("login");
     setState((prev) => ({ ...prev, activeProfileId: profileId }));
   }, []);
 
   const signOut = useCallback(() => {
+    playSound("logout");
     setState((prev) => ({ ...prev, activeProfileId: null }));
   }, []);
+
+  const createAccount = useCallback(
+    (input: NewAccount): { ok: true; profileId: string } | { ok: false; error: string } => {
+      const email = input.email.trim().toLowerCase();
+      const name = input.name.trim().replace(/\s+/g, " ");
+      const profiles = Object.values(state.profiles);
+      if (profiles.some((p) => p.email.toLowerCase() === email)) {
+        return { ok: false, error: "An account with that email already exists. Log in instead." };
+      }
+      let child: Profile | undefined;
+      if (input.role === "parent") {
+        const childEmail = (input.childEmail ?? "").trim().toLowerCase();
+        child = profiles.find((p) => p.role === "student" && p.email.toLowerCase() === childEmail);
+        if (!child) return { ok: false, error: "We couldn't find a student account with your child's email." };
+      }
+      const words = name.split(" ");
+      const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+      const profile: Profile = {
+        id: uid(input.role === "student" ? "stu" : "par"),
+        role: input.role,
+        name,
+        firstName: words[0],
+        initials,
+        email,
+        tagline: input.role === "student" ? `Grade ${input.grade ?? 7} · Study Compass` : `Parent of ${child!.firstName}`,
+        settings: settingsForRole(input.role),
+        ...(input.role === "student" ? { grade: input.grade ?? 7 } : { linkedStudentId: child!.id }),
+      };
+      setState((prev) => ({
+        ...prev,
+        profiles: { ...prev.profiles, [profile.id]: profile },
+        credentials: { ...prev.credentials, [profile.id]: input.credential },
+        recovery: { ...prev.recovery, [profile.id]: input.recovery },
+      }));
+      playSound("signup");
+      return { ok: true, profileId: profile.id };
+    },
+    [state.profiles],
+  );
+
+  const setCredentials = useCallback(
+    (profileId: string, update: { credential?: Credential; recovery?: Credential }) => {
+      setState((prev) => ({
+        ...prev,
+        credentials: update.credential ? { ...prev.credentials, [profileId]: update.credential } : prev.credentials,
+        recovery: update.recovery ? { ...prev.recovery, [profileId]: update.recovery } : prev.recovery,
+      }));
+    },
+    [],
+  );
 
   const claimDailyCheckIn = useCallback(() => {
     if (!activeProfile || activeProfile.role !== "student") return;
@@ -289,6 +362,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         (entry) => entry.studentId === activeProfile.id && entry.date === today,
       );
       if (existing?.checkIn) return prev;
+      playSound("coin");
       if (existing) {
         return {
           ...prev,
@@ -339,6 +413,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const setGrade = useCallback(
     (grade: Grade) => {
       if (!activeProfile) return;
+      playSound("gradeChange");
       patchProfile(activeProfile.id, (profile) => ({ ...profile, grade }));
       toast(`Switched to Grade ${grade}. Your work and progress are still here.`, "success");
     },
@@ -349,6 +424,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addSubject = useCallback(
     (input: { name: string; icon: SubjectIcon; color: Subject["color"] }) => {
       if (!activeProfile) return;
+      playSound("addSubject");
       const subject: Subject = {
         id: uid("subject"),
         studentId: activeProfile.id,
@@ -371,6 +447,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteSubject = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({
       ...prev,
       subjects: prev.subjects.filter((subject) => subject.id !== id),
@@ -384,6 +461,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   /* --------------------------------- work ---------------------------------- */
   const addWork = useCallback(
     (input: Omit<WorkItem, "id" | "createdAt" | "updatedAt" | "done" | "completedAt">) => {
+      playSound("addWork");
       const id = uid("work");
       const now = new Date().toISOString();
       const item: WorkItem = { ...input, id, done: false, createdAt: now, updatedAt: now };
@@ -420,6 +498,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const toggleWork = useCallback(
     (id: string, done?: boolean) => {
+      if (done !== undefined) playSound(done ? "complete" : "uncomplete");
       setState((prev) => {
         const item = prev.work.find((w) => w.id === id);
         if (!item) return prev;
@@ -463,6 +542,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const deleteWork = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({
       ...prev,
       work: prev.work.filter((item) => item.id !== id),
@@ -473,6 +553,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   /* ------------------------------- reminders -------------------------------- */
   const addReminder = useCallback((input: Omit<Reminder, "id" | "createdAt">) => {
+    playSound("addReminder");
     const reminder: Reminder = { ...input, id: uid("rem"), createdAt: new Date().toISOString() };
     setState((prev) => ({ ...prev, reminders: [...prev.reminders, reminder] }));
     toast("Reminder scheduled", "success");
@@ -486,6 +567,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteReminder = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({ ...prev, reminders: prev.reminders.filter((r) => r.id !== id) }));
   }, []);
 
@@ -582,6 +664,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addDeck = useCallback(
     (input: { subjectId: string; name: string; cards: Flashcard[] }) => {
       if (!activeProfile) return "";
+      playSound("addDeck");
       const id = uid("deck");
       const deck: Deck = {
         id,
@@ -608,11 +691,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteDeck = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({ ...prev, decks: prev.decks.filter((deck) => deck.id !== id) }));
     toast("Deck deleted");
   }, [toast]);
 
   const addCard = useCallback((deckId: string, card: Omit<Flashcard, "id" | "reviews" | "status">) => {
+    playSound("addCard");
     setState((prev) => ({
       ...prev,
       decks: prev.decks.map((deck) =>
@@ -643,6 +728,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteCard = useCallback((deckId: string, cardId: string) => {
+    playSound("trash");
     setState((prev) => ({
       ...prev,
       decks: prev.decks.map((deck) =>
@@ -684,6 +770,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   /* --------------------------------- grades --------------------------------- */
   const addAssessment = useCallback((input: Omit<Assessment, "id" | "studentId">) => {
     if (!activeProfile) return;
+    playSound("addAssessment");
     const assessment: Assessment = { ...input, id: uid("as"), studentId: activeProfile.id };
     setState((prev) => ({ ...prev, assessments: [...prev.assessments, assessment] }));
     toast("Assessment added", "success");
@@ -697,12 +784,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteAssessment = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({ ...prev, assessments: prev.assessments.filter((item) => item.id !== id) }));
   }, []);
 
   /* ----------------------------- personal notes ----------------------------- */
   const addPersonalNote = useCallback((input: { subjectId: string; title: string; body: string }) => {
     if (!activeProfile) return;
+    playSound("addNote");
     const now = new Date().toISOString();
     const note: PersonalNote = {
       id: uid("note"),
@@ -735,6 +824,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deletePersonalNote = useCallback((id: string) => {
+    playSound("trash");
     setState((prev) => ({ ...prev, personalNotes: prev.personalNotes.filter((note) => note.id !== id) }));
     toast("Note deleted");
   }, [toast]);
@@ -762,6 +852,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ],
         pointsLog: creditPoints(prev.pointsLog, activeProfile.id, POINT_VALUES.focus, "Focus session"),
       }));
+      playSound("chime");
       toast(`Focus session saved · ${input.minutes} min`, "success");
     },
     [activeProfile, toast],
@@ -782,6 +873,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const resetDemo = useCallback(() => {
+    playSound("rewind");
+    removeAllBackgroundImages();
     const fresh = createSeedState();
     setState(fresh);
     toast("Demo data reset", "success");
@@ -830,6 +923,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     addSession,
     addActivity,
     resetDemo,
+    createAccount,
+    setCredentials,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

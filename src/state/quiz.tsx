@@ -10,7 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import type { AnswerRecord, Grade, Question, QuizMode } from "../types";
 import {
-  correctAnswerText, isWritten, markAnswer, questionType, QUESTION_TYPE_LABEL, responseText, secondsFor, wordCount,
+  correctAnswerText, isWritten, markAnswer, mixTypes, questionType, QUESTION_TYPE_LABEL, responseText, secondsFor, wordCount,
   type Marking,
 } from "../lib/questions";
 import { QUESTIONS, questionsFor, SUBJECT_NAMES, topicsFor } from "../data/curriculum";
@@ -18,6 +18,7 @@ import { useStore } from "./store";
 import { gradePreset } from "../lib/grade";
 import { PASS_MARK, topicStats, weakTopics } from "../lib/scoring";
 import { Icon } from "../components/Icon";
+import { playSound } from "../lib/sound";
 import { Button, IconButton, ProgressBar } from "../components/ui";
 import { navigate } from "../app/router";
 
@@ -60,24 +61,6 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-const TYPE_ORDER = ["mcq", "blank", "short", "long"] as const;
-
-/**
- * Interleaves question types (multiple choice, fill in the blank, short, long)
- * so every quiz has a mix, keeping each type in its original order.
- */
-function mixTypes(list: Question[]): Question[] {
-  const groups = TYPE_ORDER.map((type) => list.filter((q) => questionType(q) === type));
-  const mixed: Question[] = [];
-  while (groups.some((group) => group.length)) {
-    for (const group of groups) {
-      const next = group.shift();
-      if (next) mixed.push(next);
-    }
-  }
-  return mixed;
-}
-
 function buildQuestions(config: QuizConfig, hardMode: boolean): Question[] {
   if (config.questionIds?.length) {
     return config.questionIds
@@ -92,15 +75,15 @@ function buildQuestions(config: QuizConfig, hardMode: boolean): Question[] {
   if (hardMode) {
     const hardFirst = (items: Question[]) =>
       [...items].sort((a, b) => (b.difficulty === "hard" ? 1 : 0) - (a.difficulty === "hard" ? 1 : 0));
-    return mixTypes([...hardFirst(primary), ...hardFirst(others)]).slice(0, Math.max(3, Math.min(target, 6)));
+    return mixTypes([...hardFirst(primary), ...hardFirst(others)].slice(0, Math.max(3, target)));
   }
 
-  const list = mixTypes(primary);
+  const list = [...primary];
   for (const question of others) {
     if (list.length >= target) break;
     list.push(question);
   }
-  return list.slice(0, Math.max(3, Math.min(target, list.length)));
+  return mixTypes(list.slice(0, Math.max(3, Math.min(target, list.length))));
 }
 
 /** Pop quizzes are about two minutes, so they skip long written answers. */
@@ -296,6 +279,9 @@ function PopPromptCard({
   onSnooze: () => void;
   onSkip: () => void;
 }) {
+  useEffect(() => {
+    playSound("popQuiz");
+  }, []);
   return createPortal(
     <div className="quiz-overlay quiz-overlay-pop" role="presentation">
       <div className="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-title">
@@ -360,11 +346,21 @@ function QuizRunner({ active, onClose }: { active: ActiveQuiz; onClose: () => vo
   }, [index, questionSeconds]);
 
   useEffect(() => {
+    playSound("quizStart");
+  }, []);
+
+  // A soft tick for each of the last five seconds.
+  useEffect(() => {
+    if (questionSeconds && !checked && !finished && timeLeft > 0 && timeLeft <= 5) playSound("tick");
+  }, [timeLeft, questionSeconds, checked, finished]);
+
+  useEffect(() => {
     if (!questionSeconds || checked || finished) return;
     const timer = window.setInterval(() => {
       setTimeLeft((value) => {
         if (value <= 1) {
           window.clearInterval(timer);
+          playSound("timeUp");
           window.setTimeout(() => checkAnswer(), 0);
           return 0;
         }
@@ -386,7 +382,10 @@ function QuizRunner({ active, onClose }: { active: ActiveQuiz; onClose: () => vo
       const typing = inTextArea || (target?.tagName === "INPUT" && (target as HTMLInputElement).type === "text");
       if (!checked && !written && !typing && ["1", "2", "3", "4"].includes(event.key)) {
         const choice = Number(event.key) - 1;
-        if (choice < (question.options?.length ?? 0)) setSelected(choice);
+        if (choice < (question.options?.length ?? 0)) {
+          playSound("select");
+          setSelected(choice);
+        }
       }
       if (!checked && event.key === "Enter" && canCheck) {
         // In a long answer, Enter makes a new line; Ctrl/⌘ + Enter checks it.
@@ -419,6 +418,7 @@ function QuizRunner({ active, onClose }: { active: ActiveQuiz; onClose: () => vo
           ...(result.possible ? { earned: result.earned, possible: result.possible } : {}),
         }
       : { questionId: question.id, topic: question.topic, chosen: chosenNow ?? -1, correct: result.correct };
+    playSound(result.correct ? "correct" : result.possible && result.earned ? "partial" : "wrong");
     setMarking(result);
     setAnswers((prev) => [...prev, record]);
     setChecked(true);
@@ -435,6 +435,7 @@ function QuizRunner({ active, onClose }: { active: ActiveQuiz; onClose: () => vo
     }
     const finalAnswers = answers;
     const finalScore = finalAnswers.filter((a) => a.correct).length;
+    playSound(config.challengeId ? "arena" : Math.round((finalScore / questions.length) * 100) >= PASS_MARK ? "fanfare" : "finish");
     setFinished(true);
     if (!saved.current && activeStudent) {
       saved.current = true;
@@ -556,7 +557,10 @@ function QuizRunner({ active, onClose }: { active: ActiveQuiz; onClose: () => vo
                         name={`question-${question.id}`}
                         value={optionIndex}
                         checked={isChosen}
-                        onChange={() => setSelected(optionIndex)}
+                        onChange={() => {
+                          playSound("select");
+                          setSelected(optionIndex);
+                        }}
                         disabled={checked}
                       />
                       <span className="quiz-letter">{String.fromCharCode(65 + optionIndex)}</span>

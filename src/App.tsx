@@ -3,6 +3,8 @@ import { useStore } from "./state/store";
 import { useQuiz } from "./state/quiz";
 import { Shell } from "./components/Shell";
 import { SignInPage } from "./pages/SignIn";
+import { SignUpPage } from "./pages/SignUp";
+import { ResetPasswordPage } from "./pages/ResetPassword";
 import { SettingsPage } from "./pages/Settings";
 import { StudentHome } from "./pages/student/Home";
 import { SubjectsPage, SubjectDetailPage } from "./pages/student/Subjects";
@@ -30,13 +32,20 @@ export default function App() {
 
   useEffect(() => {
     if (!activeProfile) return;
-    if (!window.location.hash || route.path === "/" || route.path === "/signin") {
+    if (!window.location.hash || route.path === "/" || route.path === "/signin" || route.path === "/signup" || (route.path === "/reset" && !route.query.get("token"))) {
       navigate(landingPath(activeProfile.role, activeProfile.settings.landing));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeProfile?.id]);
 
-  if (!activeProfile) return <SignInPage />;
+  // A reset link from the email opens even if someone is signed in on this browser.
+  if (route.path === "/reset" && route.query.get("token")) return <ResetPasswordPage />;
+
+  if (!activeProfile) {
+    if (route.path === "/signup") return <SignUpPage />;
+    if (route.path === "/reset") return <ResetPasswordPage />;
+    return <SignInPage />;
+  }
 
   let page = null;
   const [first, second] = route.segments;
@@ -53,7 +62,7 @@ export default function App() {
     else if (first === "grades") page = <GradeTrackerPage />;
     else if (first === "reminders") page = <RemindersPage />;
     else if (first === "settings") page = <SettingsPage />;
-    else if (first === "signin") page = <StudentHome />;
+    else if (first === "signin" || first === "signup" || first === "reset") page = <StudentHome />;
   } else {
     if (first !== "parent") page = <ParentOverview />;
     else if (second === "progress") page = <ParentProgress />;

@@ -7,6 +7,7 @@ import {
 import { Icon, type IconName } from "../../components/Icon";
 import { navigate, useRoute } from "../../app/router";
 import { gradePreset } from "../../lib/grade";
+import { playSound } from "../../lib/sound";
 import { notesFor, SUBJECT_NAMES, topicsFor } from "../../data/curriculum";
 import {
   askLiveAssistant, buildAiContext, HOW_IT_WORKS, liveAiDisclaimer, offlineAnswer, plainText, weaknessInsight,
@@ -104,6 +105,7 @@ export function AssistantPage() {
   async function askWith(text: string, nextMode: AssistantMode = mode, overrideSubjectId?: string) {
     const activeSubjectId = overrideSubjectId ?? subjectId;
     const finalText = text.trim() || `Help me understand ${SUBJECT_NAMES[activeSubjectId] ?? "this subject"}.`;
+    playSound("send");
     setAskedPulse(true);
     window.setTimeout(() => setAskedPulse(false), 700);
     setMode(nextMode);
@@ -117,6 +119,7 @@ export function AssistantPage() {
     // so a generic live answer would only duplicate them.
     if (nextMode === "flashcards") {
       setAiStatus("offline");
+      window.setTimeout(() => playSound("reply"), 250);
       return;
     }
 
@@ -128,6 +131,7 @@ export function AssistantPage() {
       mode: nextMode,
       context: buildAiContext({ grade, subjectId: activeSubjectId, attempts, question: finalText }),
     });
+    playSound("reply");
     if (live.ok && live.text) {
       setLiveText(live.text);
       setAiStatus("live");
@@ -449,7 +453,6 @@ export function AssistantPage() {
                       topic: insight.stat.topic,
                       grade,
                       mode: "practice",
-                      count: 3,
                     })
                   }
                 >
@@ -586,7 +589,7 @@ export function AssistantPage() {
                         <Button
                           size="sm"
                           icon="play"
-                          onClick={() => startQuiz({ subjectId: block.subjectId, topic: block.topic!, grade, mode: "practice", count: 3 })}
+                          onClick={() => startQuiz({ subjectId: block.subjectId, topic: block.topic!, grade, mode: "practice" })}
                         >
                           Start
                         </Button>

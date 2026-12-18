@@ -59,7 +59,11 @@ export type IconName =
   | "rocket"
   | "filter"
   | "mail"
-  | "keyboard";
+  | "keyboard"
+  | "music"
+  | "volume"
+  | "volume-x"
+  | "pause";
 
 const PATHS: Record<IconName, ReactNode> = {
   compass: (
@@ -316,6 +320,26 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12.5h.01M9 12.5h.01M12 12.5h.01M15 12.5h.01M18 12.5h.01M7 15.5h10" />
     </>
   ),
+  music: (
+    <>
+      <path d="M9 18V5.5l11-2V16" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+      <path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" />
+    </>
+  ),
+  "volume-x": (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
+    </>
+  ),
+  pause: <path d="M8 5.5v13M16 5.5v13" />,
 };
 
 export function Icon({

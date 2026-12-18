@@ -4,6 +4,8 @@ import { useReminderEngine } from "../state/reminders";
 import { GradeQuickSwitch } from "./GradeSwitch";
 import { Icon, type IconName } from "./Icon";
 import { Avatar, IconButton, ToastHost } from "./ui";
+import { SoundButton } from "./SoundControl";
+import { Backdrop } from "./Backdrop";
 import { navigate, roleHome, useRoute } from "../app/router";
 import { gradePreset } from "../lib/grade";
 import type { Role } from "../types";
@@ -96,6 +98,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`app-shell ${drawerOpen ? "drawer-open" : ""}`} data-grade={role === "student" ? grade : undefined}>
+      <Backdrop />
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <header className="mobile-bar">
@@ -104,6 +107,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <span className="logo-mark logo-mark-sm"><Icon name="compass" size={19} /></span>
           <span className="brand-wordmark"><strong>Study</strong><strong>Compass</strong></span>
         </button>
+        <SoundButton settingsPath={settingsPath} />
         <button type="button" className="mobile-avatar" onClick={() => navigate(settingsPath)} aria-label="Open settings">
           <Avatar initials={activeProfile.initials} size="sm" name={activeProfile.name} />
         </button>
@@ -167,7 +171,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="sidebar-grade">
             <div className="sidebar-context">
               <Icon name="graduation" size={16} />
-              <span>Linked learner · Ava, Grade 7</span>
+              <span>Linked learner · {activeStudent?.firstName ?? "your child"}, Grade {grade}</span>
             </div>
           </div>
         )}
@@ -186,6 +190,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="top-strip">
           <span className="top-date"><Icon name="calendar" size={14} /> {today}</span>
           <div className="top-actions">
+            <SoundButton settingsPath={settingsPath} />
             <span className="demo-pill"><Icon name="lock" size={12} /> Demo data</span>
             <span className={`role-chip role-chip-${role}`}>{ROLE_LABEL[role]}</span>
           </div>

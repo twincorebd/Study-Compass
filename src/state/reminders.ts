@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useStore } from "./store";
 import { daysUntil, reminderFireAt } from "../lib/date";
 import { showBrowserNotification } from "../lib/notifications";
+import { playSound } from "../lib/sound";
 
 /**
  * Checks scheduled test reminders while the app is open. Fire times are always
@@ -36,6 +37,13 @@ export function useReminderEngine() {
               ? "tomorrow"
               : `in ${reminder.leadDays} days`;
         const label = `${work.title} — ${reminder.leadDays === 0 ? "on the day" : `${reminder.leadDays} day${reminder.leadDays === 1 ? "" : "s"} before`}`;
+        const shown =
+          activeProfile.settings.notifications.browser &&
+          showBrowserNotification(
+            "Study Compass reminder",
+            `${work.title} is ${when}. ${work.estimateMin} min is enough to prepare.`,
+            `study-compass-${reminder.id}-${fire.getTime()}`,
+          );
         logReminder({
           profileId,
           reminderId: reminder.id,
@@ -43,12 +51,10 @@ export function useReminderEngine() {
           label,
           fireAt: fire.toISOString(),
           firedAt: new Date().toISOString(),
-          channel: "in-app",
+          channel: shown ? "browser" : "in-app",
         });
+        playSound("alarm");
         toast(`Reminder: ${work.title} is ${when}`, "warn");
-        if (activeProfile.settings.notifications.browser) {
-          showBrowserNotification("Study Compass reminder", `${work.title} is ${when}. ${work.estimateMin} min is enough to prepare.`);
-        }
       }
 
       // Parent-owned "upcoming tests" preference: one nudge per test when it is
@@ -71,6 +77,9 @@ export function useReminderEngine() {
           const alertId = `parent-test-${test.id}`;
           if (state.reminderLog.some((entry) => entry.profileId === profileId && entry.reminderId === alertId)) continue;
           const when = daysUntil(test.due) === 0 ? "today" : daysUntil(test.due) === 1 ? "tomorrow" : "in 2 days";
+          const shown =
+            activeProfile.settings.notifications.browser &&
+            showBrowserNotification("Study Compass · parent alert", `${test.title} is ${when}.`, `study-compass-${alertId}`);
           logReminder({
             profileId,
             reminderId: alertId,
@@ -78,12 +87,10 @@ export function useReminderEngine() {
             label: `${test.title} — parent alert (2 days before)`,
             fireAt: new Date().toISOString(),
             firedAt: new Date().toISOString(),
-            channel: "in-app",
+            channel: shown ? "browser" : "in-app",
           });
+          playSound("alarm");
           toast(`Parent alert: ${test.title} is ${when}`, "warn");
-          if (activeProfile.settings.notifications.browser) {
-            showBrowserNotification("Study Compass · parent alert", `${test.title} is ${when}.`);
-          }
         }
       }
     };

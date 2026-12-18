@@ -1,18 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useStore } from "../state/store";
 import { PageHeader, Card, Button, Segmented, Field, Toggle, Checkbox, Modal, Callout, Badge } from "../components/ui";
+import { PasswordSettings } from "../components/PasswordSettings";
+import { SoundPanel } from "../components/SoundControl";
+import { BrowserAlerts } from "../components/BrowserAlerts";
+import { BackgroundPicker } from "../components/BackgroundPicker";
+import { playSound, SOUND_LIBRARY } from "../lib/sound";
 import { GradeQuickSwitch } from "../components/GradeSwitch";
 import { Icon } from "../components/Icon";
 import { navigate } from "../app/router";
 import type { AccentId, FontSize, Density, ThemeMode, PopFrequency } from "../types";
 import { gradePreset } from "../lib/grade";
 import { POINT_VALUES } from "../lib/scoring";
-import {
-  notificationPermission,
-  notificationsSupported,
-  requestNotificationPermission,
-  type PermissionState,
-} from "../lib/notifications";
 
 const ACCENTS: { id: AccentId; label: string }[] = [
   { id: "indigo", label: "Indigo" },
@@ -35,7 +34,7 @@ const CARD_OPTIONS: Record<string, { key: string; label: string; description: st
     { key: "weekly", label: "Weekly study summary", description: "Study time this week versus last week." },
     { key: "progress", label: "Recent progress", description: "Subject bars and latest quiz scores." },
     { key: "subjects", label: "Subject averages", description: "A closer look at each subject." },
-    { key: "streak", label: "Study streak", description: "How many days in a row Ava has studied." },
+    { key: "streak", label: "Study streak", description: "How many days in a row your child has studied." },
   ],
 };
 
@@ -71,11 +70,6 @@ export function SettingsPage() {
   } = useStore();
   const [resetOpen, setResetOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
-  const [permission, setPermission] = useState<PermissionState>(() => notificationPermission());
-
-  useEffect(() => {
-    setPermission(notificationPermission());
-  }, []);
 
   if (!activeProfile) return null;
   const role = activeProfile.role;
@@ -83,16 +77,6 @@ export function SettingsPage() {
   const grade = activeStudent?.grade ?? 7;
   const preset = gradePreset(grade);
   const cardOptions = CARD_OPTIONS[role] ?? [];
-
-  const enableBrowser = async (enabled: boolean) => {
-    if (!enabled) {
-      updateSettings({ notifications: { ...settings.notifications, browser: false } });
-      return;
-    }
-    const result = await requestNotificationPermission();
-    setPermission(result);
-    updateSettings({ notifications: { ...settings.notifications, browser: result === "granted" } });
-  };
 
   const updateNotification = (key: keyof typeof settings.notifications, value: boolean) => {
     updateSettings({ notifications: { ...settings.notifications, [key]: value } });
@@ -111,14 +95,6 @@ export function SettingsPage() {
     });
   };
 
-  const permissionCopy =
-    permission === "granted"
-      ? "Allowed. Browser alerts can fire while Study Compass is open and a reminder time passes."
-      : permission === "denied"
-        ? "Blocked in your browser settings. In-app reminders still work."
-        : permission === "unsupported"
-          ? "This browser does not support notifications. In-app reminders still work."
-          : "Not requested yet. Turn this on and your browser will ask for permission.";
 
   return (
     <div className="page">
@@ -139,7 +115,7 @@ export function SettingsPage() {
               <div className="settings-profile-tags">
                 <Badge tone="accent">{role === "student" ? "Student" : "Parent"}</Badge>
                 {role === "student" ? <Badge>{preset.label} · {preset.nickname}</Badge> : null}
-                {role === "parent" ? <Badge>Linked to Ava · Grade 7</Badge> : null}
+                {role === "parent" ? <Badge>Linked to {activeStudent?.firstName ?? "your child"} · Grade {grade}</Badge> : null}
               </div>
             </div>
           </div>
@@ -158,7 +134,7 @@ export function SettingsPage() {
           ) : null}
           {role === "parent" ? (
             <Callout tone="info" icon="users" title="Linked learner">
-              <p>You are viewing Ava Reyes (Grade 7B). Tests and homework she adds appear here automatically.</p>
+              <p>You are viewing {activeStudent?.name ?? "your child"} (Grade {grade}). Tests and homework they add appear here automatically.</p>
             </Callout>
           ) : null}
         </Card>
@@ -233,6 +209,10 @@ export function SettingsPage() {
           </div>
         </Card>
 
+        <Card title="Background" subtitle="Choose what sits behind your pages: built-in gradients, patterns, scenes and animations, or your own colour, gradient or photo. Saved for this profile.">
+          <BackgroundPicker />
+        </Card>
+
         <Card title="Navigation" subtitle="Choose what you see first when you open Study Compass.">
           <Field label="Default landing page">
             <select
@@ -266,31 +246,12 @@ export function SettingsPage() {
 
         <Card title="Notifications" subtitle="Choose which updates you want. Reminders for individual tests are managed in Test Reminders.">
           <div className="settings-stack">
-            <div className="permission-box">
-              <div className="permission-copy">
-                <span className={`permission-dot ${permission === "granted" ? "is-on" : ""}`} />
-                <div>
-                  <strong>Browser notifications</strong>
-                  <p>{permissionCopy}</p>
-                </div>
-              </div>
-              <Button
-                variant={settings.notifications.browser ? "secondary" : "primary"}
-                size="sm"
-                onClick={() => enableBrowser(!settings.notifications.browser)}
-                disabled={permission === "unsupported"}
-              >
-                {settings.notifications.browser ? "Turn off" : "Enable"}
-              </Button>
-            </div>
-            {!notificationsSupported() ? (
-              <Callout tone="warn" icon="alert">Browser alerts are not available here. In-app reminders still appear.</Callout>
-            ) : null}
+            <BrowserAlerts />
             <Checkbox
               checked={settings.notifications.tests}
               onChange={(value) => updateNotification("tests", value)}
               label={role === "parent" ? "Upcoming tests (2 days before)" : "Upcoming tests and deadlines"}
-              description={role === "parent" ? "A nudge when Ava has a test in the next two days." : "Reminders about tests and deadlines you have scheduled."}
+              description={role === "parent" ? `A nudge when ${activeStudent?.firstName ?? "your child"} has a test in the next two days.` : "Reminders about tests and deadlines you have scheduled."}
             />
             <Checkbox
               checked={settings.notifications.plan}
@@ -423,6 +384,38 @@ export function SettingsPage() {
             </Card>
           </>
         ) : null}
+
+        <Card title="Music and sound" subtitle="Background music and sound effects. Saved on this device and made live in the browser, with no downloads.">
+          <SoundPanel />
+          <details className="sound-library">
+            <summary>
+              <span>Sound library</span>
+              <em>Press any sound to hear it.</em>
+            </summary>
+            {SOUND_LIBRARY.map((group) => (
+              <div className="sound-library-group" key={group.group}>
+                <h4>{group.group}</h4>
+                <div className="sound-library-items">
+                  {group.items.map((item) => (
+                    <button
+                      key={item.effect}
+                      type="button"
+                      className="prompt-chip"
+                      data-sound="own"
+                      onClick={() => playSound(item.effect, { preview: true })}
+                    >
+                      <Icon name="play" size={11} /> {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </details>
+        </Card>
+
+        <Card title="Password and recovery" subtitle="Change your password and keep a recovery code for when you forget it.">
+          <PasswordSettings />
+        </Card>
 
         <Card title="Reset" subtitle="Restore this profile's preferences or start the demo again.">
           <div className="reset-actions">

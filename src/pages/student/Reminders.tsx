@@ -1,14 +1,9 @@
-import { useState } from "react";
 import { useStore } from "../../state/store";
 import { PageHeader, Card, Button, Badge, EmptyState, IconButton, Callout, Toggle } from "../../components/ui";
 import { Icon } from "../../components/Icon";
+import { BrowserAlerts } from "../../components/BrowserAlerts";
 import { navigate } from "../../app/router";
 import { formatDate, formatDateTime, formatTime, isOverdue, reminderFireAt, relativeTime, daysUntil } from "../../lib/date";
-import {
-  notificationPermission,
-  requestNotificationPermission,
-  type PermissionState,
-} from "../../lib/notifications";
 
 const LEAD_OPTIONS = [
   { value: 0, label: "On the day" },
@@ -19,8 +14,7 @@ const LEAD_OPTIONS = [
 ];
 
 export function RemindersPage() {
-  const { activeProfile, state, updateReminder, deleteReminder, addReminder, updateSettings, toast } = useStore();
-  const [permission, setPermission] = useState<PermissionState>(() => notificationPermission());
+  const { activeProfile, state, updateReminder, deleteReminder, addReminder, updateSettings } = useStore();
 
   if (!activeProfile) return null;
 
@@ -54,24 +48,6 @@ export function RemindersPage() {
 
   const localTime = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
 
-  const enableBrowser = async () => {
-    if (activeProfile.settings.notifications.browser) {
-      updateSettings({ notifications: { ...activeProfile.settings.notifications, browser: false } });
-      toast("Browser alerts turned off. In-app reminders still run.");
-      return;
-    }
-    const result = await requestNotificationPermission();
-    setPermission(result);
-    if (result === "granted") {
-      updateSettings({ notifications: { ...activeProfile.settings.notifications, browser: true } });
-      toast("Browser alerts enabled", "success");
-    } else if (result === "denied") {
-      toast("Browser alerts blocked. In-app reminders still work.", "warn");
-    } else if (result === "unsupported") {
-      toast("This browser does not support notifications. In-app reminders still work.", "warn");
-    }
-  };
-
   return (
     <div className="page">
       <PageHeader
@@ -83,30 +59,7 @@ export function RemindersPage() {
 
       <div className="reminder-top-grid">
         <Card className="reminders-browser">
-          <div className="reminder-browser-row">
-            <span className={`permission-dot ${activeProfile.settings.notifications.browser ? "is-on" : ""}`} />
-            <div>
-              <strong>Browser notifications</strong>
-              <p>
-                {permission === "granted"
-                  ? "Allowed. Alerts can fire while this tab is open."
-                  : permission === "denied"
-                    ? "Blocked in browser settings — in-app reminders still appear."
-                    : permission === "unsupported"
-                      ? "Not supported in this browser — in-app reminders still appear."
-                      : "Ask your browser for permission to show reminders outside this tab."}
-              </p>
-            </div>
-            <Button
-              size="sm"
-              variant={activeProfile.settings.notifications.browser ? "secondary" : "primary"}
-              icon="bell"
-              onClick={enableBrowser}
-              disabled={permission === "unsupported"}
-            >
-              {activeProfile.settings.notifications.browser ? "Turn off" : "Enable"}
-            </Button>
-          </div>
+          <BrowserAlerts />
           <p className="field-hint">
             In-app reminders always appear while Study Compass is open. Browser alerts can only fire while the app is open in a tab.
           </p>

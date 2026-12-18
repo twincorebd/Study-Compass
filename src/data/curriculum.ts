@@ -1,5 +1,6 @@
 import type { Grade, Note, Question } from "../types";
 import { WRITTEN_QUESTIONS } from "./written-questions";
+import { EXTRA_QUESTIONS } from "./extra-questions";
 
 /**
  * SAMPLE LEARNING MATERIAL & QUESTION BANK
@@ -1512,7 +1513,8 @@ const MCQ_QUESTIONS: Question[] = [
 ];
 
 /** Every question: multiple choice first, then the written questions. */
-export const QUESTIONS: Question[] = [...MCQ_QUESTIONS, ...WRITTEN_QUESTIONS];
+/** 15 questions per topic: 3 MCQ here, 3 written, and 9 more in extra-questions.ts. */
+export const QUESTIONS: Question[] = [...MCQ_QUESTIONS, ...WRITTEN_QUESTIONS, ...EXTRA_QUESTIONS];
 
 export function notesFor(grade: Grade, subjectId?: string): Note[] {
   return NOTES.filter((n) => n.grade === grade && (!subjectId || n.subjectId === subjectId));

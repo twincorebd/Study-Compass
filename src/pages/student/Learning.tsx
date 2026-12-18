@@ -14,6 +14,7 @@ import { gradePreset } from "../../lib/grade";
 import { formatDate, uid } from "../../lib/date";
 import type { Deck, Flashcard, Grade, QuizAttempt } from "../../types";
 import { correctAnswerText, isWritten, responseText } from "../../lib/questions";
+import { playSound } from "../../lib/sound";
 
 type Tab = "notes" | "flashcards" | "quizzes" | "leaderboard";
 
@@ -491,7 +492,7 @@ function FlashcardStudy({
       if (finished) return;
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
-        setFlipped((value) => !value);
+        flipCard();
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -515,8 +516,15 @@ function FlashcardStudy({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flipped, finished, index, queue.length]);
 
+  function flipCard() {
+    playSound("flip");
+    setFlipped((value) => !value);
+  }
+
   function answer(status: "got" | "review") {
     if (!card) return;
+    playSound(status === "got" ? "cardGot" : "cardAgain");
+    if (index + 1 >= queue.length) window.setTimeout(() => playSound("deckDone"), 350);
     onReview(card.id, status);
     setResults((prev) => ({ ...prev, [status]: prev[status] + 1 }));
     setFlipped(false);
@@ -543,7 +551,8 @@ function FlashcardStudy({
             <button
               type="button"
               className={`flashcard ${flipped ? "is-flipped" : ""}`}
-              onClick={() => setFlipped((value) => !value)}
+              onClick={flipCard}
+              data-sound="own"
               aria-label={flipped ? "Show question" : "Show answer"}
             >
               <span className="flashcard-label">{flipped ? "Answer" : "Question"}</span>

@@ -1,10 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useStore } from "../../state/store";
 import { useQuiz } from "../../state/quiz";
-import { PageHeader, Card, Button, Badge, ProgressBar, BarChart, EmptyState } from "../../components/ui";
+import { PageHeader, Card, Button, Badge, ProgressBar, BarChart, EmptyState, Modal } from "../../components/ui";
 import { Icon } from "../../components/Icon";
 import { navigate } from "../../app/router";
 import { HowItWorksCard } from "../../components/HowItWorks";
+import { DemoVideo, DEMO_LENGTH } from "../../components/DemoVideo";
 import { gradePreset } from "../../lib/grade";
 import { buildStudyPlan } from "../../lib/planner";
 import { weaknessInsight } from "../../lib/assistant";
@@ -44,6 +45,7 @@ const SUBJECT_ICON: Record<string, SubjectIcon> = {
 export function StudentHome() {
   const { activeProfile, activeStudent, state, toggleWork, updateProfile } = useStore();
   const { startQuiz } = useQuiz();
+  const [demoOpen, setDemoOpen] = useState(false);
   const student = activeProfile?.role === "student" ? activeProfile : activeStudent;
   const grade = (student?.grade ?? 7) as Grade;
   const preset = gradePreset(grade);
@@ -136,7 +138,7 @@ export function StudentHome() {
 
   const startBlockQuiz = (subjectId: string, topic?: string) => {
     if (!topic) return;
-    startQuiz({ subjectId, topic, grade, mode: "practice", count: preset.simpler ? 3 : 5 });
+    startQuiz({ subjectId, topic, grade, mode: "practice" });
   };
 
   const planRows = plan.slice(0, 3).map((block) => {
@@ -153,6 +155,11 @@ export function StudentHome() {
         actions={
           <>
             {gradeChips}
+            {activeProfile?.guideSeen ? (
+              <Button variant="secondary" icon="play" onClick={() => setDemoOpen(true)}>
+                Watch demo
+              </Button>
+            ) : null}
             <Button
               variant="secondary"
               icon="sparkles"
@@ -166,6 +173,10 @@ export function StudentHome() {
           </>
         }
       />
+
+      <Modal open={demoOpen} onClose={() => setDemoOpen(false)} title="Study Compass demo" subtitle={`A ${DEMO_LENGTH} tour of the app. Use the chapters to jump to a step.`} size="xl" icon="play">
+        {demoOpen ? <DemoVideo autoPlay /> : null}
+      </Modal>
 
       {activeProfile?.role === "student" && !activeProfile.guideSeen ? (
         <HowItWorksCard onDismiss={() => updateProfile({ guideSeen: true })} />

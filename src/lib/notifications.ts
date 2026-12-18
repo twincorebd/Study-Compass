@@ -19,10 +19,18 @@ export async function requestNotificationPermission(): Promise<PermissionState> 
   }
 }
 
-export function showBrowserNotification(title: string, body: string): boolean {
+/**
+ * Shows a system notification. Each `tag` gets its own alert: reusing one tag
+ * would silently replace the previous alert instead of popping up a new one.
+ */
+export function showBrowserNotification(title: string, body: string, tag = `study-compass-${Date.now()}`): boolean {
   if (!notificationsSupported() || Notification.permission !== "granted") return false;
   try {
-    new Notification(title, { body, icon: "/compass.svg", tag: "study-compass" });
+    const alert = new Notification(title, { body, icon: "/compass.svg", tag });
+    alert.onclick = () => {
+      window.focus();
+      alert.close();
+    };
     return true;
   } catch {
     return false;

@@ -20,6 +20,23 @@ export const QUESTION_TYPE_LABEL: Record<QuestionType, string> = {
   long: "Long answer",
 };
 
+const TYPE_ORDER: QuestionType[] = ["mcq", "blank", "short", "long"];
+
+/**
+ * Mixes question types (multiple choice, fill in the blank, short, long) so
+ * each type is spread evenly through the quiz instead of bunching up, while
+ * keeping each type's own order. With 8 MCQ, 3 blank, 3 short and 1 long the
+ * long answer lands near the middle and MCQs sit between the written ones.
+ */
+export function mixTypes(list: Question[]): Question[] {
+  const keyed = TYPE_ORDER.flatMap((type, typeIndex) => {
+    const group = list.filter((q) => questionType(q) === type);
+    return group.map((q, i) => ({ q, key: (i + 0.5) / group.length, typeIndex }));
+  });
+  keyed.sort((a, b) => a.key - b.key || a.typeIndex - b.typeIndex);
+  return keyed.map((item) => item.q);
+}
+
 export function questionType(question: Question): QuestionType {
   return question.type ?? "mcq";
 }

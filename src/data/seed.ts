@@ -16,7 +16,7 @@ import type {
   WorkItem,
 } from "../types";
 import { isoAt, monthKey, toDayKey, uid } from "../lib/date";
-import { questionType } from "../lib/questions";
+import { mixTypes, questionType } from "../lib/questions";
 import { questionsFor } from "../data/curriculum";
 
 export const STATE_VERSION = 1;
@@ -142,6 +142,7 @@ function card(front: string, back: string, status: "new" | "got" | "review" = "n
 }
 
 export function createSeedState(): AppState {
+  // credentials start empty: the demo profiles log in with the shared demo password.
   const now = new Date();
 
   const subjects: Subject[] = [
@@ -522,8 +523,8 @@ export function createSeedState(): AppState {
     ["Lena N.", "LN"],
     ["Kai B.", "KB"],
   ] as const;
-  const challengeScores = [6, 5, 5, 4, 4, 3, 3, 2, 1];
-  const challengeTimes = [150, 171, 128, 160, 175, 110, 140, 95, 80];
+  const challengeScores = [14, 13, 12, 11, 10, 9, 7, 6, 4];
+  const challengeTimes = [372, 425, 318, 401, 436, 290, 350, 241, 205];
 
   /**
    * Arena rounds mix every question type: multiple choice, fill in the blank,
@@ -534,10 +535,15 @@ export function createSeedState(): AppState {
     const main = questionsFor(grade, subjectId, topic);
     const ofType = (type: string) => main.filter((q) => questionType(q) === type);
     const mcq = ofType("mcq");
-    const extra = questionsFor(grade, subjectId, extraTopic).find((q) => questionType(q) === "mcq");
-    return [mcq[0], ofType("blank")[0], mcq[1], ofType("short")[0], extra, ofType("long")[0]]
-      .filter((q): q is NonNullable<typeof q> => Boolean(q))
-      .map((q) => q.id);
+    const extra = questionsFor(grade, subjectId, extraTopic).filter((q) => questionType(q) === "mcq");
+    // 12 from the main topic (6 MCQ, 3 blank, 2 short, 1 long) + 3 MCQ from the second topic = 15.
+    return mixTypes([
+      ...mcq.slice(0, 6),
+      ...ofType("blank").slice(0, 3),
+      ...ofType("short").slice(0, 2),
+      ...ofType("long").slice(0, 1),
+      ...extra.slice(0, 3),
+    ]).map((q) => q.id);
   }
 
   function challengeEntries(prefix: string): ChallengeEntry[] {
@@ -546,7 +552,7 @@ export function createSeedState(): AppState {
       name,
       initials,
       score: challengeScores[index],
-      total: 6,
+      total: 15,
       seconds: challengeTimes[index],
       at: isoAt(-(index % 3) - 1, 18, index),
     }));
@@ -556,7 +562,7 @@ export function createSeedState(): AppState {
     {
       id: "challenge-g7-fractions",
       title: "Fractions Face-off",
-      description: "Six questions on fractions, decimals and ratio: multiple choice, fill in the blank, a short answer and a long answer. Same questions for everyone — best score wins.",
+      description: "Fifteen questions on fractions, decimals and ratio: multiple choice, fill in the blank, short answers and a long answer. Same questions for everyone — best score wins.",
       subjectId: "math",
       topic: "Fractions & decimals",
       grade: 7,
@@ -568,7 +574,7 @@ export function createSeedState(): AppState {
     {
       id: "challenge-g5-numbers",
       title: "Number Ninjas",
-      description: "Fractions, multiplication and a little division, with choices, gaps to fill and answers to write. A friendly race for Grade 5.",
+      description: "Fifteen questions on fractions, multiplication and a little division, with choices, gaps to fill and answers to write. A friendly race for Grade 5.",
       subjectId: "math",
       topic: "Fractions",
       grade: 5,
@@ -580,7 +586,7 @@ export function createSeedState(): AppState {
     {
       id: "challenge-g10-math",
       title: "Math Olympiad Sprint",
-      description: "Quadratics and trigonometry against the clock: multiple choice, fill in the blank, short and long answers. Same board for every student.",
+      description: "Fifteen questions on quadratics and trigonometry against the clock: multiple choice, fill in the blank, short and long answers. Same board for every student.",
       subjectId: "math",
       topic: "Quadratics",
       grade: 10,
@@ -645,6 +651,8 @@ export function createSeedState(): AppState {
   return {
     version: STATE_VERSION,
     activeProfileId: null,
+    credentials: {},
+    recovery: {},
     profiles,
     subjects,
     work,

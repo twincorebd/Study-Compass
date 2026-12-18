@@ -434,7 +434,7 @@ export function SubjectDetailPage({ subjectId }: { subjectId: string }) {
                       size="sm"
                       variant={avg === null || avg < 70 ? "primary" : "secondary"}
                       icon="play"
-                      onClick={() => startQuiz({ subjectId: subject.id, topic, grade, mode: "practice", count: 3 })}
+                      onClick={() => startQuiz({ subjectId: subject.id, topic, grade, mode: "practice" })}
                     >
                       Start
                     </Button>

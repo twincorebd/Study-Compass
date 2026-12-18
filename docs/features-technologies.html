@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Study Compass — Features & Technologies</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e1b38;
+    background: #f6f5fc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 13mm 14mm 10mm;
+    background: #ffffff;
+    margin: 0 auto;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { font-size: 7.6pt; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #6a57e0; margin: 0 0 2mm; }
+  h1 { font-size: 30pt; line-height: 1.04; letter-spacing: -.03em; margin: 0; }
+  h2 { font-size: 17pt; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 2mm; }
+  h3 { font-size: 10.6pt; margin: 0 0 1.2mm; }
+  p { margin: 0 0 2mm; }
+  .muted { color: #6f6a87; }
+  .small { font-size: 7.7pt; line-height: 1.45; }
+  .accent { color: #5f4bd4; }
+  .cover { background: linear-gradient(145deg, #171331 0%, #2a2058 52%, #4b35a7 100%); color: #fff; padding: 18mm 16mm 14mm; }
+  .cover::before, .cover::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
+  .cover::before { width: 150mm; height: 150mm; right: -65mm; top: -60mm; }
+  .cover::after { width: 100mm; height: 100mm; left: -48mm; bottom: -45mm; }
+  .brand { display: flex; align-items: center; gap: 4mm; position: relative; z-index: 1; }
+  .mark { width: 13mm; height: 13mm; border-radius: 50%; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26); display: grid; place-items: center; }
+  .brand strong { display: block; font-size: 11pt; line-height: 1.02; letter-spacing: -.02em; }
+  .cover-main { position: relative; z-index: 1; margin-top: 34mm; max-width: 160mm; }
+  .cover .eyebrow { color: #c6baff; border: 1px solid rgba(198,186,255,.35); background: rgba(255,255,255,.06); display: inline-block; padding: 1.6mm 3mm; border-radius: 99px; margin-bottom: 6mm; }
+  .cover h1 { font-size: 44pt; }
+  .cover h1 span { color: #bdb2ff; }
+  .cover .lede { color: #d8d3ed; font-size: 11.5pt; max-width: 148mm; margin-top: 5mm; line-height: 1.5; }
+  .cover-meta { position: absolute; left: 16mm; right: 16mm; bottom: 15mm; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+  .cover-meta div { color: #c7c1dc; font-size: 8pt; }
+  .cover-meta strong { color: #fff; display: block; font-size: 8.6pt; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 9mm 0 0; position: relative; z-index: 1; }
+  .stat { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 3mm; padding: 3mm; }
+  .stat strong { display: block; font-size: 15pt; line-height: 1.1; }
+  .stat span { display: block; font-size: 7.2pt; color: #c9c3df; margin-top: 1mm; }
+  .summary-box { margin-top: 7mm; background: rgba(255,255,255,.08); border-left: 1.2mm solid #9d8cff; border-radius: 2mm; padding: 3.5mm 4mm; color: #ddd8ef; font-size: 8.6pt; max-width: 155mm; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; border-bottom: 0.5mm solid #e7e3f4; padding-bottom: 3.5mm; margin-bottom: 4mm; }
+  .page-head .small { text-align: right; }
+  .section-label { font-size: 7.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6f6a87; margin: 5mm 0 2mm; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .card { border: 0.4mm solid #e7e3f4; border-radius: 3mm; padding: 3.2mm 3.6mm; background: #fcfbff; break-inside: avoid; }
+  .card.soft { background: #f7f5ff; border-color: #e0dbf4; }
+  .card h3 { color: #2b2452; }
+  .card ul { margin: 1.5mm 0 0; padding-left: 4.2mm; }
+  .card li { margin: 0 0 1mm; color: #4c4768; font-size: 8.2pt; }
+  .card li::marker { color: #6a57e0; }
+  .icon { width: 7mm; height: 7mm; border-radius: 2mm; background: #eeeaff; color: #5f4bd4; display: inline-grid; place-items: center; font-weight: 800; font-size: 8pt; margin-bottom: 2mm; }
+  .badge { display: inline-block; font-size: 6.8pt; font-weight: 700; color: #5f4bd4; background: #efebff; padding: .8mm 2mm; border-radius: 99px; margin: 0 1mm 1mm 0; }
+  .badge.green { color: #0d8a66; background: #e4f7ef; }
+  .badge.amber { color: #985d05; background: #fdf2dd; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+  th { text-align: left; font-size: 6.9pt; letter-spacing: .07em; text-transform: uppercase; color: #77718f; border-bottom: 0.5mm solid #ddd8eb; padding: 2mm 2.2mm; background: #faf9ff; }
+  td { padding: 2mm 2.2mm; border-bottom: 0.35mm solid #ece8f5; vertical-align: top; color: #3e395a; }
+  td strong { color: #1e1b38; }
+  .stack-table td:first-child { width: 31mm; font-weight: 700; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; align-items: stretch; margin: 3mm 0; }
+  .flow-step { position: relative; background: #f7f5ff; border: 0.4mm solid #e1dcf4; border-radius: 2.5mm; padding: 3mm; font-size: 7.6pt; color: #4c4768; }
+  .flow-step strong { display: block; color: #2b2452; font-size: 8.2pt; margin-bottom: 1.2mm; }
+  .flow-step em { display: inline-grid; place-items: center; width: 5mm; height: 5mm; border-radius: 50%; background: #6a57e0; color: #fff; font-style: normal; font-weight: 700; font-size: 7pt; margin-bottom: 1.5mm; }
+  .arch { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3mm; margin: 3mm 0; }
+  .arch-box { border: 0.45mm solid #ded9f0; border-radius: 2.5mm; padding: 3mm; background: #fcfbff; }
+  .arch-box h4 { margin: 0 0 1.5mm; font-size: 8.6pt; color: #2b2452; }
+  .arch-row { display: flex; gap: 1.5mm; flex-wrap: wrap; }
+  .chip { border-radius: 99px; background: #eeeaff; color: #5544bb; padding: 1mm 2.2mm; font-size: 7.2pt; font-weight: 600; }
+  .callout { border-left: 1mm solid #6a57e0; background: #f5f2ff; border-radius: 0 2mm 2mm 0; padding: 2.8mm 3.2mm; font-size: 8pt; color: #4c4768; margin-top: 3mm; }
+  .split-three { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5mm; }
+  .list-tight { margin: 0; padding-left: 4mm; }
+  .list-tight li { margin-bottom: 1.1mm; font-size: 8.1pt; color: #4c4768; }
+  .footer { position: absolute; left: 14mm; right: 14mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 6.9pt; color: #8d88a2; border-top: 0.35mm solid #ece8f5; padding-top: 2mm; }
+  .page-number { font-weight: 700; color: #6a57e0; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .limit { background: #fdf2e5; border: 0.4mm solid #f3ddbd; border-radius: 2.5mm; padding: 3mm; }
+  .limit h3 { color: #8b570c; }
+  .limit li::marker { color: #b17816; }
+  .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin: 3mm 0 4mm; }
+  .kpi div { border: 0.4mm solid #e7e3f4; border-radius: 2.5mm; padding: 2.8mm; background: #fcfbff; }
+  .kpi strong { display: block; font-size: 13pt; color: #5f4bd4; line-height: 1.1; }
+  .kpi span { display: block; font-size: 7pt; color: #77718f; margin-top: .7mm; }
+  .no-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page cover">
+  <div class="brand">
+    <span class="mark">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-4.8 2 2.2-5z"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+      </svg>
+    </span>
+    <div><strong>Study</strong><strong>Compass</strong></div>
+  </div>
+
+  <div class="cover-main">
+    <span class="eyebrow">GlenTech Summit I · AI Hackathon</span>
+    <h1>Features &amp;<br /><span>Technologies</span></h1>
+    <p class="lede">A local-first smart study space for planning work, practising difficult topics, tracking progress and asking an explainable AI helper what to do next.</p>
+    <div class="stat-grid">
+      <div class="stat"><strong>2</strong><span>Student &amp; Parent experiences</span></div>
+      <div class="stat"><strong>3</strong><span>Grade presets: 5, 7, 10</span></div>
+      <div class="stat"><strong>27</strong><span>Reviewed curriculum topics</span></div>
+      <div class="stat"><strong>405</strong><span>Practice questions</span></div>
+    </div>
+    <div class="summary-box">
+      <strong>One connected space.</strong> Subjects, work, reminders, notes, flashcards, quizzes, Arena challenges, grades, daily points and parent visibility save automatically in the browser. AI is optional: the planner and study helper also work fully offline.
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Stack</strong>React · TypeScript · Vite · Tailwind CSS</div>
+    <div><strong>AI</strong>Offline rule-based helper + optional local Ollama model</div>
+    <div><strong>December 2026</strong>Fictional demo data</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="page-head">
+    <div><p class="eyebrow">01 · Product</p><h2>What the student can do</h2></div>
+    <div class="small muted">Features are connected<br />through one saved study space.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <span class="icon">S</span>
+      <h3>Subjects &amp; personal notes</h3>
+      <ul>
+        <li>Add, edit and delete subjects with a name, colour and icon.</li>
+        <li>Each subject page brings together tasks, sample notes, personal notes, decks and topic practice.</li>
+        <li>Grade-appropriate reviewed notes for Mathematics, Science and English, with key ideas and worked examples.</li>
+        <li>Students can write and save their own revision notes beside the reviewed material.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="icon">W</span>
+      <h3>My Work &amp; calendar</h3>
+      <ul>
+        <li>Homework, revision tasks and tests with subject, due date/time, estimated effort, priority, topic, notes and completion.</li>
+        <li>Overdue and upcoming work is clearly highlighted; a list and month calendar use the same saved tasks.</li>
+        <li>Click a calendar day to see its agenda and open or complete work.</li>
+        <li>Tests support multiple reminders, each with a lead time and exact local time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="icon">L</span>
+      <h3>My Learning</h3>
+      <ul>
+        <li>27 topics across Grades 5, 7 and 10 with notes and explanations.</li>
+        <li>405 questions: 216 multiple choice, 81 fill in the blank, 81 short answer and 27 long answer.</li>
+        <li>15-question topic quizzes with per-answer feedback and rule-marked written answers.</li>
+        <li>Flashcard decks with front/back study, keyboard shortcuts, “Got it” and “Review again” prioritisation.</li>
+        <li>Pop quizzes, Hard Mode with shorter timers, and Focus Mode that logs real study sessions.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="icon">A</span>
+      <h3>Arena &amp; competition</h3>
+      <ul>
+        <li>Grade-specific global challenges use the same questions and timer for every classmate.</li>
+        <li>Best score wins; ties go to the fastest time. Retries improve your best.</li>
+        <li>All-students monthly leaderboard ranks distinct quizzes passed at a 70% pass mark.</li>
+        <li>Daily points and streaks motivate consistent use with an editable daily goal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-label">Progress, planning &amp; family view</p>
+  <div class="three-col">
+    <div class="card soft">
+      <h3>Progress</h3>
+      <ul>
+        <li>Completed tasks, quiz scores, topic accuracy and flashcard reviews.</li>
+        <li>Study time, current/best day streak and daily point history.</li>
+        <li>Seven-day charts and a detailed point breakdown.</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>Grade Tracker</h3>
+      <ul>
+        <li>Assessment weights and marks produce a current weighted grade.</li>
+        <li>An expected score for an upcoming assessment produces a separate projection.</li>
+        <li>Inline editing, add/delete assessments, per-subject overview.</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>Parent view</h3>
+      <ul>
+        <li>Linked learner’s upcoming tests, homework completion and quiz progress.</li>
+        <li>Weekly study activity and subject averages.</li>
+        <li>Own dashboard-card choices, appearance and reminder preferences.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Personalisation, points &amp; accessibility</h3>
+    <p class="small" style="margin:0">Light / Dark / System themes · five accent colours · small/medium/large text · standard/compact density · configurable dashboard cards and landing page · grade presets that change copy, layout and practice length while preserving progress · responsive mobile navigation · labelled controls, focus states, keyboard quiz and flashcard controls.</p>
+  </div>
+
+  <div class="footer"><span>Study Compass · Features &amp; Technologies</span><span class="page-number">02</span></div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="page">
+  <div class="page-head">
+    <div><p class="eyebrow">02 · Intelligence</p><h2>How the AI makes decisions</h2></div>
+    <div class="small muted">Rules first, live model optional.<br />Every answer can be explained.</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step"><em>1</em><strong>Read the context</strong>Selected grade, subject and question, plus the student’s recent errors and flashcard reviews.</div>
+    <div class="flow-step"><em>2</em><strong>Search notes</strong>Tokenise the question, discount common words and rank reviewed notes by topic, title, key ideas and examples.</div>
+    <div class="flow-step"><em>3</em><strong>Try live AI</strong>If configured, send a small context excerpt to the server-side AI endpoint; the key never reaches the browser.</div>
+    <div class="flow-step"><em>4</em><strong>Fall back offline</strong>If live AI is unavailable, return the matched note, hint, worked example or weakness-based practice.</div>
+    <div class="flow-step"><em>5</em><strong>Act</strong>Start a quiz, draft editable flashcards, or add blocks to a study plan with a short reason.</div>
+  </div>
+
+  <div class="split-three">
+    <div>
+      <div class="card">
+        <h3>Ask Study Compass</h3>
+        <ul>
+          <li><strong>Question / hint / worked example:</strong> retrieves the most relevant reviewed note for the selected grade and subject.</li>
+          <li><strong>Weak-topic insight:</strong> counts missed answers and “Review again” cards, then explains why the topic was suggested.</li>
+          <li><strong>Notes → flashcards:</strong> drafts cards from key ideas and reviewed questions; the student edits before saving.</li>
+          <li><strong>Plain-text guard:</strong> live answers are stripped of Markdown/LaTeX and grouped into readable paragraphs.</li>
+          <li><strong>Safety:</strong> “AI can make mistakes. Check important answers against your notes or with your teacher.”</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:3mm">
+        <h3>Plan my study time</h3>
+        <ul>
+          <li>Scores unfinished work by deadline, priority, estimated effort, test urgency and matching weak topics.</li>
+          <li>Fits short blocks into the available minutes, caps Grade 5 blocks at 10 minutes, and adds a recap if time remains.</li>
+          <li>Every block carries a “Why” line. Completing work or changing the minutes recalculates the plan.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:3mm">
+        <h3>Written-answer marking</h3>
+        <ul>
+          <li>Multiple-choice answers are checked by index.</li>
+          <li>Fill-in-the-blank and written answers are normalised and compared with accepted answers.</li>
+          <li>Short/long answers score key points and show covered versus missing points, plus a model answer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="arch-box">
+        <h4>Offline helper</h4>
+        <div class="pill-row"><span class="chip">note retrieval</span><span class="chip">question bank</span><span class="chip">weak-topic rules</span><span class="chip">planner</span></div>
+        <p class="small muted" style="margin-top:3mm">Runs entirely in the browser. No key, quota or network needed. Answers change with the student’s question, subject and saved progress.</p>
+      </div>
+      <div class="arch-box" style="margin-top:3mm">
+        <h4>Optional live model</h4>
+        <div class="pill-row"><span class="chip">Vite /api/assistant</span><span class="chip">Ollama</span><span class="chip">OpenAI-compatible</span></div>
+        <p class="small muted" style="margin-top:3mm">The server reads the key, calls the local/remote model and returns text. On failure the UI keeps the offline helper. The supplied local setup uses <strong>qwen3-code:14b</strong> with a 16K context.</p>
+      </div>
+      <div class="arch-box" style="margin-top:3mm">
+        <h4>Other calculated decisions</h4>
+        <ul class="list-tight">
+          <li><strong>Weighted grade:</strong> marks × weights, normalised by graded weight.</li>
+          <li><strong>Projection:</strong> adds an expected upcoming score at its weight, separately from the current grade.</li>
+          <li><strong>Leaderboard:</strong> distinct subject + topic passes this month, pass mark 70%.</li>
+          <li><strong>Arena:</strong> score first, fastest time as the tie-break; retries keep the best score.</li>
+        </ul>
+      </div>
+      <div class="callout"><strong>Explainable by design.</strong> The hackathon allows rule-based AI when it responds to real input and the team can explain it. Study Compass uses reviewed content and visible rules, not fixed replies.</div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Study Compass · Features &amp; Technologies</span><span class="page-number">03</span></div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <div class="page-head">
+    <div><p class="eyebrow">03 · Engineering</p><h2>Technology stack &amp; quality</h2></div>
+    <div class="small muted">Client-side app · no database<br />Local-first demo data</div>
+  </div>
+
+  <div class="split-three">
+    <div>
+      <table class="stack-table">
+        <thead><tr><th>Technology</th><th>Version / use</th></tr></thead>
+        <tbody>
+          <tr><td>React + DOM</td><td>19.3 · component UI, stateful screens and browser rendering</td></tr>
+          <tr><td>TypeScript</td><td>5.9, strict mode · typed data, state and API boundaries</td></tr>
+          <tr><td>Vite + React plugin</td><td>7.2 / 5.1 · dev server, production build, Fast Refresh and AI middleware</td></tr>
+          <tr><td>Tailwind + CSS</td><td>4.3 utility layers plus a custom token-based design system</td></tr>
+          <tr><td>Browser APIs</td><td>localStorage persistence · Web Crypto PBKDF2 demo login · Notification API</td></tr>
+          <tr><td>AI runtime</td><td>Ollama or OpenAI-compatible endpoint behind the server proxy; offline fallback</td></tr>
+          <tr><td>Node.js</td><td>Dev/build runtime; tested with Node 24</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="arch-box">
+        <h4>Application layers</h4>
+        <p class="small">React pages and shared UI components</p>
+        <div class="pill-row"><span class="chip">Shell</span><span class="chip">pages</span><span class="chip">components</span></div>
+        <p class="small" style="margin-top:2mm">Context store and actions</p>
+        <div class="pill-row"><span class="chip">store.tsx</span><span class="chip">quiz.tsx</span><span class="chip">seed.ts</span></div>
+        <p class="small" style="margin-top:2mm">Browser persistence</p>
+        <div class="pill-row"><span class="chip">localStorage</span><span class="chip">Web Crypto</span><span class="chip">fetch</span></div>
+      </div>
+      <div class="arch-box" style="margin-top:2.5mm">
+        <h4>Seeded content</h4>
+        <p class="small">Fictional TypeScript seed data: profiles, subjects, work, attempts, decks, grades, reminders, points, classmates and Arena challenges.</p>
+        <div class="pill-row"><span class="chip">27 notes</span><span class="chip">405 questions</span><span class="chip">3 grades</span><span class="chip">4 formats</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Safety, accessibility &amp; verification</p>
+  <div class="three-col">
+    <div class="card">
+      <h3>Data and safety</h3>
+      <ul>
+        <li>Sample data only; no real names, photos or passwords.</li>
+        <li>PBKDF2 demo hashing in-browser; AI keys stay server-side.</li>
+        <li>Live answers warn that AI can make mistakes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Accessibility &amp; responsive UI</h3>
+      <ul>
+        <li>Semantic labels, focus states and modal focus trapping.</li>
+        <li>Keyboard quiz and flashcard controls.</li>
+        <li>Text size, density, themes; mobile drawer navigation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Verification</h3>
+      <ul>
+        <li><strong>tsc --noEmit</strong> and <strong>npm run build</strong> pass.</li>
+        <li>405 questions: 15 per topic, valid IDs and answer indexes.</li>
+        <li>Manual checks cover persistence, quizzes, planner, parent view, points and Arena.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:2.5mm">
+    <div class="limit">
+      <h3>Honest limits</h3>
+      <ul class="list-tight">
+        <li>Local-first demo: data lives in one browser, not a multi-device database.</li>
+        <li>Login and robot check are demo front doors, not production security.</li>
+        <li>Arena classmates are simulated, not live networked players.</li>
+        <li>Live AI depends on the local model; offline notes are the fallback.</li>
+        <li>Team contribution details still need completing for submission.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Credits</h3>
+      <p class="small" style="margin-bottom:1.5mm">React and Vite (MIT) · Tailwind CSS v4 (MIT) · Plus Jakarta Sans via Google Fonts (SIL OFL) · custom inline SVG icons. Names, questions and learning content were written for this demo.</p>
+      <div class="pill-row">
+        <span class="badge">Student + Parent</span><span class="badge green">Level 3 features</span><span class="badge amber">Offline-first AI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Study Compass · Fictional demo data · December 2026</span><span class="page-number">04</span></div>
+</section>
+
+</body>
+</html>

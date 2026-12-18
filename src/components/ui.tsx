@@ -6,6 +6,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "./Icon";
+import { playSound } from "../lib/sound";
 import { useStore } from "../state/store";
 
 /* --------------------------------- Button ---------------------------------- */
@@ -169,7 +170,10 @@ export function Toggle({
         aria-labelledby={id ? `${id}-label` : undefined}
         aria-label={id ? undefined : label}
         className={`switch ${checked ? "is-on" : ""}`}
-        onClick={() => onChange(!checked)}
+        onClick={() => {
+          playSound(checked ? "toggleOff" : "toggleOn");
+          onChange(!checked);
+        }}
         disabled={disabled}
       >
         <span className="switch-knob" />
@@ -389,6 +393,14 @@ export function Modal({
   icon?: IconName;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Its own effect, so the sounds play once per opening and closing,
+  // not each time the parent re-renders with a new onClose.
+  useEffect(() => {
+    if (!open) return;
+    playSound("open");
+    return () => playSound("close");
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

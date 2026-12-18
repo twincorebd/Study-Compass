@@ -2,6 +2,7 @@ import type { IconName } from "./Icon";
 import { Icon } from "./Icon";
 import { Button } from "./ui";
 import { navigate } from "../app/router";
+import { DemoVideo, DEMO_LENGTH } from "./DemoVideo";
 
 /** The four-step loop a new student needs to understand in under a minute. */
 export const HOW_IT_WORKS_STEPS: { icon: IconName; title: string; body: string; path: string; cta: string }[] = [
@@ -63,10 +64,11 @@ export function HowItWorksCard({ onDismiss }: { onDismiss: () => void }) {
         <div>
           <span className="pill pill-accent"><Icon name="lightbulb" size={13} /> Start here</span>
           <h2 id="how-card-title">How to use Study Compass</h2>
-          <p>Four steps. Follow them once and the rest of the app will make sense.</p>
+          <p>Watch the {DEMO_LENGTH} demo, then follow the four steps. After that the rest of the app will make sense.</p>
         </div>
         <Button variant="secondary" size="sm" icon="check" onClick={onDismiss}>Got it</Button>
       </div>
+      <DemoVideo />
       <ol>
         {HOW_IT_WORKS_STEPS.map((step, index) => (
           <li key={step.title}>

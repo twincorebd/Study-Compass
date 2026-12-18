@@ -5,6 +5,7 @@ import { PageHeader, Card, Button, Badge, ProgressBar, BarChart, StatTile, Empty
 import { Icon } from "../../components/Icon";
 import { navigate } from "../../app/router";
 import { gradePreset } from "../../lib/grade";
+import { playSound } from "../../lib/sound";
 import {
   bestPointStreak, pointStreak, pointWeek, subjectAccuracy, todayPointLog, todayPointTotal,
   topicStats, weeklyMinutes, PASS_MARK, POINT_VALUES,
@@ -210,7 +211,7 @@ export function ProgressPage() {
                       <Button
                         size="sm"
                         variant={topic.percent < PASS_MARK ? "primary" : "secondary"}
-                        onClick={() => startQuiz({ subjectId: topic.subjectId, topic: topic.topic, grade: topic.grade as Grade, mode: "practice", count: 3 })}
+                        onClick={() => startQuiz({ subjectId: topic.subjectId, topic: topic.topic, grade: topic.grade as Grade, mode: "practice" })}
                       >
                         Practise
                       </Button>
@@ -345,10 +346,14 @@ function FocusMode({
       setRemaining(duration * 60);
       savedRef.current = false;
     }
+    playSound("focusStart");
     setRunning(true);
   };
 
-  const pause = () => setRunning(false);
+  const pause = () => {
+    playSound("focusPause");
+    setRunning(false);
+  };
 
   const finish = () => {
     if (savedRef.current) return;

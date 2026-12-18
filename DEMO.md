@@ -26,7 +26,7 @@ A tight script for the GlenTech Summit I AI Hackathon. Rehearse once, then reset
 3. Say: “The reminder is scheduled from the test date — change the date and the reminder moves with it.”
 4. **Learning → Flashcards → Study**. Press **Space** to flip, **G** for got it. Point out “Review again” cards are first next session.
 5. **Practice quizzes → Fractions & decimals → Start**. The quiz mixes multiple choice, fill in the blank (type `0.6`), a short answer (`5/6`) and a long answer. After the long answer, point at the ticks for the key points covered and the model answer: "Written answers are marked by rules we can explain: key points and accepted answers."
-6. Open **Arena**: show the **Fractions Face-off** challenge (six questions, every type, same for everyone) and full class standings. Switch to **All students** to show the complete monthly leaderboard.
+6. Open **Arena**: show the **Fractions Face-off** challenge (15 questions, every type, same for everyone) and full class standings. Switch to **All students** to show the complete monthly leaderboard.
 
 ### 0:36–0:52 — Ask Study Compass + planner
 
