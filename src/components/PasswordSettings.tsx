@@ -6,6 +6,8 @@ import { RecoveryCodeCard } from "./RecoveryCode";
 import { PasswordRules } from "../pages/ResetPassword";
 import { checkPassword, hashPassword, hashRecoveryCode, makeRecoveryCode, passwordProblems } from "../lib/password";
 import { playSound } from "../lib/sound";
+import { authMessage, supabase } from "../lib/supabase";
+import { formatFamilyCode } from "../pages/CloudAccount";
 
 type Mode = null | "change" | "code" | "child";
 
@@ -14,6 +16,134 @@ type Mode = null | "change" | "code" | "child";
  * parent) set a new password for a linked child who forgot theirs.
  */
 export function PasswordSettings() {
+  const { cloud } = useStore();
+  return cloud ? <CloudPasswordSettings /> : <LocalPasswordSettings />;
+}
+
+/** Cloud (Supabase) accounts: change password, the family code, and how resets work. */
+function CloudPasswordSettings() {
+  const { activeProfile, activeStudent, cloud, toast } = useStore();
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!activeProfile || !cloud) return null;
+  const child = activeProfile.role === "parent" ? activeStudent : null;
+
+  const start = () => {
+    setOpen(true);
+    setCurrent("");
+    setNext("");
+    setConfirm("");
+    setShow(false);
+    setError(null);
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || !supabase) return;
+    setError(null);
+    if (!current) return setError("Enter your current password.");
+    const problems = passwordProblems(next);
+    if (problems.length) return setError(`The new password needs ${problems.join(", ")}.`);
+    if (next !== confirm) return setError("The two new passwords don't match.");
+    setBusy(true);
+    try {
+      // Supabase doesn't ask for the old password, so check it here first.
+      const check = await supabase.auth.signInWithPassword({ email: activeProfile.email, password: current });
+      if (check.error) {
+        playSound("error");
+        return setError(check.error.code === "invalid_credentials" ? "Your current password isn't right." : authMessage(check.error));
+      }
+      const { error: failed } = await supabase.auth.updateUser({ password: next });
+      if (failed) {
+        playSound("error");
+        return setError(authMessage(failed));
+      }
+      playSound("success");
+      toast("Password changed", "success");
+      setOpen(false);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const copyCode = async () => {
+    if (!cloud.familyCode) return;
+    try {
+      await navigator.clipboard.writeText(formatFamilyCode(cloud.familyCode));
+      toast("Family code copied", "success");
+    } catch {
+      toast("Couldn't copy. Select the code and copy it instead.", "warn");
+    }
+  };
+
+  return (
+    <>
+      <div className="reset-actions">
+        <div>
+          <strong>Password</strong>
+          <p>Change the password you use to log in. You'll need your current one.</p>
+        </div>
+        <Button variant="secondary" icon="lock" onClick={start}>Change password</Button>
+      </div>
+      <div className="reset-actions">
+        <div>
+          <strong>Forgot your password? <Badge tone="good" icon="mail">Email reset</Badge></strong>
+          <p>Use “Forgot password?” on the log-in page and we'll email a reset link to {activeProfile.email}.</p>
+        </div>
+      </div>
+      {activeProfile.role === "student" && cloud.familyCode ? (
+        <div className="reset-actions">
+          <div>
+            <strong>Family code: <span className="family-code">{formatFamilyCode(cloud.familyCode)}</span></strong>
+            <p>A parent needs this code and your email to link to your account and follow your progress. Only share it with your parent.</p>
+          </div>
+          <Button variant="secondary" icon="clipboard" onClick={copyCode}>Copy code</Button>
+        </div>
+      ) : null}
+      {child ? (
+        <div className="reset-actions">
+          <div>
+            <strong>Linked to {child.name}</strong>
+            <p>If {child.firstName} forgets their password, they can use “Forgot password?” on the log-in page to get a reset email.</p>
+          </div>
+        </div>
+      ) : null}
+
+      <Modal open={open} onClose={() => setOpen(false)} title="Change password" icon="lock" size="sm">
+        <form className="password-form" onSubmit={submit} noValidate>
+          <Field label="Your current password" htmlFor="cpw-current">
+            <input id="cpw-current" className="input" type={show ? "text" : "password"} autoComplete="current-password"
+              value={current} onChange={(e) => { setCurrent(e.target.value); setError(null); }} />
+          </Field>
+          <Field label="New password" htmlFor="cpw-next">
+            <input id="cpw-next" className="input" type={show ? "text" : "password"} autoComplete="new-password"
+              placeholder="At least 8 characters" value={next} onChange={(e) => { setNext(e.target.value); setError(null); }} />
+          </Field>
+          <PasswordRules password={next} />
+          <Field label="Confirm new password" htmlFor="cpw-confirm">
+            <input id="cpw-confirm" className="input" type={show ? "text" : "password"} autoComplete="new-password"
+              value={confirm} onChange={(e) => { setConfirm(e.target.value); setError(null); }} />
+          </Field>
+          <label className="password-show">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show passwords
+          </label>
+          {error ? <p className="login-error" role="alert"><Icon name="alert" size={14} /> {error}</p> : null}
+          <div className="password-buttons">
+            <Button variant="ghost" type="button" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button type="submit" disabled={busy}>{busy ? "Checking…" : "Save password"}</Button>
+          </div>
+        </form>
+      </Modal>
+    </>
+  );
+}
+
+function LocalPasswordSettings() {
   const { state, activeProfile, activeStudent, setCredentials, toast } = useStore();
   const [mode, setMode] = useState<Mode>(null);
   const [current, setCurrent] = useState("");

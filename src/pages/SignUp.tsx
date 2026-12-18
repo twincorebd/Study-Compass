@@ -9,6 +9,8 @@ import { RecoveryCodeCard } from "../components/RecoveryCode";
 import { EMAIL_PATTERN, hashPassword, hashRecoveryCode, makeRecoveryCode, passwordProblems } from "../lib/password";
 import { AuthHero, NEW_ACCOUNT_KEY } from "./SignIn";
 import { PasswordRules } from "./ResetPassword";
+import { appUrl, authMessage, cloudEnabled, supabase } from "../lib/supabase";
+import { playSound } from "../lib/sound";
 
 const GRADES: Grade[] = [5, 7, 10];
 
@@ -19,6 +21,10 @@ export function SignUpPage() {
   const [email, setEmail] = useState("");
   const [grade, setGrade] = useState<Grade>(7);
   const [childEmail, setChildEmail] = useState("");
+  /** Cloud accounts: the code from the child's Settings that lets a parent link. */
+  const [familyCode, setFamilyCode] = useState("");
+  /** Cloud accounts: the email a confirmation link was sent to. */
+  const [checkEmail, setCheckEmail] = useState<string | null>(null);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -45,6 +51,54 @@ export function SignUpPage() {
     if (honeypot) {
       setHuman(false);
       return setError("Something went wrong. Please try again.");
+    }
+
+    const code = familyCode.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (supabase && role === "parent" && code.length !== 8) return setError("Enter the 8-character family code from your child's Settings.");
+
+    if (supabase) {
+      setBusy(true);
+      try {
+        const typedEmail = email.trim().toLowerCase();
+        const typedChild = childEmail.trim().toLowerCase();
+        if (role === "parent") {
+          const { data: linked, error: failed } = await supabase.rpc("check_family_link", { child_email: typedChild, code });
+          if (failed || !linked) {
+            setHuman(false);
+            playSound("error");
+            return setError(failed
+              ? authMessage(failed)
+              : "That email and family code don't match a student account. Your child can find the code in their Settings.");
+          }
+        }
+        const { data, error: failed } = await supabase.auth.signUp({
+          email: typedEmail,
+          password,
+          options: {
+            emailRedirectTo: appUrl(),
+            data: {
+              role,
+              name: trimmedName,
+              grade: role === "student" ? grade : null,
+              child_email: role === "parent" ? typedChild : null,
+              family_code: role === "parent" ? code : null,
+            },
+          },
+        });
+        if (failed || (data.user && data.user.identities?.length === 0)) {
+          setHuman(false);
+          playSound("error");
+          return setError(failed ? authMessage(failed) : "An account with that email already exists. Log in instead.");
+        }
+        setPassword("");
+        setConfirm("");
+        playSound("signup");
+        // With a session the app opens the new account by itself; otherwise the email needs confirming first.
+        if (!data.session) setCheckEmail(typedEmail);
+      } finally {
+        setBusy(false);
+      }
+      return;
     }
 
     setBusy(true);
@@ -87,15 +141,31 @@ export function SignUpPage() {
               <span className="logo-mark"><Icon name="compass" size={20} /></span>
               <strong>Study Compass</strong>
             </span>
-            <h2>{recoveryCode ? "Account created" : "Create your account"}</h2>
+            <h2>{checkEmail ? "Check your inbox" : recoveryCode ? "Account created" : "Create your account"}</h2>
             <p>
-              {recoveryCode
+              {checkEmail
+                ? "One last step: confirm your email address, then log in."
+                : recoveryCode
                 ? "One last step: keep your recovery code so you can reset your password if you ever forget it."
-                : "Make your own Study Compass login. It takes a minute and everything stays in this browser."}
+                : cloudEnabled
+                  ? "Make your own Study Compass login. It takes a minute, and your work is saved to your account so it follows you to any device."
+                  : "Make your own Study Compass login. It takes a minute and everything stays in this browser."}
             </p>
           </header>
 
-          {recoveryCode ? (
+          {checkEmail ? (
+            <div className="login-card">
+              <p className="login-created" role="status"><Icon name="mail" size={14} /> Confirmation email sent</p>
+              <p className="reset-sent">
+                We sent a link to <strong>{checkEmail}</strong>. Open it to confirm your account (best in this browser), then log in.
+                It can take a minute to arrive; check your spam folder too.
+              </p>
+              <Button full iconAfter="arrow-right" onClick={() => {
+                sessionStorage.setItem(NEW_ACCOUNT_KEY, checkEmail);
+                navigate("/signin");
+              }}>Go to log in</Button>
+            </div>
+          ) : recoveryCode ? (
             <div className="login-card">
               <RecoveryCodeCard
                 code={recoveryCode}
@@ -145,10 +215,19 @@ export function SignUpPage() {
                 </select>
               </Field>
             ) : (
-              <Field label="Your child's Study Compass email" htmlFor="signup-child" hint="Your child needs a student account first. Demo child: ava.reyes@glentech.school">
-                <input id="signup-child" className="input" type="email" autoComplete="off" placeholder="child@school.com"
-                  value={childEmail} onChange={(e) => { setChildEmail(e.target.value); clear(); }} />
-              </Field>
+              <>
+                <Field label="Your child's Study Compass email" htmlFor="signup-child"
+                  hint={cloudEnabled ? "Your child needs a student account first." : "Your child needs a student account first. Demo child: ava.reyes@glentech.school"}>
+                  <input id="signup-child" className="input" type="email" autoComplete="off" placeholder="child@school.com"
+                    value={childEmail} onChange={(e) => { setChildEmail(e.target.value); clear(); }} />
+                </Field>
+                {cloudEnabled ? (
+                  <Field label="Family code" htmlFor="signup-family" hint="Your child finds it in Settings, under Password and account. It keeps strangers from linking to their account.">
+                    <input id="signup-family" className="input recovery-input" autoComplete="off" spellCheck={false} placeholder="XXXX-XXXX" maxLength={12}
+                      value={familyCode} onChange={(e) => { setFamilyCode(e.target.value.toUpperCase()); clear(); }} />
+                  </Field>
+                ) : null}
+              </>
             )}
 
             <Field label="Password" htmlFor="signup-password">
@@ -189,7 +268,9 @@ export function SignUpPage() {
 
           <footer className="signin-foot">
             <p>
-              <Icon name="lock" size={14} /> Your password is stored only as a salted hash on this device, never as plain text.
+              <Icon name="lock" size={14} /> {cloudEnabled
+                ? "Your password is checked by Supabase Auth and stored only as a hash, never as plain text."
+                : "Your password is stored only as a salted hash on this device, never as plain text."}
             </p>
           </footer>
         </div>

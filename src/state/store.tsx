@@ -29,11 +29,13 @@ import type {
   WorkItem,
   ActivityEntry,
 } from "../types";
-import { createSeedState, STATE_VERSION, settingsForRole } from "../data/seed";
+import { createSeedState, mergeSettings, STATE_VERSION, settingsForRole } from "../data/seed";
 import { toDayKey, uid } from "../lib/date";
 import { POINT_VALUES, quizKey } from "../lib/scoring";
 import { playSound, playSoundIfQuiet } from "../lib/sound";
 import { removeAllBackgroundImages } from "../lib/background";
+import { authMessage, supabase, type CloudProfileRow } from "../lib/supabase";
+import { buildCloudState, docFor, type CloudDoc } from "./cloud";
 
 const STORAGE_KEY = "study-compass:v1";
 
@@ -64,18 +66,6 @@ function creditPoints(pointsLog: DailyPoints[], studentId: string, points: numbe
       entries: [{ id: uid("point"), label, points, at }],
     },
   ];
-}
-
-function mergeSettings(role: Profile["role"], saved?: Partial<Settings>): Settings {
-  const base = settingsForRole(role);
-  if (!saved) return base;
-  return {
-    ...base,
-    ...saved,
-    homeCards: { ...base.homeCards, ...(saved.homeCards ?? {}) },
-    notifications: { ...base.notifications, ...(saved.notifications ?? {}) },
-    popQuiz: { ...(base.popQuiz ?? { enabled: false, frequency: "normal", startHour: 16, endHour: 21 }), ...(saved.popQuiz ?? {}) },
-  };
 }
 
 /**
@@ -156,8 +146,26 @@ export interface Toast {
   tone: "info" | "success" | "warn";
 }
 
+/** Cloud (Supabase) account state. "off" means no Supabase keys, so everything is local. */
+export type CloudStatus = "off" | "checking" | "idle" | "loading" | "ready" | "error";
+
+export interface CloudInfo {
+  userId: string;
+  /** The account itself, plus the linked child for a parent. */
+  ownerIds: string[];
+  familyCode: string | null;
+}
+
 interface StoreValue {
   state: AppState;
+  cloudStatus: CloudStatus;
+  /** Set while a cloud account is signed in. */
+  cloud: CloudInfo | null;
+  cloudError: string | null;
+  retryCloud: () => void;
+  /** True after opening a Supabase password-reset link, until a new password is saved. */
+  recovering: boolean;
+  finishRecovery: () => void;
   activeProfile: Profile | null;
   activeStudent: Profile | null;
   toasts: Toast[];
@@ -211,14 +219,229 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(loadState);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const timers = useRef<number[]>([]);
+  const [cloudStatus, setCloudStatus] = useState<CloudStatus>(supabase ? "checking" : "off");
+  const [cloud, setCloud] = useState<CloudInfo | null>(null);
+  const [cloudError, setCloudError] = useState<string | null>(null);
+  const [recovering, setRecovering] = useState(false);
+  /** Mirrors `cloud` for callbacks; set before the state switches so nothing local is overwritten. */
+  const cloudRef = useRef<CloudInfo | null>(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  /** JSON last written (or read) per account, so only changed accounts are saved. */
+  const lastSaved = useRef<Record<string, string>>({});
+  const saveTimer = useRef<number | null>(null);
+  const saving = useRef<Promise<void> | null>(null);
+  const saveFailed = useRef(false);
+  const lastPull = useRef(0);
+
+  /** Accounts whose data changed since the last save. Synchronous, so it can run just before signing out. */
+  const collectChanges = useCallback(() => {
+    const info = cloudRef.current;
+    if (!info) return [];
+    const changes: { ownerId: string; doc: CloudDoc; json: string }[] = [];
+    for (const ownerId of info.ownerIds) {
+      const doc = docFor(stateRef.current, ownerId);
+      if (!doc) continue;
+      const json = JSON.stringify(doc);
+      if (lastSaved.current[ownerId] !== json) changes.push({ ownerId, doc, json });
+    }
+    return changes;
+  }, []);
+
+  const pushChanges = useCallback(async (changes: { ownerId: string; doc: CloudDoc; json: string }[]) => {
+    if (!supabase || !changes.length) return true;
+    let ok = true;
+    for (const change of changes) {
+      const { error } = await supabase
+        .from("app_data")
+        .upsert({ owner_id: change.ownerId, data: change.doc, updated_at: new Date().toISOString() });
+      if (error) ok = false;
+      else lastSaved.current[change.ownerId] = change.json;
+    }
+    return ok;
+  }, []);
+
+  const saveCloud = useCallback(async (): Promise<void> => {
+    if (saving.current) {
+      await saving.current;
+      return saveCloud();
+    }
+    const run = (async () => {
+      const changes = collectChanges();
+      if (!changes.length) return;
+      const ok = await pushChanges(changes);
+      if (!ok && cloudRef.current) {
+        if (!saveFailed.current) {
+          saveFailed.current = true;
+          setToasts((prev) => [...prev, { id: uid("toast"), message: "Couldn't save to the cloud. Retrying…", tone: "warn" }]);
+        }
+        saveTimer.current = window.setTimeout(() => void saveCloud(), 10_000);
+      } else if (ok && saveFailed.current) {
+        saveFailed.current = false;
+        setToasts((prev) => [...prev, { id: uid("toast"), message: "Saved to the cloud again", tone: "success" }]);
+      }
+    })();
+    saving.current = run;
+    try {
+      await run;
+    } finally {
+      saving.current = null;
+    }
+  }, [collectChanges, pushChanges]);
 
   useEffect(() => {
+    if (cloudRef.current) {
+      // Cloud account: save to Supabase shortly after the last change. Nothing goes to localStorage.
+      if (saveTimer.current) window.clearTimeout(saveTimer.current);
+      saveTimer.current = window.setTimeout(() => void saveCloud(), 700);
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Storage can be full or blocked; the app still works for this session.
     }
-  }, [state]);
+  }, [state, saveCloud]);
+
+  /** Back to the accounts saved in this browser (after a cloud account signs out). */
+  const switchToLocal = useCallback(() => {
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+    cloudRef.current = null;
+    lastSaved.current = {};
+    saveFailed.current = false;
+    setCloud(null);
+    setRecovering(false);
+    setCloudError(null);
+    setCloudStatus(supabase ? "idle" : "off");
+    setState({ ...loadState(), activeProfileId: null });
+  }, []);
+
+  /** Loads a signed-in Supabase account (and a parent's linked child) into the app. */
+  const loadCloud = useCallback(async (userId: string, quiet = false) => {
+    if (!supabase) return;
+    if (!quiet) setCloudStatus("loading");
+    try {
+      const self = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+      if (self.error) throw self.error;
+      if (!self.data) throw new Error("no-profile");
+      const me = self.data as CloudProfileRow;
+      const ids = [me.id, me.linked_student_id].filter((id): id is string => Boolean(id));
+      const [rows, docs] = await Promise.all([
+        supabase.from("profiles").select("*").in("id", ids),
+        supabase.from("app_data").select("owner_id, data").in("owner_id", ids),
+      ]);
+      if (rows.error) throw rows.error;
+      if (docs.error) throw docs.error;
+      const docMap: Record<string, CloudDoc> = {};
+      for (const row of docs.data ?? []) docMap[row.owner_id as string] = row.data as CloudDoc;
+      const profileRows = (rows.data ?? []) as CloudProfileRow[];
+      const built = buildCloudState(profileRows, docMap, me.id);
+      if (quiet && cloudRef.current?.userId !== userId) return;
+      if (quiet) built.activeProfileId = stateRef.current.activeProfileId ?? me.id;
+      const info: CloudInfo = { userId, ownerIds: profileRows.map((row) => row.id), familyCode: me.family_code };
+      lastSaved.current = {};
+      for (const id of info.ownerIds) {
+        const doc = docFor(built, id);
+        // Accounts with no saved row yet get one on the first save.
+        if (doc && docMap[id]) lastSaved.current[id] = JSON.stringify(doc);
+      }
+      cloudRef.current = info;
+      lastPull.current = Date.now();
+      setCloud(info);
+      setState(built);
+      setCloudError(null);
+      setCloudStatus("ready");
+      if (!quiet) playSound("login");
+    } catch (error) {
+      if (quiet) return;
+      const message = (error as Error)?.message === "no-profile"
+        ? "This account has no Study Compass profile. The database setup (supabase/schema.sql) may not have been run when it was made."
+        : authMessage(error as { message?: string });
+      setCloudError(message);
+      setCloudStatus("error");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    const params = new URLSearchParams(window.location.search);
+    const linkCode = params.has("code") || params.has("token_hash") || params.has("error_description");
+    const cleanUrl = () => {
+      if (window.location.search) window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    };
+    let live = true;
+
+    // Optional email template that links with ?token_hash=…&type=recovery works in any browser.
+    const tokenHash = params.get("token_hash");
+    const type = params.get("type");
+    if (tokenHash && (type === "recovery" || type === "signup" || type === "email")) {
+      client.auth.verifyOtp({ token_hash: tokenHash, type }).then(({ error }) => {
+        cleanUrl();
+        if (!live) return;
+        if (error) toast("That email link has expired or was already used. Ask for a new one.", "warn");
+        else if (type === "recovery") setRecovering(true);
+      });
+    }
+
+    const { data } = client.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecovering(true);
+      // Supabase asks not to call it again inside this callback, so carry on after it returns.
+      window.setTimeout(() => {
+        if (!live) return;
+        if (event === "INITIAL_SESSION" && linkCode && !tokenHash) {
+          cleanUrl();
+          if (!session) toast("That email link couldn't be used here. If you were confirming your email, just log in. Reset links must be opened in the browser where you asked for them.", "warn");
+        }
+        if (session && (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "PASSWORD_RECOVERY")) {
+          if (cloudRef.current?.userId !== session.user.id) void loadCloud(session.user.id);
+          return;
+        }
+        if (!session && (event === "SIGNED_OUT" || event === "INITIAL_SESSION")) {
+          if (cloudRef.current) switchToLocal();
+          else setCloudStatus((status) => (status === "checking" ? "idle" : status));
+        }
+      }, 0);
+    });
+
+    // Pick up changes made on another device (e.g. a child's progress, seen by a parent) when coming back to the tab.
+    const onVisible = () => {
+      const info = cloudRef.current;
+      if (!info) return;
+      if (document.visibilityState === "hidden") {
+        void saveCloud();
+        return;
+      }
+      if (Date.now() - lastPull.current < 30_000 || saving.current || collectChanges().length) return;
+      void loadCloud(info.userId, true);
+    };
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (cloudRef.current && collectChanges().length) {
+        void saveCloud();
+        event.preventDefault();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("beforeunload", beforeUnload);
+    return () => {
+      live = false;
+      data.subscription.unsubscribe();
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("beforeunload", beforeUnload);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const retryCloud = useCallback(() => {
+    if (!supabase) return;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void loadCloud(data.session.user.id);
+      else switchToLocal();
+    });
+  }, [loadCloud, switchToLocal]);
+
+  const finishRecovery = useCallback(() => setRecovering(false), []);
 
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
@@ -301,8 +524,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(() => {
     playSound("logout");
+    if (cloudRef.current && supabase) {
+      const client = supabase;
+      // Save the last changes, then end the Supabase session.
+      const changes = collectChanges();
+      switchToLocal();
+      void pushChanges(changes).finally(() => client.auth.signOut());
+      return;
+    }
+    if (supabase && cloudStatus === "error") {
+      // The account couldn't be loaded: end its session and go back to the log-in page.
+      void supabase.auth.signOut();
+      switchToLocal();
+      return;
+    }
     setState((prev) => ({ ...prev, activeProfileId: null }));
-  }, []);
+  }, [collectChanges, pushChanges, switchToLocal, cloudStatus]);
 
   const createAccount = useCallback(
     (input: NewAccount): { ok: true; profileId: string } | { ok: false; error: string } => {
@@ -873,6 +1110,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const resetDemo = useCallback(() => {
+    // A cloud account's data is real, not demo data.
+    if (cloudRef.current) return;
     playSound("rewind");
     removeAllBackgroundImages();
     const fresh = createSeedState();
@@ -882,6 +1121,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: StoreValue = {
     state,
+    cloudStatus,
+    cloud,
+    cloudError,
+    retryCloud,
+    recovering,
+    finishRecovery,
     activeProfile,
     activeStudent,
     toasts,

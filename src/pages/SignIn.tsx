@@ -8,6 +8,7 @@ import { HowItWorksList } from "../components/HowItWorks";
 import { HumanCheck } from "../components/HumanCheck";
 import { checkPassword } from "../lib/password";
 import { playSound } from "../lib/sound";
+import { authMessage, cloudEnabled, supabase } from "../lib/supabase";
 
 /** Set by the sign-up page so the login form can fill in the new email. */
 export const NEW_ACCOUNT_KEY = "study-compass:new-account";
@@ -106,6 +107,26 @@ export function SignInPage() {
       return;
     }
     const profile = Object.values(state.profiles).find((p) => p.email.toLowerCase() === typed);
+    // Not an account saved in this browser: try the cloud account (Supabase), if this copy has one.
+    if (!profile && supabase) {
+      setBusy(true);
+      const { error: failed } = honeypot
+        ? { error: { code: "invalid_credentials" } }
+        : await supabase.auth.signInWithPassword({ email: typed, password });
+      if (failed) {
+        setBusy(false);
+        setHuman(false);
+        playSound("error");
+        const message = authMessage(failed);
+        setError(message.startsWith("That email and password")
+          ? "That email and password don't match an account. Do the robot check again to retry."
+          : message);
+        return;
+      }
+      // Signed in: the app loads the account and opens it. Stay "busy" until then.
+      setPassword("");
+      return;
+    }
     const credential = profile ? state.credentials[profile.id] : undefined;
     setBusy(true);
     let ok = false;
@@ -287,7 +308,9 @@ export function SignInPage() {
 
           <footer className="signin-foot">
             <p>
-              <Icon name="lock" size={14} /> All profiles are fictional. Session and settings are saved to this device.
+              <Icon name="lock" size={14} /> {cloudEnabled
+                ? "Accounts you create are saved securely in the cloud. The fictional demo profiles stay on this device."
+                : "All profiles are fictional. Session and settings are saved to this device."}
             </p>
             <p className="signin-credit">Built for the GlenTech Summit I AI Hackathon challenge “Your Smart Study Space”.</p>
           </footer>
@@ -332,7 +355,7 @@ export function AuthHero() {
 
     <div className="signin-hero-foot">
       <span className="badge badge-glass">Demo data only</span>
-<span>Demo data. Everything stays in this browser.</span>
+<span>{cloudEnabled ? "Demo data stays in this browser. Your own account syncs across devices." : "Demo data. Everything stays in this browser."}</span>
     </div>
   </div>
   );

@@ -5,6 +5,7 @@ import { Shell } from "./components/Shell";
 import { SignInPage } from "./pages/SignIn";
 import { SignUpPage } from "./pages/SignUp";
 import { ResetPasswordPage } from "./pages/ResetPassword";
+import { CloudErrorPage, CloudLoading, CloudNewPasswordPage } from "./pages/CloudAccount";
 import { SettingsPage } from "./pages/Settings";
 import { StudentHome } from "./pages/student/Home";
 import { SubjectsPage, SubjectDetailPage } from "./pages/student/Subjects";
@@ -21,7 +22,7 @@ import { useAppearance } from "./app/useAppearance";
 import { EmptyState, Card, Button } from "./components/ui";
 
 export default function App() {
-  const { activeProfile } = useStore();
+  const { activeProfile, cloudStatus, recovering } = useStore();
   const { quizOpen } = useQuiz();
   const route = useRoute();
   useAppearance(activeProfile?.settings);
@@ -37,6 +38,11 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeProfile?.id]);
+
+  // Cloud accounts (Supabase): wait for the session and data, and finish a password reset first.
+  if (cloudStatus === "checking" || cloudStatus === "loading") return <CloudLoading />;
+  if (cloudStatus === "error") return <CloudErrorPage />;
+  if (recovering && activeProfile) return <CloudNewPasswordPage />;
 
   // A reset link from the email opens even if someone is signed in on this browser.
   if (route.path === "/reset" && route.query.get("token")) return <ResetPasswordPage />;

@@ -141,6 +141,19 @@ function card(front: string, back: string, status: "new" | "got" | "review" = "n
   };
 }
 
+/** Fills in settings added since a profile was saved. */
+export function mergeSettings(role: "student" | "parent", saved?: Partial<Settings>): Settings {
+  const base = settingsForRole(role);
+  if (!saved) return base;
+  return {
+    ...base,
+    ...saved,
+    homeCards: { ...base.homeCards, ...(saved.homeCards ?? {}) },
+    notifications: { ...base.notifications, ...(saved.notifications ?? {}) },
+    popQuiz: { ...(base.popQuiz ?? { enabled: false, frequency: "normal", startHour: 16, endHour: 21 }), ...(saved.popQuiz ?? {}) },
+  };
+}
+
 export function createSeedState(): AppState {
   // credentials start empty: the demo profiles log in with the shared demo password.
   const now = new Date();

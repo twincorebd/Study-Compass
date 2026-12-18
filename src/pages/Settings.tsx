@@ -65,6 +65,7 @@ export function SettingsPage() {
     setGrade,
     resetSettings,
     resetDemo,
+    cloud,
     signOut,
     updateProfile,
   } = useStore();
@@ -413,7 +414,7 @@ export function SettingsPage() {
           </details>
         </Card>
 
-        <Card title="Password and recovery" subtitle="Change your password and keep a recovery code for when you forget it.">
+        <Card title={cloud ? "Password and account" : "Password and recovery"} subtitle={cloud ? "Your account is saved online, so it works on any device. Change your password or link a parent here." : "Change your password and keep a recovery code for when you forget it."}>
           <PasswordSettings />
         </Card>
 
@@ -443,13 +444,13 @@ export function SettingsPage() {
               </Button>
             </div>
           ) : null}
-          <div className="reset-actions reset-danger">
+          {cloud ? null : <div className="reset-actions reset-danger">
             <div>
               <strong>Reset all demo data</strong>
               <p>Restores the original sample subjects, work, quizzes and profiles. You will be signed out.</p>
             </div>
             <Button variant="danger" icon="trash" onClick={() => setDemoOpen(true)}>Reset demo</Button>
-          </div>
+          </div>}
         </Card>
       </div>
 

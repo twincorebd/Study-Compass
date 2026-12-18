@@ -20,6 +20,7 @@ import {
 import { MAIL_INBOX_URL, consumeResetToken, emailResetAvailable, findResetToken, sendResetEmail } from "../lib/resetEmail";
 import { playSound } from "../lib/sound";
 import { AuthHero, PASSWORD_RESET_KEY } from "./SignIn";
+import { appUrl, authMessage, cloudEnabled, supabase } from "../lib/supabase";
 
 type Method = "email" | "code";
 
@@ -41,7 +42,7 @@ export function ResetPasswordPage() {
 
   useEffect(() => {
     let live = true;
-    emailResetAvailable().then((ok) => {
+    (cloudEnabled ? Promise.resolve(true) : emailResetAvailable()).then((ok) => {
       if (!live) return;
       setCanEmail(ok);
       if (!ok) setMethod("code");
@@ -109,7 +110,9 @@ function ResetLayout({ title, lead, children }: { title: string; lead: string; c
           {children}
           <footer className="signin-foot">
             <p>
-              <Icon name="lock" size={14} /> Reset links last 30 minutes and work once, in this browser. Lost your email and code? A linked parent can set a new password from Settings.
+              <Icon name="lock" size={14} /> {cloudEnabled
+                ? "Reset links work once, in the browser where you asked for them. Recovery codes are for accounts saved only in this browser."
+                : "Reset links last 30 minutes and work once, in this browser. Lost your email and code? A linked parent can set a new password from Settings."}
             </p>
           </footer>
         </div>
@@ -128,6 +131,8 @@ function EmailReset() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  /** The link went through Supabase (a cloud account) rather than the local mail catcher. */
+  const [viaCloud, setViaCloud] = useState(false);
   const [busy, setBusy] = useState(false);
   const clear = () => { setError(null); setNotice(null); };
 
@@ -145,7 +150,17 @@ function EmailReset() {
     setBusy(true);
     try {
       // Unknown emails get the same "check your inbox" answer, so this can't be used to find accounts.
-      if (profile) {
+      if (!profile && supabase) {
+        const { error: failed } = await supabase.auth.resetPasswordForEmail(typed, { redirectTo: appUrl() });
+        // Only problems with sending are shown; "no such account" looks the same as success.
+        if (failed && (failed.status === 429 || /rate limit|fetch|network/i.test(failed.message))) {
+          setHuman(false);
+          playSound("error");
+          return setError(authMessage(failed));
+        }
+        setViaCloud(true);
+      } else if (profile) {
+        setViaCloud(false);
         const result = await sendResetEmail(profile.id, typed);
         if (!result.ok) {
           setHuman(false);
@@ -173,13 +188,15 @@ function EmailReset() {
           <Icon name="mail" size={14} /> Check your inbox
         </p>
         <p className="reset-sent">
-          If an account uses <strong>{sentTo}</strong>, a reset link is on its way. It works for 30 minutes,
-          once, in this browser.
+          If an account uses <strong>{sentTo}</strong>, a reset link is on its way.{" "}
+          {viaCloud
+            ? "Open it in this browser. It works once; check your spam folder if it doesn't arrive."
+            : "It works for 30 minutes, once, in this browser."}
         </p>
-        <p className="reset-sent">
+        {viaCloud ? null : <p className="reset-sent">
           Testing on this computer? Emails land in the local inbox:{" "}
           <a href={MAIL_INBOX_URL} target="_blank" rel="noreferrer">{MAIL_INBOX_URL.replace("http://", "")}</a>
-        </p>
+        </p>}
         <Button variant="secondary" full icon="refresh" onClick={() => { setSentTo(null); setHuman(false); }}>
           Send another link
         </Button>
@@ -321,6 +338,7 @@ function CodeReset({ onDone }: { onDone: () => void }) {
     const profile = Object.values(state.profiles).find((p) => p.email.toLowerCase() === typedEmail);
     // The fictional demo accounts have no password of their own to reset.
     if (profile && !state.credentials[profile.id]) return setNotice(DEMO_NOTICE);
+    if (!profile && cloudEnabled) return setNotice("Recovery codes are only for accounts saved in this browser. For your online account, use “Email me a link”.");
 
     const locked = resetLockMinutes(typedEmail);
     if (locked) return setError(`Too many wrong codes. Try again in ${locked} minute${locked === 1 ? "" : "s"}.`);

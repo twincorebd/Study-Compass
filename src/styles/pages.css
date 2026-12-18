@@ -1954,3 +1954,22 @@ html[data-backdrop] .page-eyebrow {
 .reset-sent a { color: var(--accent); font-weight: 700; }
 .reset-offline { display: flex; gap: .45rem; align-items: flex-start; margin-bottom: 1rem; padding: .6rem .75rem; border-radius: .6rem; background: var(--accent-soft); }
 .reset-offline > svg { flex: none; margin-top: .2rem; }
+
+/* Cloud accounts (Supabase) */
+.cloud-loading {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+.cloud-loading .logo-mark { animation: cloud-pulse 1.4s ease-in-out infinite; }
+@keyframes cloud-pulse { 50% { opacity: 0.45; transform: scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .cloud-loading .logo-mark { animation: none; } }
+.family-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
