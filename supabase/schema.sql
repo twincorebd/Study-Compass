@@ -135,6 +135,13 @@ create policy "Update own and linked data" on public.app_data
   using (owner_id = auth.uid() or owner_id = public.my_linked_student())
   with check (owner_id = auth.uid() or owner_id = public.my_linked_student());
 
+-- Table access for signed-in users (Row Level Security above still limits which rows).
+-- Logged-out visitors get nothing, and profiles stay read-only to the browser.
+revoke all on table public.profiles from anon, authenticated;
+revoke all on table public.app_data from anon, authenticated;
+grant select on table public.profiles to authenticated;
+grant select, insert, update on table public.app_data to authenticated;
+
 -- Only the functions the app needs are callable from the browser.
 revoke all on function public.make_family_code() from public, anon, authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
