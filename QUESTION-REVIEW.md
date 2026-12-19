@@ -1,0 +1,2444 @@
+# Question review sheet
+
+Every note and question the app shows (27 notes, 405 questions), grouped by grade, subject and topic. Generated from `src/data/curriculum.ts`, `src/data/written-questions.ts` and `src/data/extra-questions.ts`; nothing in those files was changed.
+Total listed: **405 questions**.
+
+
+How to use it: read each note and question, check the answer and explanation are right for that grade, and tick the box. Write the reviewer's name and the date at the end of each topic. If something is wrong, fix it in the data file and run `npm test`.
+
+## Please check these first
+
+A script looked for likely problems: repeated prompts, and multiple-choice explanations that name a wrong option but not the marked answer. These are hints, not proof of a mistake.
+
+- The script found nothing. Every question still needs a person to read it.
+
+## Grade 5
+
+### Grade 5 · Mathematics
+
+#### Fractions
+
+- [ ] **Note: Fractions are fair shares** (`n5-math-fractions`)
+  - Summary: A fraction shows part of a whole. The bottom tells us how many equal parts, the top tells us how many we have.
+  - Key idea: The bottom number (denominator) is the number of equal parts in the whole.
+  - Key idea: The top number (numerator) is the number of parts we are talking about.
+  - Key idea: Equivalent fractions look different but are the same amount: 1/2 = 2/4 = 4/8.
+  - Key idea: To compare fractions with the same bottom number, look at the top number.
+  - Worked example: Which is bigger: 2/5 or 4/5? Both fractions have 5 equal parts. 2/5 means 2 parts, 4/5 means 4 parts. 4 parts is more than 2 parts, so 4/5 is bigger.
+
+- [ ] **1. Multiple choice** (`q5-mf-1`, core)
+  - Prompt: A pizza is cut into 4 equal slices. You eat 1 slice. What fraction did you eat?
+  - Options: A) 1/4 · B) 4/1 · C) 1/3 · D) 2/4
+  - Correct answer: 1/4
+  - Explanation: The whole has 4 equal parts and you ate 1, so the fraction is 1/4.
+- [ ] **2. Multiple choice** (`q5-mf-2`, core)
+  - Prompt: Which fraction is equivalent to 1/2?
+  - Options: A) 1/3 · B) 2/4 · C) 2/3 · D) 3/4
+  - Correct answer: 2/4
+  - Explanation: Multiply the top and bottom of 1/2 by 2: 1/2 = 2/4.
+- [ ] **3. Multiple choice** (`q5-mf-3`, hard)
+  - Prompt: Sam eats 2/8 of a pizza and Mia eats 1/4. Who ate more?
+  - Options: A) Sam · B) Mia · C) They ate the same · D) There is not enough information
+  - Correct answer: They ate the same
+  - Explanation: 2/8 simplifies to 1/4, so they ate the same amount.
+- [ ] **4. Fill in the blank** (`w5-mf-blank`, core)
+  - Prompt: 3/4 of a pizza is left. The fraction that has been eaten is ____.
+  - Correct answer: 1/4
+  - Also accepted: 1/4 · one quarter · a quarter · quarter · one fourth
+  - Explanation: The whole pizza is 4/4. 4/4 − 3/4 = 1/4 has been eaten.
+- [ ] **5. Short answer** (`w5-mf-short`, core)
+  - Prompt: What is 1/5 + 2/5? Write your answer as a fraction.
+  - Correct answer: 3/5
+  - Also accepted: 3/5
+  - Explanation: The bottom numbers are the same, so add the top numbers: 1 + 2 = 3, giving 3/5.
+- [ ] **6. Long answer** (`w5-mf-long`, core)
+  - Prompt: Sam says 1/8 is bigger than 1/4 because 8 is bigger than 4. Explain why Sam is wrong.
+  - Correct answer: The bottom number tells you how many pieces the whole is cut into. 1/8 means the whole is cut into 8 pieces, so each piece is smaller than a quarter. So 1/4 is bigger than 1/8.
+  - Key points (2 needed, at least 10 words): The whole is cut into more pieces · So each piece is smaller · Talks about the bottom number (denominator)
+  - Model answer: The bottom number tells you how many pieces the whole is cut into. 1/8 means the whole is cut into 8 pieces, so each piece is smaller than a quarter. So 1/4 is bigger than 1/8.
+  - Explanation: A bigger denominator means more, smaller pieces of the same whole.
+- [ ] **7. Multiple choice** (`x5-mf-m1`, core)
+  - Prompt: What is 1/2 of 10?
+  - Options: A) 5 · B) 2 · C) 8 · D) 20
+  - Correct answer: 5
+  - Explanation: Half of 10 means 10 shared into 2 equal groups: 10 ÷ 2 = 5.
+- [ ] **8. Multiple choice** (`x5-mf-m2`, core)
+  - Prompt: Which fraction is the smallest?
+  - Options: A) 1/2 · B) 1/10 · C) 1/3 · D) 1/5
+  - Correct answer: 1/10
+  - Explanation: All have 1 on top. The bigger the bottom number, the smaller each piece, so 1/10 is smallest.
+- [ ] **9. Multiple choice** (`x5-mf-m3`, core)
+  - Prompt: What is 3/6 in its simplest form?
+  - Options: A) 1/3 · B) 3/2 · C) 1/2 · D) 2/3
+  - Correct answer: 1/2
+  - Explanation: Divide the top and bottom by 3: 3/6 = 1/2.
+- [ ] **10. Multiple choice** (`x5-mf-m4`, core)
+  - Prompt: A cake is cut into 8 equal pieces and 3 are eaten. What fraction is left?
+  - Options: A) 3/8 · B) 8/5 · C) 5/3 · D) 5/8
+  - Correct answer: 5/8
+  - Explanation: 8 − 3 = 5 pieces are left out of 8, so 5/8 is left.
+- [ ] **11. Multiple choice** (`x5-mf-m5`, hard)
+  - Prompt: What is 1/4 of 20?
+  - Options: A) 5 · B) 4 · C) 10 · D) 80
+  - Correct answer: 5
+  - Explanation: A quarter means dividing by 4: 20 ÷ 4 = 5.
+- [ ] **12. Fill in the blank** (`x5-mf-b1`, core)
+  - Prompt: 2/4 = 1/____
+  - Correct answer: 2
+  - Also accepted: 2
+  - Explanation: Divide the top and bottom of 2/4 by 2 to get 1/2.
+- [ ] **13. Fill in the blank** (`x5-mf-b2`, core)
+  - Prompt: 1/3 + 1/3 = ____/3
+  - Correct answer: 2
+  - Also accepted: 2
+  - Explanation: The bottom numbers match, so add the tops: 1 + 1 = 2, giving 2/3.
+- [ ] **14. Short answer** (`x5-mf-s1`, core)
+  - Prompt: What is 1/3 of 12?
+  - Correct answer: 4
+  - Also accepted: 4 · four
+  - Explanation: One third means dividing by 3: 12 ÷ 3 = 4.
+- [ ] **15. Short answer** (`x5-mf-s2`, core)
+  - Prompt: Write a fraction that is equivalent to 1/3.
+  - Correct answer: 2/6
+  - Also accepted: 2/6 · 3/9 · 4/12 · 5/15 · 6/18 · 10/30
+  - Explanation: Multiply the top and bottom by the same number, e.g. 1/3 = 2/6.
+
+Reviewed by: ________  Date: ________
+
+#### Multiplication & division
+
+- [ ] **Note: Groups and sharing** (`n5-math-multiply`)
+  - Summary: Multiplication puts equal groups together. Division splits a total into equal groups.
+  - Key idea: 6 × 7 means 6 groups of 7, which is 42.
+  - Key idea: Division is the opposite of multiplication: 42 ÷ 6 = 7.
+  - Key idea: Arrays and number lines can help you see equal groups.
+  - Key idea: Check division with multiplication: 48 ÷ 6 = 8 because 8 × 6 = 48.
+  - Worked example: There are 4 boxes with 6 pencils each. How many pencils? Each box is one equal group of 6. 4 groups of 6 means 4 × 6. 4 × 6 = 24 pencils.
+
+- [ ] **1. Multiple choice** (`q5-md-1`, core)
+  - Prompt: What is 6 × 7?
+  - Options: A) 36 · B) 40 · C) 42 · D) 48
+  - Correct answer: 42
+  - Explanation: 6 groups of 7 make 42. You can count 7, 14, 21, 28, 35, 42.
+- [ ] **2. Multiple choice** (`q5-md-2`, core)
+  - Prompt: What is 48 ÷ 6?
+  - Options: A) 6 · B) 7 · C) 8 · D) 9
+  - Correct answer: 8
+  - Explanation: 6 × 8 = 48, so 48 ÷ 6 = 8.
+- [ ] **3. Multiple choice** (`q5-md-3`, hard)
+  - Prompt: A box holds 8 pencils. 5 boxes are full and 1 box has 3 pencils. How many pencils are there?
+  - Options: A) 40 · B) 43 · C) 45 · D) 48
+  - Correct answer: 43
+  - Explanation: 5 × 8 = 40, then add the 3 loose pencils: 43.
+- [ ] **4. Fill in the blank** (`w5-mm-blank`, core)
+  - Prompt: 7 × 8 = ____
+  - Correct answer: 56
+  - Also accepted: 56
+  - Explanation: 7 × 8 = 56. A trick: 5, 6, 7, 8 → 56 = 7 × 8.
+- [ ] **5. Short answer** (`w5-mm-short`, core)
+  - Prompt: 24 stickers are shared equally between 4 friends. How many stickers does each friend get?
+  - Correct answer: 6
+  - Also accepted: 6 · six
+  - Explanation: 24 ÷ 4 = 6, because 4 × 6 = 24.
+- [ ] **6. Long answer** (`w5-mm-long`, core)
+  - Prompt: Explain how you could work out 6 × 15 in your head.
+  - Correct answer: Split 15 into 10 and 5. 6 × 10 = 60 and 6 × 5 = 30. Add them together: 60 + 30 = 90.
+  - Key points (3 needed, at least 10 words): Split 15 into 10 and 5 (or similar) · 6 × 10 = 60 · 6 × 5 = 30 · Add the parts to get 90
+  - Model answer: Split 15 into 10 and 5. 6 × 10 = 60 and 6 × 5 = 30. Add them together: 60 + 30 = 90.
+  - Explanation: Splitting a number into tens and ones makes mental multiplication easier.
+- [ ] **7. Multiple choice** (`x5-mm-m1`, core)
+  - Prompt: What is 9 × 4?
+  - Options: A) 32 · B) 36 · C) 45 · D) 13
+  - Correct answer: 36
+  - Explanation: 9 × 4 = 36. You can double 9 to get 18, then double again to get 36.
+- [ ] **8. Multiple choice** (`x5-mm-m2`, core)
+  - Prompt: What is 56 ÷ 7?
+  - Options: A) 7 · B) 9 · C) 8 · D) 6
+  - Correct answer: 8
+  - Explanation: 7 × 8 = 56, so 56 ÷ 7 = 8.
+- [ ] **9. Multiple choice** (`x5-mm-m3`, core)
+  - Prompt: Which number sentence matches '3 bags with 5 apples in each'?
+  - Options: A) 3 + 5 · B) 5 ÷ 3 · C) 5 − 3 · D) 3 × 5
+  - Correct answer: 3 × 5
+  - Explanation: Equal groups mean multiplication: 3 groups of 5 is 3 × 5 = 15.
+- [ ] **10. Multiple choice** (`x5-mm-m4`, hard)
+  - Prompt: What is 25 ÷ 4?
+  - Options: A) 6 remainder 1 · B) 5 remainder 5 · C) 6 · D) 7 remainder 3
+  - Correct answer: 6 remainder 1
+  - Explanation: 4 × 6 = 24, and 25 − 24 = 1, so the answer is 6 remainder 1.
+- [ ] **11. Multiple choice** (`x5-mm-m5`, core)
+  - Prompt: What is 12 × 10?
+  - Options: A) 1210 · B) 120 · C) 22 · D) 12
+  - Correct answer: 120
+  - Explanation: Multiplying by 10 moves every digit one place to the left: 12 × 10 = 120.
+- [ ] **12. Fill in the blank** (`x5-mm-b1`, core)
+  - Prompt: 8 × 9 = ____
+  - Correct answer: 72
+  - Also accepted: 72
+  - Explanation: 8 × 9 = 72. Check: 8 × 10 = 80, take away one 8 to get 72.
+- [ ] **13. Fill in the blank** (`x5-mm-b2`, core)
+  - Prompt: 63 ÷ 9 = ____
+  - Correct answer: 7
+  - Also accepted: 7
+  - Explanation: 9 × 7 = 63, so 63 ÷ 9 = 7.
+- [ ] **14. Short answer** (`x5-mm-s1`, core)
+  - Prompt: 30 children sit in rows of 5. How many rows are there?
+  - Correct answer: 6
+  - Also accepted: 6 · six
+  - Explanation: 30 ÷ 5 = 6 rows.
+- [ ] **15. Short answer** (`x5-mm-s2`, core)
+  - Prompt: A pack has 4 yoghurts. How many yoghurts are in 7 packs?
+  - Correct answer: 28
+  - Also accepted: 28 · twenty-eight · twenty eight
+  - Explanation: 7 packs of 4 is 7 × 4 = 28.
+
+Reviewed by: ________  Date: ________
+
+#### Area & perimeter
+
+- [ ] **Note: Space inside and around** (`n5-math-area`)
+  - Summary: Perimeter is the distance around a shape. Area is the space inside it, measured in square units.
+  - Key idea: Perimeter of a rectangle = 2 × (length + width).
+  - Key idea: Area of a rectangle = length × width.
+  - Key idea: Area is measured in square centimetres (cm²) or square metres (m²).
+  - Key idea: A square has four equal sides, so its perimeter is 4 × side.
+  - Worked example: A rectangle is 5 cm long and 3 cm wide. Find its area and perimeter. Area = 5 × 3 = 15 cm². Perimeter = 5 + 3 + 5 + 3 = 16 cm. Or 2 × (5 + 3) = 16 cm.
+
+- [ ] **1. Multiple choice** (`q5-map-1`, core)
+  - Prompt: What is the area of a rectangle 5 cm long and 3 cm wide?
+  - Options: A) 8 cm² · B) 15 cm² · C) 16 cm² · D) 30 cm²
+  - Correct answer: 15 cm²
+  - Explanation: Area of a rectangle = length × width = 5 × 3 = 15 cm².
+- [ ] **2. Multiple choice** (`q5-map-2`, core)
+  - Prompt: What is the perimeter of a square with sides of 4 cm?
+  - Options: A) 8 cm · B) 12 cm · C) 16 cm · D) 20 cm
+  - Correct answer: 16 cm
+  - Explanation: A square has 4 equal sides: 4 × 4 = 16 cm.
+- [ ] **3. Multiple choice** (`q5-map-3`, hard)
+  - Prompt: A rectangle has an area of 24 cm² and a length of 6 cm. What is its width?
+  - Options: A) 3 cm · B) 4 cm · C) 6 cm · D) 18 cm
+  - Correct answer: 4 cm
+  - Explanation: Area = length × width, so width = 24 ÷ 6 = 4 cm.
+- [ ] **4. Fill in the blank** (`w5-ma-blank`, core)
+  - Prompt: A rectangle is 5 cm long and 3 cm wide. Its area is ____ square centimetres.
+  - Correct answer: 15
+  - Also accepted: 15
+  - Explanation: Area of a rectangle = length × width = 5 × 3 = 15 cm².
+- [ ] **5. Short answer** (`w5-ma-short`, core)
+  - Prompt: A square has sides of 4 m. What is its perimeter?
+  - Correct answer: 16
+  - Also accepted: 16 · 16 m · 16 metres
+  - Explanation: Perimeter is the distance around: 4 + 4 + 4 + 4 = 16 m.
+- [ ] **6. Long answer** (`w5-ma-long`, core)
+  - Prompt: Explain the difference between area and perimeter. Use a rectangle as an example.
+  - Correct answer: Perimeter is the distance around the outside of a shape, so you add all the sides. Area is the space inside, so for a rectangle you multiply length by width. A 5 cm by 3 cm rectangle has a perimeter of 16 cm and an area of 15 cm².
+  - Key points (3 needed, at least 15 words): Perimeter is the distance around the outside · Area is the space inside · Perimeter: add the sides · Area: multiply length by width
+  - Model answer: Perimeter is the distance around the outside of a shape, so you add all the sides. Area is the space inside, so for a rectangle you multiply length by width. A 5 cm by 3 cm rectangle has a perimeter of 16 cm and an area of 15 cm².
+  - Explanation: Perimeter is measured in cm, area in square cm (cm²).
+- [ ] **7. Multiple choice** (`x5-ma-m1`, core)
+  - Prompt: What is the area of a square with sides of 6 cm?
+  - Options: A) 24 cm² · B) 12 cm² · C) 36 cm² · D) 6 cm²
+  - Correct answer: 36 cm²
+  - Explanation: Area = length × width = 6 × 6 = 36 cm².
+- [ ] **8. Multiple choice** (`x5-ma-m2`, core)
+  - Prompt: What is the perimeter of a rectangle 7 cm long and 2 cm wide?
+  - Options: A) 14 cm · B) 16 cm · C) 9 cm · D) 18 cm
+  - Correct answer: 18 cm
+  - Explanation: Add all four sides: 7 + 2 + 7 + 2 = 18 cm.
+- [ ] **9. Multiple choice** (`x5-ma-m3`, core)
+  - Prompt: Which unit is used for area?
+  - Options: A) cm² · B) cm · C) kg · D) litres
+  - Correct answer: cm²
+  - Explanation: Area counts squares, so it uses square units like cm².
+- [ ] **10. Multiple choice** (`x5-ma-m4`, core)
+  - Prompt: What is perimeter?
+  - Options: A) The space inside a shape · B) The distance all the way around a shape · C) The number of corners · D) The height of a shape
+  - Correct answer: The distance all the way around a shape
+  - Explanation: Perimeter is the total length of the edges around a shape.
+- [ ] **11. Multiple choice** (`x5-ma-m5`, hard)
+  - Prompt: Which shape has an area of 12 cm²?
+  - Options: A) A 2 cm by 5 cm rectangle · B) A 6 cm by 6 cm square · C) A 3 cm by 4 cm rectangle · D) A 12 cm by 12 cm square
+  - Correct answer: A 3 cm by 4 cm rectangle
+  - Explanation: 3 × 4 = 12 cm². The others are 36, 10 and 144 cm².
+- [ ] **12. Fill in the blank** (`x5-ma-b1`, core)
+  - Prompt: A rectangle is 4 cm by 2 cm. Its area is ____ cm².
+  - Correct answer: 8
+  - Also accepted: 8
+  - Explanation: Area = 4 × 2 = 8 cm².
+- [ ] **13. Fill in the blank** (`x5-ma-b2`, core)
+  - Prompt: A rectangle is 4 cm by 2 cm. Its perimeter is ____ cm.
+  - Correct answer: 12
+  - Also accepted: 12
+  - Explanation: Perimeter = 4 + 2 + 4 + 2 = 12 cm.
+- [ ] **14. Short answer** (`x5-ma-s1`, core)
+  - Prompt: A square has a perimeter of 20 cm. How long is each side in cm?
+  - Correct answer: 5
+  - Also accepted: 5 · five
+  - Explanation: A square has 4 equal sides: 20 ÷ 4 = 5 cm.
+- [ ] **15. Short answer** (`x5-ma-s2`, core)
+  - Prompt: A garden is 10 m long and 3 m wide. What is its area in m²?
+  - Correct answer: 30
+  - Also accepted: 30 · thirty
+  - Explanation: Area = 10 × 3 = 30 m².
+
+Reviewed by: ________  Date: ________
+
+### Grade 5 · Science
+
+#### Plants
+
+- [ ] **Note: How plants make food** (`n5-science-plants`)
+  - Summary: Plants use sunlight, water and carbon dioxide to make food in their leaves. This is called photosynthesis.
+  - Key idea: Roots take in water and minerals from the soil.
+  - Key idea: Leaves catch sunlight and take in carbon dioxide from the air.
+  - Key idea: Photosynthesis makes glucose (sugar) and releases oxygen.
+  - Key idea: Stems carry water up and hold the leaves towards the light.
+  - Worked example: Why does a plant kept in a dark cupboard turn yellow? Without light the plant cannot photosynthesise. It cannot make glucose for energy. The leaves lose their green colour and the plant weakens.
+
+- [ ] **1. Multiple choice** (`q5-sp-1`, core)
+  - Prompt: Which part of a plant takes in water from the soil?
+  - Options: A) Roots · B) Leaves · C) Flowers · D) Petals
+  - Correct answer: Roots
+  - Explanation: Roots absorb water and minerals from the soil.
+- [ ] **2. Multiple choice** (`q5-sp-2`, core)
+  - Prompt: What three things does a plant need for photosynthesis?
+  - Options: A) Sunlight, water and soil · B) Sunlight, water and carbon dioxide · C) Oxygen, soil and warmth · D) Water, sugar and oxygen
+  - Correct answer: Sunlight, water and carbon dioxide
+  - Explanation: Plants combine sunlight, water and carbon dioxide to make glucose and release oxygen.
+- [ ] **3. Multiple choice** (`q5-sp-3`, hard)
+  - Prompt: A healthy green plant is moved into a dark cupboard for a week. What is most likely to happen?
+  - Options: A) It will grow faster · B) It will make more flowers · C) Its leaves will turn yellow and it will stop making food · D) Nothing will change
+  - Correct answer: Its leaves will turn yellow and it will stop making food
+  - Explanation: Without sunlight the plant cannot photosynthesise, so it cannot make food and its leaves lose their green colour.
+- [ ] **4. Fill in the blank** (`w5-sp-blank`, core)
+  - Prompt: Plants make their own food in their leaves using sunlight. This process is called ____.
+  - Correct answer: photosynthesis
+  - Also accepted: photosynthesis
+  - Explanation: Photosynthesis uses light, water and carbon dioxide to make food (sugar) and oxygen.
+- [ ] **5. Short answer** (`w5-sp-short`, core)
+  - Prompt: Name the part of a plant that takes in water from the soil.
+  - Correct answer: roots
+  - Also accepted: roots · root
+  - Explanation: Roots take in water and minerals from the soil and hold the plant in place.
+- [ ] **6. Long answer** (`w5-sp-long`, core)
+  - Prompt: Describe three things a plant needs to grow well, and say why one of them is important.
+  - Correct answer: A plant needs water, light and air. It also takes nutrients from the soil. Light is important because the leaves use it to make food by photosynthesis.
+  - Key points (3 needed, at least 15 words): Water · Light · Air / carbon dioxide · Nutrients from soil · Says why one is needed
+  - Model answer: A plant needs water, light and air. It also takes nutrients from the soil. Light is important because the leaves use it to make food by photosynthesis.
+  - Explanation: Plants need water, light, air (carbon dioxide), nutrients and the right temperature.
+- [ ] **7. Multiple choice** (`x5-sp-m1`, core)
+  - Prompt: Which part of a plant makes food using sunlight?
+  - Options: A) Roots · B) Seeds · C) Flowers · D) Leaves
+  - Correct answer: Leaves
+  - Explanation: Leaves contain chlorophyll, which traps sunlight to make food.
+- [ ] **8. Multiple choice** (`x5-sp-m2`, core)
+  - Prompt: What does the stem of a plant do?
+  - Options: A) Holds the plant up and carries water · B) Makes seeds · C) Only soaks up sunlight · D) Attracts bees
+  - Correct answer: Holds the plant up and carries water
+  - Explanation: The stem supports the plant and carries water from the roots to the leaves.
+- [ ] **9. Multiple choice** (`x5-sp-m3`, core)
+  - Prompt: Which gas do plants take in from the air to make food?
+  - Options: A) Oxygen · B) Carbon dioxide · C) Nitrogen · D) Helium
+  - Correct answer: Carbon dioxide
+  - Explanation: Plants use carbon dioxide, water and sunlight to make food.
+- [ ] **10. Multiple choice** (`x5-sp-m4`, core)
+  - Prompt: Why are many flowers brightly coloured?
+  - Options: A) To store water · B) To keep warm · C) To attract insects for pollination · D) To scare animals away
+  - Correct answer: To attract insects for pollination
+  - Explanation: Bright petals attract insects, which carry pollen between flowers.
+- [ ] **11. Multiple choice** (`x5-sp-m5`, hard)
+  - Prompt: A plant is watered with very salty water every day. What will most likely happen?
+  - Options: A) It grows faster · B) Nothing changes · C) It turns blue · D) It wilts and becomes unhealthy
+  - Correct answer: It wilts and becomes unhealthy
+  - Explanation: Salty water damages the roots, so the plant cannot take in the water it needs and wilts.
+- [ ] **12. Fill in the blank** (`x5-sp-b1`, core)
+  - Prompt: Plants give out the gas ____ when they make food.
+  - Correct answer: oxygen
+  - Also accepted: oxygen · o2
+  - Explanation: Photosynthesis makes food and gives out oxygen.
+- [ ] **13. Fill in the blank** (`x5-sp-b2`, core)
+  - Prompt: The part of a plant that can grow into a new plant is the ____.
+  - Correct answer: seed
+  - Also accepted: seed · seeds
+  - Explanation: A seed contains a tiny plant and a food store.
+- [ ] **14. Short answer** (`x5-sp-s1`, core)
+  - Prompt: Name the green substance in leaves that traps sunlight.
+  - Correct answer: chlorophyll
+  - Also accepted: chlorophyll · chlorophyl
+  - Explanation: Chlorophyll is the green pigment that absorbs light for photosynthesis.
+- [ ] **15. Short answer** (`x5-sp-s2`, core)
+  - Prompt: What do insects carry from flower to flower to help plants make seeds?
+  - Correct answer: pollen
+  - Also accepted: pollen
+  - Explanation: Insects carry pollen between flowers, which is called pollination.
+
+Reviewed by: ________  Date: ________
+
+#### Water cycle
+
+- [ ] **Note: The journey of water** (`n5-science-water`)
+  - Summary: Water moves between the sea, sky and land in a repeating cycle.
+  - Key idea: Evaporation: the Sun heats water and it becomes water vapour.
+  - Key idea: Condensation: the vapour cools high up and forms tiny droplets (clouds).
+  - Key idea: Precipitation: droplets join and fall as rain, hail or snow.
+  - Key idea: Collection: water gathers in rivers, lakes and oceans and the cycle repeats.
+  - Worked example: Why do puddles disappear after a sunny day? The Sun warms the puddle. The water evaporates into water vapour. The vapour rises and may later form clouds.
+
+- [ ] **1. Multiple choice** (`q5-sw-1`, core)
+  - Prompt: What is it called when water turns into water vapour?
+  - Options: A) Condensation · B) Evaporation · C) Precipitation · D) Freezing
+  - Correct answer: Evaporation
+  - Explanation: Evaporation happens when heat gives water enough energy to become a gas.
+- [ ] **2. Multiple choice** (`q5-sw-2`, core)
+  - Prompt: What forms when water vapour cools high in the sky?
+  - Options: A) Clouds · B) Rivers · C) Soil · D) Sunlight
+  - Correct answer: Clouds
+  - Explanation: Cooling vapour condenses into tiny droplets that gather as clouds.
+- [ ] **3. Multiple choice** (`q5-sw-3`, hard)
+  - Prompt: Which order matches the water cycle?
+  - Options: A) Condensation → evaporation → precipitation · B) Evaporation → condensation → precipitation · C) Precipitation → condensation → evaporation · D) Evaporation → precipitation → condensation
+  - Correct answer: Evaporation → condensation → precipitation
+  - Explanation: Water evaporates, vapour condenses into clouds, then falls as precipitation.
+- [ ] **4. Fill in the blank** (`w5-sw-blank`, core)
+  - Prompt: When water vapour cools and turns back into tiny droplets that form clouds, it is called ____.
+  - Correct answer: condensation
+  - Also accepted: condensation
+  - Explanation: Condensation is gas turning into liquid when it cools.
+- [ ] **5. Short answer** (`w5-sw-short`, core)
+  - Prompt: What is the name for water falling from clouds as rain, snow or hail?
+  - Correct answer: precipitation
+  - Also accepted: precipitation
+  - Explanation: Any water falling from clouds is called precipitation.
+- [ ] **6. Long answer** (`w5-sw-long`, core)
+  - Prompt: Explain the water cycle in order, starting with water in the sea.
+  - Correct answer: The sun heats water in the sea and it evaporates into water vapour. The vapour cools and condenses into clouds. Water falls as rain or snow (precipitation), then collects in rivers and flows back to the sea.
+  - Key points (3 needed, at least 15 words): The sun heats the water · Evaporation · Condensation forms clouds · Precipitation (rain, snow) · Water collects and flows back
+  - Model answer: The sun heats water in the sea and it evaporates into water vapour. The vapour cools and condenses into clouds. Water falls as rain or snow (precipitation), then collects in rivers and flows back to the sea.
+  - Explanation: Evaporation → condensation → precipitation → collection, again and again.
+- [ ] **7. Multiple choice** (`x5-sw-m1`, core)
+  - Prompt: What heats the water in seas and lakes so it evaporates?
+  - Options: A) The Sun · B) The Moon · C) The wind · D) Rocks
+  - Correct answer: The Sun
+  - Explanation: Energy from the Sun warms the water and turns some of it into water vapour.
+- [ ] **8. Multiple choice** (`x5-sw-m2`, core)
+  - Prompt: Rain, snow, sleet and hail are all types of...
+  - Options: A) evaporation · B) precipitation · C) condensation · D) collection
+  - Correct answer: precipitation
+  - Explanation: Water falling from clouds in any form is called precipitation.
+- [ ] **9. Multiple choice** (`x5-sw-m3`, core)
+  - Prompt: Where does rainwater collect after it falls?
+  - Options: A) In the Sun · B) Only in clouds · C) In rivers, lakes and seas · D) Nowhere
+  - Correct answer: In rivers, lakes and seas
+  - Explanation: Rain runs into rivers, lakes and seas or soaks into the ground. This is collection.
+- [ ] **10. Multiple choice** (`x5-sw-m4`, hard)
+  - Prompt: Why do water droplets form on the outside of a cold glass of juice?
+  - Options: A) Water leaks through the glass · B) The glass melts · C) The juice evaporates · D) Water vapour in the air condenses on the cold glass
+  - Correct answer: Water vapour in the air condenses on the cold glass
+  - Explanation: Water vapour in the air cools when it touches the cold glass and turns back into liquid: condensation.
+- [ ] **11. Multiple choice** (`x5-sw-m5`, core)
+  - Prompt: Water vapour is water in which state?
+  - Options: A) Gas · B) Liquid · C) Solid · D) Rock
+  - Correct answer: Gas
+  - Explanation: Water vapour is water as a gas.
+- [ ] **12. Fill in the blank** (`x5-sw-b1`, core)
+  - Prompt: Ice turning into liquid water is called ____.
+  - Correct answer: melting
+  - Also accepted: melting · melt
+  - Explanation: When ice warms up it melts and becomes liquid water.
+- [ ] **13. Fill in the blank** (`x5-sw-b2`, core)
+  - Prompt: Pure water freezes into ice at ____ °C.
+  - Correct answer: 0
+  - Also accepted: 0 · zero
+  - Explanation: Water freezes at 0 °C.
+- [ ] **14. Short answer** (`x5-sw-s1`, core)
+  - Prompt: Name one type of precipitation.
+  - Correct answer: rain
+  - Also accepted: rain · snow · hail · sleet · drizzle
+  - Explanation: Rain, snow, sleet and hail are all precipitation.
+- [ ] **15. Short answer** (`x5-sw-s2`, core)
+  - Prompt: Why do puddles dry up faster on a sunny day?
+  - Correct answer: evaporat
+  - Also accepted: evaporat · heat · sun · warm
+  - Explanation: The Sun's heat makes the water evaporate faster into water vapour.
+
+Reviewed by: ________  Date: ________
+
+#### Forces & magnets
+
+- [ ] **Note: Pushes, pulls and magnets** (`n5-science-forces`)
+  - Summary: A force is a push or a pull. Magnets push or pull some metals without touching them.
+  - Key idea: Forces can start, stop, speed up or change the direction of an object.
+  - Key idea: Friction is a force that slows things sliding or rolling.
+  - Key idea: Unlike magnetic poles attract; like poles repel.
+  - Key idea: Only some metals, like iron and steel, are magnetic.
+  - Worked example: A ball rolls across grass and stops. Why? Friction acts between the ball and the grass. Friction pushes against the ball's motion. It slows the ball until it stops.
+
+- [ ] **1. Multiple choice** (`q5-sf-1`, core)
+  - Prompt: What is a push or a pull called?
+  - Options: A) A force · B) A magnet · C) A speed · D) A shape
+  - Correct answer: A force
+  - Explanation: A force is a push or a pull that can change an object's motion.
+- [ ] **2. Multiple choice** (`q5-sf-2`, core)
+  - Prompt: What happens when two magnet poles that are different (unlike) are put together?
+  - Options: A) They repel · B) They attract · C) They melt · D) Nothing happens
+  - Correct answer: They attract
+  - Explanation: Unlike poles (north and south) attract each other; like poles repel.
+- [ ] **3. Multiple choice** (`q5-sf-3`, hard)
+  - Prompt: A ball rolls across grass and gradually stops. What force slows it down?
+  - Options: A) Gravity · B) Magnetism · C) Friction · D) Air pressure
+  - Correct answer: Friction
+  - Explanation: Friction between the ball and the grass pushes against its motion, slowing it down.
+- [ ] **4. Fill in the blank** (`w5-sf-blank`, core)
+  - Prompt: A magnet has two ends called the north pole and the ____ pole.
+  - Correct answer: south
+  - Also accepted: south
+  - Explanation: Every magnet has a north pole and a south pole.
+- [ ] **5. Short answer** (`w5-sf-short`, core)
+  - Prompt: Name a force that slows down a moving bicycle.
+  - Correct answer: friction
+  - Also accepted: friction · air resistance · drag
+  - Explanation: Friction between the tyres and the road, and air resistance, both slow a bicycle down.
+- [ ] **6. Long answer** (`w5-sf-long`, core)
+  - Prompt: Explain what happens when you bring two magnets together, first north pole to north pole, then north pole to south pole.
+  - Correct answer: North to north, the magnets push apart because the same poles repel. North to south, they pull together because opposite poles attract.
+  - Key points (3 needed, at least 12 words): Same poles repel (push apart) · Different poles attract (pull together) · Names like / same poles · Names opposite / different poles
+  - Model answer: North to north, the magnets push apart because the same poles repel. North to south, they pull together because opposite poles attract.
+  - Explanation: Like poles repel; unlike poles attract.
+- [ ] **7. Multiple choice** (`x5-sf-m1`, core)
+  - Prompt: Which of these is attracted to a magnet?
+  - Options: A) A plastic spoon · B) An iron nail · C) A wooden block · D) A glass marble
+  - Correct answer: An iron nail
+  - Explanation: Iron is a magnetic metal, so an iron nail is attracted to a magnet.
+- [ ] **8. Multiple choice** (`x5-sf-m2`, core)
+  - Prompt: What is the force of air pushing against a moving object called?
+  - Options: A) Gravity · B) Magnetism · C) Air resistance · D) Upthrust
+  - Correct answer: Air resistance
+  - Explanation: Air resistance pushes against things moving through air and slows them down.
+- [ ] **9. Multiple choice** (`x5-sf-m3`, core)
+  - Prompt: Which surface has the most friction?
+  - Options: A) Ice · B) A polished floor · C) Glass · D) Sandpaper
+  - Correct answer: Sandpaper
+  - Explanation: Rough surfaces like sandpaper grip more, so they have more friction.
+- [ ] **10. Multiple choice** (`x5-sf-m4`, core)
+  - Prompt: What happens when two north poles of magnets are pushed together?
+  - Options: A) They repel · B) They attract · C) Nothing happens · D) They stick together forever
+  - Correct answer: They repel
+  - Explanation: Like poles (north and north) repel, or push each other away.
+- [ ] **11. Multiple choice** (`x5-sf-m5`, hard)
+  - Prompt: Why do trainers have bumpy rubber soles?
+  - Options: A) To look nice · B) To increase friction so you do not slip · C) To make you lighter · D) To repel water
+  - Correct answer: To increase friction so you do not slip
+  - Explanation: Bumpy, grippy soles increase friction with the ground so your feet do not slide.
+- [ ] **12. Fill in the blank** (`x5-sf-b1`, core)
+  - Prompt: Like poles ____ each other.
+  - Correct answer: repel
+  - Also accepted: repel · push away · push
+  - Explanation: Two north poles or two south poles repel.
+- [ ] **13. Fill in the blank** (`x5-sf-b2`, core)
+  - Prompt: The force that pulls things down towards the Earth is ____.
+  - Correct answer: gravity
+  - Also accepted: gravity
+  - Explanation: Gravity pulls objects towards the centre of the Earth.
+- [ ] **14. Short answer** (`x5-sf-s1`, core)
+  - Prompt: Name a metal that is attracted to a magnet.
+  - Correct answer: iron
+  - Also accepted: iron · steel · nickel · cobalt
+  - Explanation: Iron, steel, nickel and cobalt are magnetic metals.
+- [ ] **15. Short answer** (`x5-sf-s2`, core)
+  - Prompt: Do you use a push or a pull to open a drawer?
+  - Correct answer: pull
+  - Also accepted: pull
+  - Explanation: You pull a drawer towards you to open it.
+
+Reviewed by: ________  Date: ________
+
+### Grade 5 · English
+
+#### Punctuation
+
+- [ ] **Note: Punctuation that helps readers** (`n5-english-punctuation`)
+  - Summary: Full stops, capital letters, question marks and apostrophes help readers understand where ideas start and end.
+  - Key idea: Start every sentence with a capital letter and end with a full stop, question mark or exclamation mark.
+  - Key idea: Names, days and places also start with capital letters.
+  - Key idea: Use an apostrophe to show missing letters (do not → don't) or possession (Maya's bag).
+  - Key idea: Use commas to separate items in a list.
+  - Worked example: Fix this sentence: where is my book It is a question, so start with a capital W. End with a question mark. Result: Where is my book?
+
+- [ ] **1. Multiple choice** (`q5-ep-1`, core)
+  - Prompt: Which sentence is punctuated correctly?
+  - Options: A) where is my book · B) Where is my book. · C) Where is my book? · D) where is my book?
+  - Correct answer: Where is my book?
+  - Explanation: A question starts with a capital letter and ends with a question mark.
+- [ ] **2. Multiple choice** (`q5-ep-2`, core)
+  - Prompt: Which word needs a capital letter? 'on Monday we have football.'
+  - Options: A) on · B) Monday · C) we · D) football
+  - Correct answer: Monday
+  - Explanation: Days of the week always begin with a capital letter.
+- [ ] **3. Multiple choice** (`q5-ep-3`, hard)
+  - Prompt: Which sentence uses the apostrophe correctly for one dog owning a bowl?
+  - Options: A) The dogs bowl is empty. · B) The dog's bowl is empty. · C) The dogs' bowl is empty. · D) The dog's bowl are empty.
+  - Correct answer: The dog's bowl is empty.
+  - Explanation: For one dog, add apostrophe + s: dog's. 'Dogs' is correct for more than one dog.
+- [ ] **4. Fill in the blank** (`w5-ep-blank`, core)
+  - Prompt: Type the missing punctuation mark: "Where are you going____"
+  - Correct answer: ?
+  - Also accepted: ? · question mark
+  - Explanation: It is a question, so it ends with a question mark.
+- [ ] **5. Short answer** (`w5-ep-short`, core)
+  - Prompt: Use an apostrophe to show who owns it: "the bag belonging to Tom"
+  - Correct answer: tom's bag
+  - Also accepted: tom's bag (exact: numbers not compared by value)
+  - Explanation: Add 's to the owner: Tom's bag.
+- [ ] **6. Long answer** (`w5-ep-long`, core)
+  - Prompt: Explain when we use a full stop, a question mark and an exclamation mark. Give an example of one.
+  - Correct answer: A full stop ends a statement, like "I like apples." A question mark ends a question. An exclamation mark shows a strong feeling, for example "Watch out!"
+  - Key points (3 needed, at least 15 words): Full stop ends a statement · Question mark ends a question · Exclamation mark shows strong feeling · Gives an example
+  - Model answer: A full stop ends a statement, like "I like apples." A question mark ends a question. An exclamation mark shows a strong feeling, for example "Watch out!"
+  - Explanation: Every sentence ends with one of these three marks.
+- [ ] **7. Multiple choice** (`x5-ep-m1`, core)
+  - Prompt: Which sentence should end with a question mark?
+  - Options: A) I like apples · B) Close the door · C) What time is it · D) We went home
+  - Correct answer: What time is it
+  - Explanation: 'What time is it' asks something, so it needs a question mark.
+- [ ] **8. Multiple choice** (`x5-ep-m2`, core)
+  - Prompt: Which word needs a capital letter? 'We visited paris last summer.'
+  - Options: A) visited · B) summer · C) last · D) paris
+  - Correct answer: paris
+  - Explanation: Paris is the name of a place, so it needs a capital P.
+- [ ] **9. Multiple choice** (`x5-ep-m3`, core)
+  - Prompt: Where should the comma go? 'I bought eggs milk and bread.'
+  - Options: A) After 'eggs' · B) After 'bought' · C) After 'and' · D) After 'bread'
+  - Correct answer: After 'eggs'
+  - Explanation: Commas separate items in a list: 'eggs, milk and bread'.
+- [ ] **10. Multiple choice** (`x5-ep-m4`, core)
+  - Prompt: Which sentence uses speech marks correctly?
+  - Options: A) Come here, "said Mum." · B) "Come here," said Mum. · C) "Come here, said Mum." · D) Come "here," said Mum.
+  - Correct answer: "Come here," said Mum.
+  - Explanation: Speech marks go around only the words that are spoken, with the comma inside.
+- [ ] **11. Multiple choice** (`x5-ep-m5`, hard)
+  - Prompt: Which is correct for the toys belonging to two boys?
+  - Options: A) the boy's toys · B) the boys toy's · C) the boys' toys · D) the boys's toys
+  - Correct answer: the boys' toys
+  - Explanation: For a plural ending in s, the apostrophe goes after the s: the boys' toys.
+- [ ] **12. Fill in the blank** (`x5-ep-b1`, core)
+  - Prompt: Write the short form: do not = ____
+  - Correct answer: don't
+  - Also accepted: don't
+  - Explanation: The apostrophe in don't replaces the missing letter o.
+- [ ] **13. Fill in the blank** (`x5-ep-b2`, core)
+  - Prompt: Type the punctuation mark that shows a strong feeling: "Watch out____"
+  - Correct answer: !
+  - Also accepted: !
+  - Explanation: An exclamation mark shows a strong feeling or a warning.
+- [ ] **14. Short answer** (`x5-ep-s1`, core)
+  - Prompt: Write the short form of 'I am'.
+  - Correct answer: i'm
+  - Also accepted: i'm
+  - Explanation: I am becomes I'm. The apostrophe replaces the a.
+- [ ] **15. Short answer** (`x5-ep-s2`, core)
+  - Prompt: Which punctuation mark shows that letters are missing in "can't"?
+  - Correct answer: apostrophe
+  - Also accepted: apostrophe
+  - Explanation: An apostrophe shows where letters have been left out.
+
+Reviewed by: ________  Date: ________
+
+#### Reading detective
+
+- [ ] **Note: Finding clues in a text** (`n5-english-reading`)
+  - Summary: Readers use clues in the words and pictures to work out things the writer does not say directly.
+  - Key idea: A main idea is what a paragraph is mostly about.
+  - Key idea: Details are the smaller facts that support the main idea.
+  - Key idea: An inference is a smart guess based on clues, not a wild guess.
+  - Key idea: Sequence words like first, next and finally show the order.
+  - Worked example: Tom looked at his watch and started running. What can we infer? Looking at a watch suggests Tom is thinking about time. Running suggests he is in a hurry. We can infer Tom is late or worried about being late.
+
+- [ ] **1. Multiple choice** (`q5-er-1`, core)
+  - Prompt: Maya grabbed her umbrella before leaving. What does this tell us?
+  - Options: A) It is sunny · B) It might rain · C) She is going to bed · D) She lost her coat
+  - Correct answer: It might rain
+  - Explanation: An umbrella is used for rain, so we can infer Maya expects rain.
+- [ ] **2. Multiple choice** (`q5-er-2`, core)
+  - Prompt: Bees visit flowers to collect nectar. As they move, pollen sticks to them. What is the main idea?
+  - Options: A) Bees are colourful · B) Bees help flowers make seeds · C) Bees sleep in winter · D) Flowers are tall
+  - Correct answer: Bees help flowers make seeds
+  - Explanation: The passage explains how bees carry pollen between flowers, helping them reproduce.
+- [ ] **3. Multiple choice** (`q5-er-3`, hard)
+  - Prompt: Tom looked at his watch and started running. What can we infer?
+  - Options: A) He is late · B) He is hungry · C) He is sleeping · D) He is shopping
+  - Correct answer: He is late
+  - Explanation: Looking at a watch and running suggests Tom is worried about time and is late.
+- [ ] **4. Fill in the blank** (`w5-er-blank`, core)
+  - Prompt: "Mia grabbed her umbrella and raincoat before leaving." The weather outside was probably ____.
+  - Correct answer: rainy
+  - Also accepted: rainy · raining · wet · rain · stormy
+  - Explanation: The umbrella and raincoat are clues that it was raining.
+- [ ] **5. Short answer** (`w5-er-short`, core)
+  - Prompt: "Leo's eyes filled with tears as he waved goodbye to his best friend." How does Leo feel?
+  - Correct answer: sad
+  - Also accepted: sad · upset · unhappy · heartbroken · miserable · sorrowful
+  - Explanation: Tears and saying goodbye to a best friend show that Leo is sad.
+- [ ] **6. Long answer** (`w5-er-long`, core)
+  - Prompt: "The old house was silent. Dust covered every shelf, and a cold wind whistled through a broken window." What clues tell you nobody has lived there for a long time? Use the text.
+  - Correct answer: Dust covers every shelf, which shows nobody has cleaned for a long time. The window is broken and nobody fixed it, and the house is silent, so nobody is there.
+  - Key points (3 needed, at least 15 words): Dust on the shelves · The broken window · It is silent · Cold wind · Explains what the clue shows
+  - Model answer: Dust covers every shelf, which shows nobody has cleaned for a long time. The window is broken and nobody fixed it, and the house is silent, so nobody is there.
+  - Explanation: Good readers use clues in the text to work out things the writer does not say.
+- [ ] **7. Multiple choice** (`x5-er-m1`, core)
+  - Prompt: 'Jack yawned and rubbed his eyes.' How does Jack feel?
+  - Options: A) Excited · B) Scared · C) Angry · D) Tired
+  - Correct answer: Tired
+  - Explanation: Yawning and rubbing your eyes are clues that someone is tired.
+- [ ] **8. Multiple choice** (`x5-er-m2`, core)
+  - Prompt: 'The ground was white and the children built a snowman.' What season is it?
+  - Options: A) Winter · B) Spring · C) Summer · D) Autumn
+  - Correct answer: Winter
+  - Explanation: Snow on the ground is a clue that it is winter.
+- [ ] **9. Multiple choice** (`x5-er-m3`, core)
+  - Prompt: What does it mean to 'infer'?
+  - Options: A) Copy the text · B) Work something out from clues · C) Read aloud · D) Skip a word
+  - Correct answer: Work something out from clues
+  - Explanation: Inferring means using clues in the text to work out something the writer does not say directly.
+- [ ] **10. Multiple choice** (`x5-er-m4`, core)
+  - Prompt: 'Priya's hands shook as she walked on stage.' Why might her hands shake?
+  - Options: A) She was sleepy · B) She was bored · C) She was nervous · D) She was full
+  - Correct answer: She was nervous
+  - Explanation: Shaking hands before going on stage suggest she feels nervous.
+- [ ] **11. Multiple choice** (`x5-er-m5`, hard)
+  - Prompt: 'The dog wagged its tail and ran to the door when it heard the car.' What can we infer?
+  - Options: A) The dog is scared of cars · B) The dog is asleep · C) The dog is hungry · D) The dog's owner has come home
+  - Correct answer: The dog's owner has come home
+  - Explanation: The happy tail wag and running to the door when a car arrives suggest the owner is home.
+- [ ] **12. Fill in the blank** (`x5-er-b1`, core)
+  - Prompt: 'Ben slammed the door and stomped up the stairs.' Ben is feeling ____.
+  - Correct answer: angry
+  - Also accepted: angry · cross · mad · upset · furious · annoyed · grumpy
+  - Explanation: Slamming doors and stomping are clues that Ben is angry.
+- [ ] **13. Fill in the blank** (`x5-er-b2`, core)
+  - Prompt: The person who tells a story is called the ____.
+  - Correct answer: narrator
+  - Also accepted: narrator
+  - Explanation: The narrator is the voice telling the story.
+- [ ] **14. Short answer** (`x5-er-s1`, core)
+  - Prompt: 'Ella smiled from ear to ear when she opened the present.' How does Ella feel?
+  - Correct answer: happy
+  - Also accepted: happy · pleased · delighted · excited · glad · joyful · thrilled
+  - Explanation: A big smile when opening a present shows she is happy.
+- [ ] **15. Short answer** (`x5-er-s2`, core)
+  - Prompt: 'The plates were empty and everyone was patting their tummies.' What has just happened?
+  - Correct answer: ate
+  - Also accepted: ate · eaten · meal · dinner · lunch · food · eating · full · breakfast · feast
+  - Explanation: Empty plates and patted tummies are clues that everyone has just eaten a meal.
+
+Reviewed by: ________  Date: ________
+
+#### Descriptive writing
+
+- [ ] **Note: Show, don't just tell** (`n5-english-descriptive`)
+  - Summary: Strong descriptions use senses and specific details so readers can picture the scene.
+  - Key idea: Include what you can see, hear, smell, feel and taste.
+  - Key idea: Choose precise adjectives: 'ice-cold' is stronger than 'cold'.
+  - Key idea: Use similes to compare: 'as quiet as a library'.
+  - Key idea: Show feelings through actions instead of only naming them.
+  - Worked example: Show that a room is messy without saying 'The room was messy'. List specific details: socks on the lamp, crumbs on the desk. Add a sound or smell: a sticky plate and buzzing flies. Let the reader infer the mess.
+
+- [ ] **1. Multiple choice** (`q5-ed-1`, core)
+  - Prompt: Which sentence best shows that a room is messy?
+  - Options: A) The room was messy. · B) Socks hung from the lamp and crumbs covered the desk. · C) The room was very, very messy. · D) I do not like the room.
+  - Correct answer: Socks hung from the lamp and crumbs covered the desk.
+  - Explanation: Specific details show the mess instead of just telling us about it.
+- [ ] **2. Multiple choice** (`q5-ed-2`, core)
+  - Prompt: Which word describes a smell?
+  - Options: A) Fragrant · B) Loud · C) Rough · D) Bright
+  - Correct answer: Fragrant
+  - Explanation: Fragrant describes a pleasant smell.
+- [ ] **3. Multiple choice** (`q5-ed-3`, hard)
+  - Prompt: Which is the strongest opening for a story about a storm?
+  - Options: A) It was a stormy day. · B) The storm was big. · C) Thunder shook the windows and rain hammered the roof. · D) I am going to tell you about a storm.
+  - Correct answer: Thunder shook the windows and rain hammered the roof.
+  - Explanation: Specific sensory details and strong verbs create a vivid picture immediately.
+- [ ] **4. Fill in the blank** (`w5-ed-blank`, core)
+  - Prompt: An adjective describes a noun. In "the fluffy cat", the adjective is ____.
+  - Correct answer: fluffy
+  - Also accepted: fluffy
+  - Explanation: "Fluffy" describes the cat (the noun).
+- [ ] **5. Short answer** (`w5-ed-short`, core)
+  - Prompt: Write a simile to describe the sun. Use "like" or "as".
+  - Correct answer: The sun was like a golden coin in the sky.
+  - Key points (2 needed, at least 4 words): Uses "like" or "as" · Describes the sun
+  - Model answer: The sun was like a golden coin in the sky.
+  - Explanation: A simile compares two things using "like" or "as".
+- [ ] **6. Long answer** (`w5-ed-long`, core)
+  - Prompt: Describe a busy market in 3–4 sentences. Use at least two senses (sight, sound, smell, taste or touch).
+  - Correct answer: The market was full of bright red tomatoes and yellow bananas. Sellers shouted prices over the loud chatter of the crowd. The sweet smell of fresh bread drifted past me.
+  - Key points (2 needed, at least 25 words): Sight · Sound · Smell · Taste · Touch
+  - Model answer: The market was full of bright red tomatoes and yellow bananas. Sellers shouted prices over the loud chatter of the crowd. The sweet smell of fresh bread drifted past me.
+  - Explanation: Using the senses helps the reader imagine the place.
+- [ ] **7. Multiple choice** (`x5-ed-m1`, core)
+  - Prompt: Which sentence uses a simile?
+  - Options: A) Her smile was as bright as the sun. · B) The sun is hot. · C) The dog barked. · D) I like summer.
+  - Correct answer: Her smile was as bright as the sun.
+  - Explanation: A simile compares using 'like' or 'as': 'as bright as the sun'.
+- [ ] **8. Multiple choice** (`x5-ed-m2`, core)
+  - Prompt: Which verb best describes a slow, relaxed walk?
+  - Options: A) Sprinted · B) Strolled · C) Dashed · D) Raced
+  - Correct answer: Strolled
+  - Explanation: 'Strolled' means walked slowly and calmly. The others are fast.
+- [ ] **9. Multiple choice** (`x5-ed-m3`, core)
+  - Prompt: 'The sizzling sausages' appeals mostly to which sense?
+  - Options: A) Sight · B) Smell · C) Hearing · D) Touch
+  - Correct answer: Hearing
+  - Explanation: Sizzling is a sound, so it appeals to hearing.
+- [ ] **10. Multiple choice** (`x5-ed-m4`, core)
+  - Prompt: Which sentence uses the most powerful adjectives?
+  - Options: A) The dog was big. · B) The dog was nice. · C) There was a dog. · D) The enormous, shaggy dog bounded over.
+  - Correct answer: The enormous, shaggy dog bounded over.
+  - Explanation: 'Enormous' and 'shaggy' give a clear, vivid picture.
+- [ ] **11. Multiple choice** (`x5-ed-m5`, hard)
+  - Prompt: 'The wind howled' is an example of...
+  - Options: A) personification · B) a simile · C) a full stop · D) a list
+  - Correct answer: personification
+  - Explanation: Howling is something animals do, so giving it to the wind is personification.
+- [ ] **12. Fill in the blank** (`x5-ed-b1`, core)
+  - Prompt: In 'The tall tree swayed', the adjective is ____.
+  - Correct answer: tall
+  - Also accepted: tall
+  - Explanation: 'Tall' describes the noun 'tree'.
+- [ ] **13. Fill in the blank** (`x5-ed-b2`, core)
+  - Prompt: A simile compares two things using 'like' or '____'.
+  - Correct answer: as
+  - Also accepted: as
+  - Explanation: Similes use 'like' or 'as', e.g. 'as cold as ice'.
+- [ ] **14. Short answer** (`x5-ed-s1`, core)
+  - Prompt: Write one adjective to describe the sea.
+  - Correct answer: blue
+  - Also accepted: blue · calm · wild · stormy · deep · sparkly · sparkling · huge · vast · rough · choppy · salty · cold · grey · gray · shimmering · glistening · wavy · endless · green · turquoise · dark · gentle · peaceful · icy · crashing · roaring · foamy · murky · clear · glittering · beautiful · big · wide · freezing · angry
+  - Explanation: An adjective describes a noun, e.g. 'the stormy sea'.
+- [ ] **15. Short answer** (`x5-ed-s2`, core)
+  - Prompt: Which sense do you use when you hear birds singing?
+  - Correct answer: hearing
+  - Also accepted: hearing · hear · sound · ears · ear
+  - Explanation: Hearing birds singing uses your sense of hearing.
+
+Reviewed by: ________  Date: ________
+
+## Grade 7
+
+### Grade 7 · Mathematics
+
+#### Fractions & decimals
+
+- [ ] **Note: Equivalent fractions and decimals** (`n7-math-fractions`)
+  - Summary: Fractions, decimals and percentages are three ways to describe the same amount.
+  - Key idea: Equivalent fractions are made by multiplying or dividing the top and bottom by the same number: 2/4 = 4/8.
+  - Key idea: To turn a fraction into a decimal, divide the numerator by the denominator.
+  - Key idea: 3/4 = 0.75 = 75%.
+  - Key idea: To add or subtract fractions, use a common denominator.
+  - Worked example: Show that 3/5 and 0.6 are the same. Divide 3 by 5: 3 ÷ 5 = 0.6. 0.6 as a percentage is 60%. So 3/5 = 0.6 = 60%.
+
+- [ ] **1. Multiple choice** (`q7-mf-1`, core)
+  - Prompt: Which decimal is equivalent to 3/4?
+  - Options: A) 0.25 · B) 0.43 · C) 0.75 · D) 1.33
+  - Correct answer: 0.75
+  - Explanation: 3 ÷ 4 = 0.75, which is also 75%.
+- [ ] **2. Multiple choice** (`q7-mf-2`, core)
+  - Prompt: Which fraction is equivalent to 2/3?
+  - Options: A) 4/5 · B) 6/8 · C) 8/12 · D) 3/4
+  - Correct answer: 8/12
+  - Explanation: Multiply top and bottom of 2/3 by 4: 8/12.
+- [ ] **3. Multiple choice** (`q7-mf-3`, hard)
+  - Prompt: What is 0.6 + 3/5?
+  - Options: A) 0.9 · B) 1.2 · C) 1.5 · D) 0.36
+  - Correct answer: 1.2
+  - Explanation: 3/5 = 0.6, so 0.6 + 0.6 = 1.2.
+- [ ] **4. Fill in the blank** (`w7-mf-blank`, core)
+  - Prompt: Write 3/5 as a decimal: ____
+  - Correct answer: 0.6
+  - Also accepted: 0.6 · .6 (exact: numbers not compared by value)
+  - Explanation: 3/5 = 6/10 = 0.6.
+- [ ] **5. Short answer** (`w7-mf-short`, core)
+  - Prompt: Work out 2/3 + 1/6. Give your answer in its simplest form.
+  - Correct answer: 5/6
+  - Also accepted: 5/6 (exact: numbers not compared by value)
+  - Explanation: 2/3 = 4/6, and 4/6 + 1/6 = 5/6, which cannot be simplified.
+- [ ] **6. Long answer** (`w7-mf-long`, hard)
+  - Prompt: Explain why 2/3 is the same as 8/12. Use the idea of equivalent fractions.
+  - Correct answer: Multiply the numerator and denominator of 2/3 by 4: 2 × 4 = 8 and 3 × 4 = 12. Because both are multiplied by the same number, 8/12 is an equivalent fraction with the same value as 2/3.
+  - Key points (3 needed, at least 15 words): Multiply · By 4 · Top and bottom by the same number · Same value (equivalent)
+  - Model answer: Multiply the numerator and denominator of 2/3 by 4: 2 × 4 = 8 and 3 × 4 = 12. Because both are multiplied by the same number, 8/12 is an equivalent fraction with the same value as 2/3.
+  - Explanation: Multiplying top and bottom by the same number keeps the value the same.
+- [ ] **7. Multiple choice** (`x7-mf-m1`, core)
+  - Prompt: What is 0.25 as a fraction in its simplest form?
+  - Options: A) 25/10 · B) 1/4 · C) 2/5 · D) 1/25
+  - Correct answer: 1/4
+  - Explanation: 0.25 = 25/100, and dividing top and bottom by 25 gives 1/4.
+- [ ] **8. Multiple choice** (`x7-mf-m2`, core)
+  - Prompt: What is 3/4 of 60?
+  - Options: A) 15 · B) 20 · C) 45 · D) 80
+  - Correct answer: 45
+  - Explanation: 1/4 of 60 is 15, so 3/4 is 3 × 15 = 45.
+- [ ] **9. Multiple choice** (`x7-mf-m3`, core)
+  - Prompt: Which is the largest?
+  - Options: A) 3/5 · B) 2/3 · C) 0.65 · D) 0.7
+  - Correct answer: 0.7
+  - Explanation: As decimals: 0.7, 0.667, 0.65 and 0.6. The largest is 0.7.
+- [ ] **10. Multiple choice** (`x7-mf-m4`, hard)
+  - Prompt: Work out 2/5 × 3/4.
+  - Options: A) 3/10 · B) 5/9 · C) 6/9 · D) 8/15
+  - Correct answer: 3/10
+  - Explanation: Multiply tops and bottoms: 6/20, which simplifies to 3/10.
+- [ ] **11. Multiple choice** (`x7-mf-m5`, hard)
+  - Prompt: What is 1 ÷ 1/4?
+  - Options: A) 1/4 · B) 4 · C) 0.25 · D) 1
+  - Correct answer: 4
+  - Explanation: There are 4 quarters in 1, so 1 ÷ 1/4 = 4.
+- [ ] **12. Fill in the blank** (`x7-mf-b1`, core)
+  - Prompt: Write 0.35 as a percentage: ____%
+  - Correct answer: 35
+  - Also accepted: 35
+  - Explanation: Multiply by 100: 0.35 × 100 = 35%.
+- [ ] **13. Fill in the blank** (`x7-mf-b2`, core)
+  - Prompt: 1/8 as a decimal is ____
+  - Correct answer: 0.125
+  - Also accepted: 0.125
+  - Explanation: 1 ÷ 8 = 0.125.
+- [ ] **14. Short answer** (`x7-mf-s1`, core)
+  - Prompt: Work out 5/6 − 1/3. Give your answer in its simplest form.
+  - Correct answer: 1/2
+  - Also accepted: 1/2
+  - Explanation: 1/3 = 2/6, so 5/6 − 2/6 = 3/6 = 1/2.
+- [ ] **15. Short answer** (`x7-mf-s2`, core)
+  - Prompt: Write 7/20 as a decimal.
+  - Correct answer: 0.35
+  - Also accepted: 0.35
+  - Explanation: 7/20 = 35/100 = 0.35.
+
+Reviewed by: ________  Date: ________
+
+#### Ratios & proportion
+
+- [ ] **Note: Sharing in ratio** (`n7-math-ratio`)
+  - Summary: A ratio compares quantities. Scaling both parts by the same amount keeps the ratio the same.
+  - Key idea: Simplify a ratio by dividing both parts by their highest common factor.
+  - Key idea: 2:3 and 4:6 and 10:15 are equivalent ratios.
+  - Key idea: To share an amount, add the ratio parts to get the total number of shares.
+  - Key idea: Direct proportion means both quantities grow at the same rate.
+  - Worked example: Share £45 in the ratio 2:3. Total shares = 2 + 3 = 5. One share = £45 ÷ 5 = £9. Shares are 2 × £9 = £18 and 3 × £9 = £27.
+
+- [ ] **1. Multiple choice** (`q7-mr-1`, core)
+  - Prompt: Simplify the ratio 12:18.
+  - Options: A) 1:2 · B) 2:3 · C) 3:4 · D) 4:6
+  - Correct answer: 2:3
+  - Explanation: Divide both parts by 6: 12 ÷ 6 = 2 and 18 ÷ 6 = 3, giving 2:3.
+- [ ] **2. Multiple choice** (`q7-mr-2`, core)
+  - Prompt: A recipe uses flour and sugar in the ratio 2:3. How much sugar is needed with 6 cups of flour?
+  - Options: A) 6 cups · B) 8 cups · C) 9 cups · D) 12 cups
+  - Correct answer: 9 cups
+  - Explanation: 6 is 3 × 2, so multiply sugar by 3 too: 3 × 3 = 9 cups.
+- [ ] **3. Multiple choice** (`q7-mr-3`, hard)
+  - Prompt: £45 is shared in the ratio 2:3. What is the smaller share?
+  - Options: A) £9 · B) £15 · C) £18 · D) £27
+  - Correct answer: £18
+  - Explanation: There are 5 shares, so one share is £45 ÷ 5 = £9. The smaller share is 2 × £9 = £18.
+- [ ] **4. Fill in the blank** (`w7-mr-blank`, core)
+  - Prompt: Simplify the ratio 12 : 18 = 2 : ____
+  - Correct answer: 3
+  - Also accepted: 3
+  - Explanation: Divide both parts by 6: 12 ÷ 6 = 2 and 18 ÷ 6 = 3.
+- [ ] **5. Short answer** (`w7-mr-short`, core)
+  - Prompt: Share 20 sweets in the ratio 3 : 2. How many sweets are in the larger share?
+  - Correct answer: 12
+  - Also accepted: 12
+  - Explanation: 3 + 2 = 5 parts, so 1 part = 20 ÷ 5 = 4. The larger share is 3 × 4 = 12.
+- [ ] **6. Long answer** (`w7-mr-long`, hard)
+  - Prompt: A recipe for 4 people uses 200 g of flour. Explain how to find the flour needed for 10 people.
+  - Correct answer: Divide by 4 to find the flour for one person: 200 ÷ 4 = 50 g. Then multiply by 10: 50 × 10 = 500 g of flour.
+  - Key points (2 needed, at least 12 words): Find the amount for one person (50 g) · Multiply up for 10 people (or × 2.5) · Answer: 500 g
+  - Model answer: Divide by 4 to find the flour for one person: 200 ÷ 4 = 50 g. Then multiply by 10: 50 × 10 = 500 g of flour.
+  - Explanation: The unitary method: find one, then scale up.
+- [ ] **7. Multiple choice** (`x7-mr-m1`, core)
+  - Prompt: Simplify 15 : 25.
+  - Options: A) 1 : 5 · B) 5 : 3 · C) 3 : 5 · D) 15 : 5
+  - Correct answer: 3 : 5
+  - Explanation: Divide both parts by 5: 15 : 25 = 3 : 5.
+- [ ] **8. Multiple choice** (`x7-mr-m2`, core)
+  - Prompt: There are 3 boys for every 4 girls. What fraction of the class are boys?
+  - Options: A) 3/4 · B) 1/3 · C) 4/7 · D) 3/7
+  - Correct answer: 3/7
+  - Explanation: There are 3 + 4 = 7 parts, and 3 of them are boys, so 3/7.
+- [ ] **9. Multiple choice** (`x7-mr-m3`, core)
+  - Prompt: 5 pens cost £2. How much do 15 pens cost?
+  - Options: A) £6 · B) £4 · C) £10 · D) £30
+  - Correct answer: £6
+  - Explanation: 15 is 3 times 5, so the cost is 3 × £2 = £6.
+- [ ] **10. Multiple choice** (`x7-mr-m4`, hard)
+  - Prompt: A map scale is 1 : 50 000. How far is 2 cm on the map in real life?
+  - Options: A) 100 m · B) 1 km · C) 10 km · D) 50 km
+  - Correct answer: 1 km
+  - Explanation: 2 × 50 000 = 100 000 cm = 1000 m = 1 km.
+- [ ] **11. Multiple choice** (`x7-mr-m5`, hard)
+  - Prompt: Red and blue paint are mixed in the ratio 2 : 5. You make 35 ml in total. How much is red?
+  - Options: A) 7 ml · B) 14 ml · C) 10 ml · D) 25 ml
+  - Correct answer: 10 ml
+  - Explanation: There are 7 parts, so one part is 35 ÷ 7 = 5 ml. Red is 2 parts = 10 ml.
+- [ ] **12. Fill in the blank** (`x7-mr-b1`, core)
+  - Prompt: If 4 apples cost 80p, 1 apple costs ____p.
+  - Correct answer: 20
+  - Also accepted: 20
+  - Explanation: 80 ÷ 4 = 20p each.
+- [ ] **13. Fill in the blank** (`x7-mr-b2`, core)
+  - Prompt: Simplify 8 : 12 = 2 : ____
+  - Correct answer: 3
+  - Also accepted: 3
+  - Explanation: Divide both parts by 4: 8 : 12 = 2 : 3.
+- [ ] **14. Short answer** (`x7-mr-s1`, core)
+  - Prompt: Share £60 in the ratio 1 : 2. What is the larger share?
+  - Correct answer: 40
+  - Also accepted: 40 · £40
+  - Explanation: There are 3 parts, so one part is £20. The larger share is 2 × £20 = £40.
+- [ ] **15. Short answer** (`x7-mr-s2`, core)
+  - Prompt: A car uses 6 litres of fuel for 90 km. How many litres does it use for 30 km?
+  - Correct answer: 2
+  - Also accepted: 2
+  - Explanation: 30 km is one third of 90 km, so it uses 6 ÷ 3 = 2 litres.
+
+Reviewed by: ________  Date: ________
+
+#### Algebra basics
+
+- [ ] **Note: Letters stand for numbers** (`n7-math-algebra`)
+  - Summary: Algebra uses letters to stand for unknown values. Keep equations balanced by doing the same to both sides.
+  - Key idea: 3n means 3 × n; the multiplication sign is hidden.
+  - Key idea: Solve by doing the inverse operation to both sides.
+  - Key idea: Check your answer by substituting it back in.
+  - Key idea: Expand brackets by multiplying each term inside by the outside number.
+  - Worked example: Solve 2(x + 3) = 14. Divide both sides by 2: x + 3 = 7. Subtract 3 from both sides: x = 4. Check: 2 × (4 + 3) = 2 × 7 = 14.
+
+- [ ] **1. Multiple choice** (`q7-ma-1`, core)
+  - Prompt: Solve x + 7 = 15.
+  - Options: A) x = 6 · B) x = 7 · C) x = 8 · D) x = 22
+  - Correct answer: x = 8
+  - Explanation: Subtract 7 from both sides: x = 15 − 7 = 8.
+- [ ] **2. Multiple choice** (`q7-ma-2`, core)
+  - Prompt: What does 3n mean?
+  - Options: A) 3 + n · B) 3 × n · C) 3 − n · D) n ÷ 3
+  - Correct answer: 3 × n
+  - Explanation: In algebra, a number next to a letter means multiplication: 3n = 3 × n.
+- [ ] **3. Multiple choice** (`q7-ma-3`, hard)
+  - Prompt: Solve 2(x + 3) = 14.
+  - Options: A) x = 2 · B) x = 4 · C) x = 5 · D) x = 7
+  - Correct answer: x = 4
+  - Explanation: Divide both sides by 2: x + 3 = 7. Then x = 4.
+- [ ] **4. Fill in the blank** (`w7-ma-blank`, core)
+  - Prompt: Solve: x + 7 = 12, so x = ____
+  - Correct answer: 5
+  - Also accepted: 5
+  - Explanation: Subtract 7 from both sides: x = 12 − 7 = 5.
+- [ ] **5. Short answer** (`w7-ma-short`, core)
+  - Prompt: Simplify 3a + 2b + 4a.
+  - Correct answer: 7a + 2b
+  - Also accepted: 7a + 2b · 2b + 7a (exact: numbers not compared by value)
+  - Explanation: Collect like terms: 3a + 4a = 7a. The b term stays: 7a + 2b.
+- [ ] **6. Long answer** (`w7-ma-long`, hard)
+  - Prompt: Explain the steps to solve 2(x + 3) = 14.
+  - Correct answer: Divide both sides by 2 to get x + 3 = 7. Then subtract 3 from both sides, so x = 4. Check: 2(4 + 3) = 14.
+  - Key points (3 needed, at least 12 words): Expand the bracket or divide both sides by 2 · Subtract to get x alone · Do the same to both sides · Answer: x = 4
+  - Model answer: Divide both sides by 2 to get x + 3 = 7. Then subtract 3 from both sides, so x = 4. Check: 2(4 + 3) = 14.
+  - Explanation: Undo the operations in reverse order, doing the same to both sides.
+- [ ] **7. Multiple choice** (`x7-ma-m1`, core)
+  - Prompt: Simplify 5x − 2x.
+  - Options: A) 10x · B) 7x · C) 3 · D) 3x
+  - Correct answer: 3x
+  - Explanation: Collect like terms: 5x − 2x = 3x.
+- [ ] **8. Multiple choice** (`x7-ma-m2`, core)
+  - Prompt: If a = 4, what is 3a + 2?
+  - Options: A) 14 · B) 34 · C) 9 · D) 12
+  - Correct answer: 14
+  - Explanation: 3a means 3 × 4 = 12, then 12 + 2 = 14.
+- [ ] **9. Multiple choice** (`x7-ma-m3`, core)
+  - Prompt: Solve 3x = 21.
+  - Options: A) x = 18 · B) x = 7 · C) x = 24 · D) x = 63
+  - Correct answer: x = 7
+  - Explanation: Divide both sides by 3: x = 7.
+- [ ] **10. Multiple choice** (`x7-ma-m4`, hard)
+  - Prompt: Expand 4(2y − 3).
+  - Options: A) 8y − 3 · B) 6y − 7 · C) 8y − 12 · D) 8y + 12
+  - Correct answer: 8y − 12
+  - Explanation: Multiply each term inside by 4: 4 × 2y = 8y and 4 × −3 = −12.
+- [ ] **11. Multiple choice** (`x7-ma-m5`, hard)
+  - Prompt: Solve 5x − 4 = 2x + 11.
+  - Options: A) x = 3 · B) x = 7 · C) x = 15 · D) x = 5
+  - Correct answer: x = 5
+  - Explanation: Subtract 2x: 3x − 4 = 11. Add 4: 3x = 15, so x = 5.
+- [ ] **12. Fill in the blank** (`x7-ma-b1`, core)
+  - Prompt: Solve: x ÷ 3 = 6, so x = ____
+  - Correct answer: 18
+  - Also accepted: 18
+  - Explanation: Multiply both sides by 3: x = 18.
+- [ ] **13. Fill in the blank** (`x7-ma-b2`, core)
+  - Prompt: If n = 5, then 2n − 1 = ____
+  - Correct answer: 9
+  - Also accepted: 9
+  - Explanation: 2 × 5 = 10, and 10 − 1 = 9.
+- [ ] **14. Short answer** (`x7-ma-s1`, core)
+  - Prompt: Expand 3(x + 4).
+  - Correct answer: 3x + 12
+  - Also accepted: 3x + 12 · 12 + 3x
+  - Explanation: Multiply each term by 3: 3x + 12.
+- [ ] **15. Short answer** (`x7-ma-s2`, core)
+  - Prompt: Simplify 6y + 3 − 2y + 5.
+  - Correct answer: 4y + 8
+  - Also accepted: 4y + 8 · 8 + 4y
+  - Explanation: Collect the y terms (6y − 2y = 4y) and the numbers (3 + 5 = 8): 4y + 8.
+
+Reviewed by: ________  Date: ________
+
+### Grade 7 · Science
+
+#### Cells
+
+- [ ] **Note: The building blocks of life** (`n7-science-cells`)
+  - Summary: All living things are made of cells. Each part (organelle) has a job.
+  - Key idea: The nucleus contains genetic material and controls the cell.
+  - Key idea: The cell membrane controls what enters and leaves.
+  - Key idea: Mitochondria release energy through respiration.
+  - Key idea: Plant cells also have a cell wall, chloroplasts and a permanent vacuole.
+  - Worked example: Why do root hair cells have a long, thin extension? The extension increases the cell's surface area. More surface area means more water and minerals can be absorbed. The shape fits the job.
+
+- [ ] **1. Multiple choice** (`q7-sc-1`, core)
+  - Prompt: Which part of a cell controls its activities?
+  - Options: A) Cell membrane · B) Nucleus · C) Vacuole · D) Cytoplasm
+  - Correct answer: Nucleus
+  - Explanation: The nucleus contains genetic material and controls the cell.
+- [ ] **2. Multiple choice** (`q7-sc-2`, core)
+  - Prompt: Which organelle releases energy through respiration?
+  - Options: A) Ribosome · B) Chloroplast · C) Mitochondria · D) Cell wall
+  - Correct answer: Mitochondria
+  - Explanation: Mitochondria are the site of respiration and release energy.
+- [ ] **3. Multiple choice** (`q7-sc-3`, hard)
+  - Prompt: Why do root hair cells have a long, thin extension?
+  - Options: A) To store water · B) To increase surface area for absorption · C) To make food · D) To move the plant
+  - Correct answer: To increase surface area for absorption
+  - Explanation: The extension increases surface area so more water and minerals can be absorbed.
+- [ ] **4. Fill in the blank** (`w7-sc-blank`, core)
+  - Prompt: The part of a cell that controls its activities and contains genetic material is the ____.
+  - Correct answer: nucleus
+  - Also accepted: nucleus
+  - Explanation: The nucleus contains DNA and controls the cell.
+- [ ] **5. Short answer** (`w7-sc-short`, core)
+  - Prompt: Name one structure found in plant cells but not in animal cells.
+  - Correct answer: cell wall
+  - Also accepted: cell wall · chloroplast · chloroplasts · vacuole · large vacuole · permanent vacuole
+  - Explanation: Plant cells have a cell wall, chloroplasts and a large permanent vacuole.
+- [ ] **6. Long answer** (`w7-sc-long`, hard)
+  - Prompt: Compare plant and animal cells. Give two similarities and two differences.
+  - Correct answer: Both plant and animal cells have a nucleus, cytoplasm and a cell membrane. Only plant cells have a cell wall, chloroplasts for photosynthesis and a large permanent vacuole.
+  - Key points (4 needed, at least 20 words): Both have a nucleus · Both have a cell membrane · Both have cytoplasm · Only plants have a cell wall · Only plants have chloroplasts · Only plants have a large vacuole · Both have mitochondria
+  - Model answer: Both plant and animal cells have a nucleus, cytoplasm and a cell membrane. Only plant cells have a cell wall, chloroplasts for photosynthesis and a large permanent vacuole.
+  - Explanation: Similarities: nucleus, membrane, cytoplasm, mitochondria. Plant-only: cell wall, chloroplasts, large vacuole.
+- [ ] **7. Multiple choice** (`x7-sc-m1`, core)
+  - Prompt: Which structure controls what enters and leaves a cell?
+  - Options: A) Cell membrane · B) Cell wall · C) Nucleus · D) Vacuole
+  - Correct answer: Cell membrane
+  - Explanation: The cell membrane controls the movement of substances in and out.
+- [ ] **8. Multiple choice** (`x7-sc-m2`, core)
+  - Prompt: Where does photosynthesis happen in a plant cell?
+  - Options: A) Mitochondria · B) Chloroplasts · C) Nucleus · D) Cytoplasm
+  - Correct answer: Chloroplasts
+  - Explanation: Chloroplasts contain chlorophyll, which absorbs light for photosynthesis.
+- [ ] **9. Multiple choice** (`x7-sc-m3`, core)
+  - Prompt: What do scientists use to see cells?
+  - Options: A) A telescope · B) A periscope · C) A microscope · D) A stethoscope
+  - Correct answer: A microscope
+  - Explanation: Cells are too small to see with the eye, so we use a microscope.
+- [ ] **10. Multiple choice** (`x7-sc-m4`, core)
+  - Prompt: What is a group of similar cells working together called?
+  - Options: A) An organ · B) An organism · C) A system · D) A tissue
+  - Correct answer: A tissue
+  - Explanation: Similar cells form a tissue; tissues form organs; organs form systems.
+- [ ] **11. Multiple choice** (`x7-sc-m5`, hard)
+  - Prompt: Why do muscle cells contain many mitochondria?
+  - Options: A) To release lots of energy for movement · B) To store water · C) To make food · D) To give the cell its shape
+  - Correct answer: To release lots of energy for movement
+  - Explanation: Mitochondria release energy by respiration, and muscles need a lot of energy to contract.
+- [ ] **12. Fill in the blank** (`x7-sc-b1`, core)
+  - Prompt: The jelly-like substance where most chemical reactions in a cell happen is the ____.
+  - Correct answer: cytoplasm
+  - Also accepted: cytoplasm
+  - Explanation: Most of the cell's reactions take place in the cytoplasm.
+- [ ] **13. Fill in the blank** (`x7-sc-b2`, core)
+  - Prompt: The strong outer layer that supports a plant cell is the cell ____.
+  - Correct answer: wall
+  - Also accepted: wall
+  - Explanation: The cell wall is made of cellulose and gives plant cells support.
+- [ ] **14. Short answer** (`x7-sc-s1`, core)
+  - Prompt: Name the type of cell that carries oxygen around the body.
+  - Correct answer: red blood cell
+  - Also accepted: red blood cell · red blood cells · red cell · red cells
+  - Explanation: Red blood cells contain haemoglobin, which carries oxygen.
+- [ ] **15. Short answer** (`x7-sc-s2`, core)
+  - Prompt: What is the smallest unit of life called?
+  - Correct answer: cell
+  - Also accepted: cell · cells
+  - Explanation: All living things are made of cells, the smallest unit of life.
+
+Reviewed by: ________  Date: ________
+
+#### Forces & motion
+
+- [ ] **Note: Forces change motion** (`n7-science-forces`)
+  - Summary: Speed describes how fast something moves. Forces can speed it up, slow it down or change direction.
+  - Key idea: Speed = distance ÷ time.
+  - Key idea: Force is measured in newtons (N).
+  - Key idea: Balanced forces cause no change in motion.
+  - Key idea: Friction and air resistance are forces that oppose motion.
+  - Worked example: A car travels 100 m in 20 s. What is its average speed? Speed = distance ÷ time. Speed = 100 m ÷ 20 s. Speed = 5 m/s.
+
+- [ ] **1. Multiple choice** (`q7-sf-1`, core)
+  - Prompt: What is the unit of force?
+  - Options: A) Joule · B) Newton · C) Watt · D) Metre
+  - Correct answer: Newton
+  - Explanation: Force is measured in newtons (N).
+- [ ] **2. Multiple choice** (`q7-sf-2`, core)
+  - Prompt: What happens when the forces on a moving object are balanced?
+  - Options: A) It speeds up · B) It slows down · C) It keeps moving at a steady speed · D) It changes direction
+  - Correct answer: It keeps moving at a steady speed
+  - Explanation: Balanced forces cause no change in motion, so the object continues at a steady speed.
+- [ ] **3. Multiple choice** (`q7-sf-3`, hard)
+  - Prompt: A car travels 100 m in 20 s. What is its average speed?
+  - Options: A) 2 m/s · B) 5 m/s · C) 20 m/s · D) 2000 m/s
+  - Correct answer: 5 m/s
+  - Explanation: Speed = distance ÷ time = 100 ÷ 20 = 5 m/s.
+- [ ] **4. Fill in the blank** (`w7-sf-blank`, core)
+  - Prompt: Speed = distance ÷ ____
+  - Correct answer: time
+  - Also accepted: time
+  - Explanation: Speed is how far you travel in a certain time: speed = distance ÷ time.
+- [ ] **5. Short answer** (`w7-sf-short`, core)
+  - Prompt: A car travels 120 km in 2 hours. What is its average speed in km/h?
+  - Correct answer: 60
+  - Also accepted: 60 · 60 km/h
+  - Explanation: Speed = 120 ÷ 2 = 60 km/h.
+- [ ] **6. Long answer** (`w7-sf-long`, hard)
+  - Prompt: Explain why a parachute helps a skydiver land safely.
+  - Correct answer: The parachute has a large surface area, so air resistance increases a lot. The upward air resistance balances the skydiver's weight at a much lower speed, so they slow down and land safely.
+  - Key points (3 needed, at least 15 words): Air resistance (drag) increases · Because of the large surface area · The skydiver slows down · Forces balance against weight
+  - Model answer: The parachute has a large surface area, so air resistance increases a lot. The upward air resistance balances the skydiver's weight at a much lower speed, so they slow down and land safely.
+  - Explanation: Bigger surface area → more air resistance → lower terminal velocity.
+- [ ] **7. Multiple choice** (`x7-sf-m1`, core)
+  - Prompt: What is weight?
+  - Options: A) The amount of matter in an object · B) The force of gravity on an object · C) How fast something moves · D) The size of an object
+  - Correct answer: The force of gravity on an object
+  - Explanation: Weight is a force: the pull of gravity on a mass, measured in newtons.
+- [ ] **8. Multiple choice** (`x7-sf-m2`, core)
+  - Prompt: A cyclist pushes forward with 200 N and air resistance is 50 N. What is the resultant force?
+  - Options: A) 250 N forward · B) 150 N backward · C) 150 N forward · D) 50 N forward
+  - Correct answer: 150 N forward
+  - Explanation: The forces act in opposite directions: 200 − 50 = 150 N forward.
+- [ ] **9. Multiple choice** (`x7-sf-m3`, core)
+  - Prompt: Which of these reduces friction?
+  - Options: A) Rough tyres · B) Brakes · C) Sand on an icy path · D) Oil on a bike chain
+  - Correct answer: Oil on a bike chain
+  - Explanation: Oil is a lubricant: it lets surfaces slide past each other more easily.
+- [ ] **10. Multiple choice** (`x7-sf-m4`, hard)
+  - Prompt: A runner covers 400 m in 80 s. What is the runner's average speed?
+  - Options: A) 5 m/s · B) 320 m/s · C) 4 m/s · D) 50 m/s
+  - Correct answer: 5 m/s
+  - Explanation: Speed = distance ÷ time = 400 ÷ 80 = 5 m/s.
+- [ ] **11. Multiple choice** (`x7-sf-m5`, hard)
+  - Prompt: An astronaut goes from the Earth to the Moon. What happens to their mass?
+  - Options: A) It gets smaller · B) It stays the same · C) It becomes zero · D) It doubles
+  - Correct answer: It stays the same
+  - Explanation: Mass is the amount of matter and does not change. Weight is less on the Moon because gravity is weaker.
+- [ ] **12. Fill in the blank** (`x7-sf-b1`, core)
+  - Prompt: Distance = speed × ____
+  - Correct answer: time
+  - Also accepted: time
+  - Explanation: Rearranging speed = distance ÷ time gives distance = speed × time.
+- [ ] **13. Fill in the blank** (`x7-sf-b2`, core)
+  - Prompt: When the forces on a moving object are balanced, its speed stays the ____.
+  - Correct answer: same
+  - Also accepted: same · constant
+  - Explanation: Balanced forces mean no change in motion, so the speed stays the same.
+- [ ] **14. Short answer** (`x7-sf-s1`, core)
+  - Prompt: A bus travels at 30 km/h for 3 hours. How far does it go in km?
+  - Correct answer: 90
+  - Also accepted: 90
+  - Explanation: Distance = speed × time = 30 × 3 = 90 km.
+- [ ] **15. Short answer** (`x7-sf-s2`, core)
+  - Prompt: Name the force that acts against a boat moving through water.
+  - Correct answer: water resistance
+  - Also accepted: water resistance · drag · friction · resistance
+  - Explanation: Water resistance (drag) pushes against objects moving through water.
+
+Reviewed by: ________  Date: ________
+
+#### Ecosystems
+
+- [ ] **Note: Everything is connected** (`n7-science-ecosystems`)
+  - Summary: Food chains show the direction energy moves. Removing one organism affects the whole ecosystem.
+  - Key idea: Producers (plants) make their own food using sunlight.
+  - Key idea: Consumers eat other organisms; decomposers break down dead material.
+  - Key idea: Arrows in a food chain show the direction of energy flow.
+  - Key idea: A change to one population can affect every other population in the chain.
+  - Worked example: What happens if the rabbit population falls? Foxes have less food, so their numbers may fall. Grass may grow more because fewer rabbits eat it. The whole food web adjusts.
+
+- [ ] **1. Multiple choice** (`q7-se-1`, core)
+  - Prompt: Which organism is a producer?
+  - Options: A) Grass · B) Rabbit · C) Fox · D) Mushroom
+  - Correct answer: Grass
+  - Explanation: Producers make their own food using sunlight; grass is a plant.
+- [ ] **2. Multiple choice** (`q7-se-2`, core)
+  - Prompt: What is the job of a decomposer?
+  - Options: A) Make food from sunlight · B) Break down dead material · C) Eat only plants · D) Hunt other animals
+  - Correct answer: Break down dead material
+  - Explanation: Decomposers break down dead organisms and recycle nutrients into the soil.
+- [ ] **3. Multiple choice** (`q7-se-3`, hard)
+  - Prompt: In a food chain grass → rabbit → fox, what is most likely to happen if the rabbit population falls?
+  - Options: A) The fox population may fall · B) The grass will disappear · C) The foxes will eat more grass · D) Nothing changes
+  - Correct answer: The fox population may fall
+  - Explanation: Foxes depend on rabbits for food, so fewer rabbits means less food and fewer foxes.
+- [ ] **4. Fill in the blank** (`w7-se-blank`, core)
+  - Prompt: An organism that makes its own food, like grass, is called a ____.
+  - Correct answer: producer
+  - Also accepted: producer
+  - Explanation: Producers (plants) make food by photosynthesis and start every food chain.
+- [ ] **5. Short answer** (`w7-se-short`, core)
+  - Prompt: In the food chain grass → rabbit → fox, what does the fox eat?
+  - Correct answer: rabbit
+  - Also accepted: rabbit · rabbits
+  - Explanation: The arrow points to the eater, so the fox eats the rabbit.
+- [ ] **6. Long answer** (`w7-se-long`, hard)
+  - Prompt: In the food chain grass → rabbit → fox, explain what might happen to the rabbits and the grass if all the foxes were removed.
+  - Correct answer: Without foxes, nothing eats the rabbits, so the rabbit population increases. More rabbits eat more grass, so the grass decreases. Later the rabbits may run out of food and some will starve.
+  - Key points (3 needed, at least 15 words): Rabbits increase · Because nothing eats them · Grass decreases · Rabbits may later starve
+  - Model answer: Without foxes, nothing eats the rabbits, so the rabbit population increases. More rabbits eat more grass, so the grass decreases. Later the rabbits may run out of food and some will starve.
+  - Explanation: Removing one animal affects every other population in the food chain.
+- [ ] **7. Multiple choice** (`x7-se-m1`, core)
+  - Prompt: What does an arrow in a food chain show?
+  - Options: A) Where the animal lives · B) Which animal is biggest · C) The direction energy is passed · D) Which animal is fastest
+  - Correct answer: The direction energy is passed
+  - Explanation: Arrows point from the food to the eater, showing the direction energy flows.
+- [ ] **8. Multiple choice** (`x7-se-m2`, core)
+  - Prompt: An animal that eats only plants is a...
+  - Options: A) carnivore · B) decomposer · C) omnivore · D) herbivore
+  - Correct answer: herbivore
+  - Explanation: Herbivores eat only plants.
+- [ ] **9. Multiple choice** (`x7-se-m3`, core)
+  - Prompt: Which of these is a predator?
+  - Options: A) An owl · B) Grass · C) A leaf · D) A mushroom
+  - Correct answer: An owl
+  - Explanation: An owl hunts and eats other animals, so it is a predator.
+- [ ] **10. Multiple choice** (`x7-se-m4`, core)
+  - Prompt: What is a habitat?
+  - Options: A) A type of food · B) The place where an organism lives · C) An animal's young · D) A group of plants
+  - Correct answer: The place where an organism lives
+  - Explanation: A habitat is the natural home of an organism.
+- [ ] **11. Multiple choice** (`x7-se-m5`, hard)
+  - Prompt: Why are there usually fewer foxes than rabbits in an ecosystem?
+  - Options: A) Foxes are lazy · B) Rabbits eat foxes · C) Energy is lost at each step of a food chain · D) Foxes do not need food
+  - Correct answer: Energy is lost at each step of a food chain
+  - Explanation: Energy is lost as heat and movement at each level, so less energy is available to support animals higher up.
+- [ ] **12. Fill in the blank** (`x7-se-b1`, core)
+  - Prompt: An animal that eats both plants and animals is an ____.
+  - Correct answer: omnivore
+  - Also accepted: omnivore
+  - Explanation: Omnivores eat both plants and animals.
+- [ ] **13. Fill in the blank** (`x7-se-b2`, core)
+  - Prompt: Fungi and bacteria that break down dead material are called ____.
+  - Correct answer: decomposers
+  - Also accepted: decomposers · decomposer
+  - Explanation: Decomposers break down dead matter and return nutrients to the soil.
+- [ ] **14. Short answer** (`x7-se-s1`, core)
+  - Prompt: What is the main source of energy for almost every food chain?
+  - Correct answer: sun
+  - Also accepted: sun · sunlight · solar
+  - Explanation: Producers capture energy from sunlight, which then passes along the food chain.
+- [ ] **15. Short answer** (`x7-se-s2`, core)
+  - Prompt: Give one way a polar bear is adapted to its cold habitat.
+  - Correct answer: fur
+  - Also accepted: fur · fat · blubber · white · camouflage · paws · thick · small ears
+  - Explanation: Polar bears have thick fur and fat for warmth, white fur for camouflage and large paws for walking on snow.
+
+Reviewed by: ________  Date: ________
+
+### Grade 7 · English
+
+#### Paragraph writing
+
+- [ ] **Note: One idea per paragraph** (`n7-english-paragraph`)
+  - Summary: A strong paragraph has a topic sentence, supporting details and a link to the next idea.
+  - Key idea: A topic sentence states the main point of the paragraph.
+  - Key idea: Supporting sentences give evidence, examples or explanation.
+  - Key idea: Linking words (however, therefore, also) connect ideas smoothly.
+  - Key idea: Return to the topic at the end so the reader knows why it matters.
+  - Worked example: Write a topic sentence about reducing plastic waste in schools. Name the main idea: schools can cut plastic waste. Keep it clear and specific. Example: 'A few simple changes can greatly reduce the plastic a school throws away.'
+
+- [ ] **1. Multiple choice** (`q7-ep-1`, core)
+  - Prompt: What is the job of a topic sentence?
+  - Options: A) To introduce the main idea of the paragraph · B) To end the paragraph · C) To list every detail · D) To add a quotation
+  - Correct answer: To introduce the main idea of the paragraph
+  - Explanation: A topic sentence tells the reader what the paragraph is mainly about.
+- [ ] **2. Multiple choice** (`q7-ep-2`, core)
+  - Prompt: Which linking word signals a contrast?
+  - Options: A) Therefore · B) However · C) Also · D) Finally
+  - Correct answer: However
+  - Explanation: 'However' introduces a contrasting idea.
+- [ ] **3. Multiple choice** (`q7-ep-3`, hard)
+  - Prompt: Which detail best supports the point 'Recycling saves schools money'?
+  - Options: A) Recycling is good for the planet. · B) A school that recycled paper cut its paper bill by 20%. · C) Many people recycle at home. · D) Recycling bins are blue.
+  - Correct answer: A school that recycled paper cut its paper bill by 20%.
+  - Explanation: The specific example directly links recycling to a financial saving.
+- [ ] **4. Fill in the blank** (`w7-ep-blank`, core)
+  - Prompt: The first sentence of a paragraph that tells the reader the main idea is called the ____ sentence.
+  - Correct answer: topic
+  - Also accepted: topic
+  - Explanation: The topic sentence introduces what the paragraph is about.
+- [ ] **5. Short answer** (`w7-ep-short`, core)
+  - Prompt: Name one linking word or phrase you could use to add another point to a paragraph.
+  - Correct answer: also
+  - Also accepted: also · furthermore · moreover · in addition · additionally · besides · as well as · another
+  - Explanation: Adding connectives include also, furthermore, moreover and in addition.
+- [ ] **6. Long answer** (`w7-ep-long`, hard)
+  - Prompt: Write a short paragraph (4–5 sentences) arguing that schools should have longer break times. Include a topic sentence, a reason, an example and a concluding sentence.
+  - Correct answer: Schools should have longer break times. A longer break gives students time to rest, which helps them concentrate in lessons. For example, after running around outside many students return calmer and ready to learn. Therefore, a longer break would help everyone do better in class.
+  - Key points (4 needed, at least 40 words): Clear opinion / topic sentence · Gives a reason · Gives an example · Concluding sentence · Stays on the topic of breaks
+  - Model answer: Schools should have longer break times. A longer break gives students time to rest, which helps them concentrate in lessons. For example, after running around outside many students return calmer and ready to learn. Therefore, a longer break would help everyone do better in class.
+  - Explanation: A strong paragraph: topic sentence → reason → example → conclusion.
+- [ ] **7. Multiple choice** (`x7-ep-m1`, core)
+  - Prompt: When should you start a new paragraph?
+  - Options: A) After every sentence · B) Never in a story · C) Only at the very end · D) When the topic, time, place or speaker changes
+  - Correct answer: When the topic, time, place or speaker changes
+  - Explanation: Use TiPToP: start a new paragraph for a new time, place, topic or person.
+- [ ] **8. Multiple choice** (`x7-ep-m2`, core)
+  - Prompt: Which linking word shows a result?
+  - Options: A) Therefore · B) However · C) Although · D) Meanwhile
+  - Correct answer: Therefore
+  - Explanation: 'Therefore' shows that something happens because of what came before.
+- [ ] **9. Multiple choice** (`x7-ep-m3`, core)
+  - Prompt: In a paragraph, what does PEE stand for?
+  - Options: A) Plan, Edit, End · B) Point, Evidence, Explain · C) Point, Example, End · D) Paragraph, Essay, Edit
+  - Correct answer: Point, Evidence, Explain
+  - Explanation: PEE: make a Point, give Evidence, then Explain it.
+- [ ] **10. Multiple choice** (`x7-ep-m4`, core)
+  - Prompt: Which is the best concluding sentence for a paragraph about why dogs make good pets?
+  - Options: A) Dogs have four legs. · B) My cousin has a cat. · C) For all these reasons, dogs make loyal and loving pets. · D) Dogs can be big or small.
+  - Correct answer: For all these reasons, dogs make loyal and loving pets.
+  - Explanation: A concluding sentence sums up the paragraph's main idea.
+- [ ] **11. Multiple choice** (`x7-ep-m5`, hard)
+  - Prompt: Which sentence does NOT belong in a paragraph about healthy eating?
+  - Options: A) Fruit and vegetables give us vitamins. · B) Water keeps our bodies hydrated. · C) Too much sugar can harm our teeth. · D) My favourite football team won yesterday.
+  - Correct answer: My favourite football team won yesterday.
+  - Explanation: Every sentence in a paragraph should support its main idea. Football is off topic.
+- [ ] **12. Fill in the blank** (`x7-ep-b1`, core)
+  - Prompt: A word like 'however' or 'furthermore' that joins ideas is called a ____ word.
+  - Correct answer: linking
+  - Also accepted: linking · connective · connecting · transition
+  - Explanation: Linking words (connectives) join ideas and guide the reader.
+- [ ] **13. Fill in the blank** (`x7-ep-b2`, core)
+  - Prompt: The last sentence that sums up a paragraph is the ____ sentence.
+  - Correct answer: concluding
+  - Also accepted: concluding · closing · conclusion · final
+  - Explanation: A concluding sentence wraps up the paragraph's point.
+- [ ] **14. Short answer** (`x7-ep-s1`, core)
+  - Prompt: Name a linking word that shows contrast.
+  - Correct answer: however
+  - Also accepted: however · but · although · whereas · on the other hand · yet · nevertheless · though · despite · in contrast · instead
+  - Explanation: Contrast words such as 'however' show a different or opposite idea.
+- [ ] **15. Short answer** (`x7-ep-s2`, core)
+  - Prompt: Name a linking phrase that shows an example is coming.
+  - Correct answer: for example
+  - Also accepted: for example · for instance · such as · e.g
+  - Explanation: 'For example', 'for instance' and 'such as' introduce examples.
+
+Reviewed by: ________  Date: ________
+
+#### Grammar & punctuation
+
+- [ ] **Note: Sharper sentences** (`n7-english-grammar`)
+  - Summary: Accurate grammar and punctuation make writing easy to follow.
+  - Key idea: A sentence needs a subject and a verb and must express a complete idea.
+  - Key idea: Their = belonging to them; there = a place; they're = they are.
+  - Key idea: A fronted adverbial is a phrase at the start, followed by a comma: 'After lunch, we went out.'
+  - Key idea: Apostrophes show possession or a contraction, never a simple plural.
+  - Worked example: Punctuate: after lunch we went outside 'After lunch' is a fronted adverbial. Put a comma after it. Result: After lunch, we went outside.
+
+- [ ] **1. Multiple choice** (`q7-eg-1`, core)
+  - Prompt: Choose the correct sentence.
+  - Options: A) Their bags were over there. · B) There bags were over their. · C) They're bags were over there. · D) Their bags were over they're.
+  - Correct answer: Their bags were over there.
+  - Explanation: 'Their' shows possession and 'there' shows place.
+- [ ] **2. Multiple choice** (`q7-eg-2`, core)
+  - Prompt: Which is a complete sentence?
+  - Options: A) The bus arrived late. · B) Because the bus was late. · C) Running down the street. · D) After the long wait.
+  - Correct answer: The bus arrived late.
+  - Explanation: It has a subject (the bus) and a verb (arrived) and expresses a complete idea.
+- [ ] **3. Multiple choice** (`q7-eg-3`, hard)
+  - Prompt: In 'After lunch, we went outside', what is 'After lunch'?
+  - Options: A) A fronted adverbial · B) A relative clause · C) A noun phrase · D) A question
+  - Correct answer: A fronted adverbial
+  - Explanation: It is an adverbial phrase placed at the front of the sentence and followed by a comma.
+- [ ] **4. Fill in the blank** (`w7-eg-blank`, core)
+  - Prompt: Choose the correct word: They left ____ bags on the bus. (their / there / they're)
+  - Correct answer: their
+  - Also accepted: their (exact: numbers not compared by value)
+  - Explanation: "Their" shows that the bags belong to them.
+- [ ] **5. Short answer** (`w7-eg-short`, core)
+  - Prompt: Correct this sentence: "me and Sam goes to the park."
+  - Correct answer: Sam and I go to the park.
+  - Also accepted: sam and i go to the park · i and sam go to the park (exact: numbers not compared by value)
+  - Model answer: Sam and I go to the park.
+  - Explanation: Use "I" for the subject, put the other person first, and use "go" for a plural subject.
+- [ ] **6. Long answer** (`w7-eg-long`, hard)
+  - Prompt: Explain the difference between "its" and "it's". Write one sentence using each.
+  - Correct answer: "It's" is short for "it is" or "it has", and the apostrophe shows missing letters: It's raining. "Its" shows something belongs to it: The dog wagged its tail.
+  - Key points (2 needed, at least 15 words): "it's" means it is / it has · "its" shows belonging · Mentions the apostrophe / contraction
+  - Model answer: "It's" is short for "it is" or "it has", and the apostrophe shows missing letters: It's raining. "Its" shows something belongs to it: The dog wagged its tail.
+  - Explanation: If you can say "it is", use it's. Otherwise use its.
+- [ ] **7. Multiple choice** (`x7-eg-m1`, core)
+  - Prompt: Which word is a verb?
+  - Options: A) jumped · B) quickly · C) happy · D) table
+  - Correct answer: jumped
+  - Explanation: A verb is an action or doing word: 'jumped'.
+- [ ] **8. Multiple choice** (`x7-eg-m2`, core)
+  - Prompt: Choose the correct word: '____ going to be late.'
+  - Options: A) Your · B) You're · C) Youre · D) Yore
+  - Correct answer: You're
+  - Explanation: You're is short for 'you are': 'You are going to be late.'
+- [ ] **9. Multiple choice** (`x7-eg-m3`, hard)
+  - Prompt: Which sentence uses a semicolon correctly?
+  - Options: A) I; was tired. · B) I was; tired I went to bed. · C) I was tired; I went to bed early. · D) I was tired I; went to bed.
+  - Correct answer: I was tired; I went to bed early.
+  - Explanation: A semicolon joins two complete, closely linked sentences.
+- [ ] **10. Multiple choice** (`x7-eg-m4`, core)
+  - Prompt: What is the plural of 'child'?
+  - Options: A) childs · B) childen · C) childes · D) children
+  - Correct answer: children
+  - Explanation: 'Child' has an irregular plural: 'children'.
+- [ ] **11. Multiple choice** (`x7-eg-m5`, core)
+  - Prompt: Which sentence is in the past tense?
+  - Options: A) She walked to school. · B) She will walk to school. · C) She walks to school. · D) She is walking to school.
+  - Correct answer: She walked to school.
+  - Explanation: 'Walked' tells us the action already happened.
+- [ ] **12. Fill in the blank** (`x7-eg-b1`, core)
+  - Prompt: Choose: I have ____ apples than you. (fewer / less)
+  - Correct answer: fewer
+  - Also accepted: fewer (exact: numbers not compared by value)
+  - Explanation: Use 'fewer' for things you can count, like apples.
+- [ ] **13. Fill in the blank** (`x7-eg-b2`, core)
+  - Prompt: Choose: The dog wagged ____ tail. (its / it's)
+  - Correct answer: its
+  - Also accepted: its (exact: numbers not compared by value)
+  - Explanation: 'Its' shows belonging. 'It's' means 'it is'.
+- [ ] **14. Short answer** (`x7-eg-s1`, core)
+  - Prompt: What type of word is 'quickly'?
+  - Correct answer: adverb
+  - Also accepted: adverb
+  - Explanation: 'Quickly' describes how something is done, so it is an adverb.
+- [ ] **15. Short answer** (`x7-eg-s2`, core)
+  - Prompt: Correct the verb in: 'She don't like carrots.'
+  - Correct answer: doesn't
+  - Also accepted: doesn't · does not
+  - Explanation: With 'she', use 'doesn't': 'She doesn't like carrots.'
+
+Reviewed by: ________  Date: ________
+
+#### Reading comprehension
+
+- [ ] **Note: Read between the lines** (`n7-english-reading`)
+  - Summary: Good readers find facts, spot opinions and infer meaning from clues.
+  - Key idea: A fact can be checked; an opinion is a belief or feeling.
+  - Key idea: Headings, captions and bold words help you find information quickly.
+  - Key idea: Inference uses evidence plus your own knowledge.
+  - Key idea: Always quote or point to the words that support your answer.
+  - Worked example: Infer what is happening: 'The lights were off, but the TV flickered in the front room.' The lights are off, which suggests nobody is watching. The TV is on, which suggests somebody may be home. Inference: someone could be in the room, or the TV was left on.
+
+- [ ] **1. Multiple choice** (`q7-er-1`, core)
+  - Prompt: Which statement is a fact?
+  - Options: A) Chocolate is the best dessert. · B) Chocolate contains sugar. · C) Everyone loves chocolate. · D) Chocolate is too sweet.
+  - Correct answer: Chocolate contains sugar.
+  - Explanation: 'Chocolate contains sugar' can be checked and proven.
+- [ ] **2. Multiple choice** (`q7-er-2`, core)
+  - Prompt: Why do writers use headings in information texts?
+  - Options: A) To make pages colourful · B) To help readers find information quickly · C) To add opinions · D) To make the text longer
+  - Correct answer: To help readers find information quickly
+  - Explanation: Headings organise ideas and help readers scan for what they need.
+- [ ] **3. Multiple choice** (`q7-er-3`, hard)
+  - Prompt: What can we infer from: 'The lights were off, but the TV flickered in the front room'?
+  - Options: A) Nobody is home · B) Someone may be home · C) The house is empty · D) The TV is broken
+  - Correct answer: Someone may be home
+  - Explanation: The TV is on, so it is reasonable to infer someone may be in the house.
+- [ ] **4. Fill in the blank** (`w7-er-blank`, core)
+  - Prompt: "Despite the rain, the team kept training." Here, "despite" means ____ (in spite of / because of).
+  - Correct answer: in spite of
+  - Also accepted: in spite of (exact: numbers not compared by value)
+  - Explanation: "Despite" means the team trained even though it was raining.
+- [ ] **5. Short answer** (`w7-er-short`, core)
+  - Prompt: "Aisha checked her watch again and tapped her foot as the bus still did not arrive." How is Aisha feeling?
+  - Correct answer: impatient
+  - Also accepted: impatient · annoyed · frustrated · anxious · worried · nervous · restless · irritated · stressed
+  - Explanation: Checking her watch again and tapping her foot show impatience.
+- [ ] **6. Long answer** (`w7-er-long`, hard)
+  - Prompt: "The village had not seen rain for months. Crops withered in the fields and the well was almost dry. Every evening, people looked hopefully at the sky." Explain the problem the village faces and how the writer shows the people's feelings.
+  - Correct answer: The village faces a drought because it has not rained for months, so the crops are withering and the well is almost dry. The writer shows the people's feelings with "looked hopefully at the sky", which suggests they are desperate for rain but still hoping.
+  - Key points (3 needed, at least 25 words): The problem is drought / no rain · Crops are dying · Water is running out · People feel hopeful / desperate · Refers to the writer's choices
+  - Model answer: The village faces a drought because it has not rained for months, so the crops are withering and the well is almost dry. The writer shows the people's feelings with "looked hopefully at the sky", which suggests they are desperate for rain but still hoping.
+  - Explanation: Use evidence from the text to support each point.
+- [ ] **7. Multiple choice** (`x7-er-m1`, core)
+  - Prompt: Which of these is an opinion?
+  - Options: A) Paris is in France. · B) Chocolate is the best food in the world. · C) Water boils at 100 °C. · D) There are 7 days in a week.
+  - Correct answer: Chocolate is the best food in the world.
+  - Explanation: 'Best' is a personal view that cannot be proved, so it is an opinion.
+- [ ] **8. Multiple choice** (`x7-er-m2`, core)
+  - Prompt: What is the main purpose of an advert?
+  - Options: A) To record history · B) To instruct you how to cook · C) To persuade · D) To describe a dream
+  - Correct answer: To persuade
+  - Explanation: Adverts try to persuade you to buy or do something.
+- [ ] **9. Multiple choice** (`x7-er-m3`, core)
+  - Prompt: What does 'skimming' a text mean?
+  - Options: A) Reading every word slowly · B) Copying it out · C) Reading it backwards · D) Reading quickly to get the general idea
+  - Correct answer: Reading quickly to get the general idea
+  - Explanation: Skimming is reading quickly for the gist.
+- [ ] **10. Multiple choice** (`x7-er-m4`, hard)
+  - Prompt: 'The ancient castle loomed over the village.' What does 'loomed' suggest?
+  - Options: A) The castle appeared large and threatening · B) The castle was small and friendly · C) The castle was falling down · D) The castle was far away
+  - Correct answer: The castle appeared large and threatening
+  - Explanation: 'Loomed' suggests something large, dark and threatening.
+- [ ] **11. Multiple choice** (`x7-er-m5`, hard)
+  - Prompt: A writer says 'Only a fool would skip breakfast.' What technique is this?
+  - Options: A) A fact · B) Emotive language to persuade · C) A simile · D) A list
+  - Correct answer: Emotive language to persuade
+  - Explanation: Calling someone a fool uses emotive language to pressure the reader into agreeing.
+- [ ] **12. Fill in the blank** (`x7-er-b1`, core)
+  - Prompt: Reading quickly to find a specific fact, such as a date, is called ____.
+  - Correct answer: scanning
+  - Also accepted: scanning · scan
+  - Explanation: Scanning means searching quickly for particular information.
+- [ ] **13. Fill in the blank** (`x7-er-b2`, core)
+  - Prompt: A text that tells you how to do something is an ____ text.
+  - Correct answer: instruction
+  - Also accepted: instruction · instructional · instructions
+  - Explanation: Instruction texts give steps to follow, like a recipe.
+- [ ] **14. Short answer** (`x7-er-s1`, core)
+  - Prompt: 'The puppy cowered in the corner, trembling.' How does the puppy feel?
+  - Correct answer: scared
+  - Also accepted: scared · afraid · frightened · terrified · nervous · fear · anxious · worried
+  - Explanation: Cowering and trembling are clues that the puppy is frightened.
+- [ ] **15. Short answer** (`x7-er-s2`, core)
+  - Prompt: What does a glossary in a book tell you?
+  - Correct answer: meaning
+  - Also accepted: meaning · meanings · definition · definitions · what words mean · explain
+  - Explanation: A glossary lists key words and their meanings.
+
+Reviewed by: ________  Date: ________
+
+## Grade 10
+
+### Grade 10 · Mathematics
+
+#### Quadratics
+
+- [ ] **Note: Quadratics: factorise, solve, sketch** (`n10-math-quadratics`)
+  - Summary: A quadratic has the form ax² + bx + c. Its graph is a parabola; its solutions are the x-intercepts.
+  - Key idea: Factorise by finding two numbers that multiply to c and add to b (when a = 1).
+  - Key idea: The discriminant b² − 4ac tells you how many real roots there are.
+  - Key idea: Roots are where y = 0; the vertex is the turning point.
+  - Key idea: If a > 0 the parabola opens upwards; if a < 0 it opens downwards.
+  - Worked example: Solve x² + 5x + 6 = 0. Find two numbers that multiply to 6 and add to 5: 2 and 3. Factorise: (x + 2)(x + 3) = 0. So x = −2 or x = −3.
+
+- [ ] **1. Multiple choice** (`q10-mq-1`, core)
+  - Prompt: Factorise x² + 5x + 6.
+  - Options: A) (x + 1)(x + 6) · B) (x + 2)(x + 3) · C) (x − 2)(x − 3) · D) (x + 5)(x + 1)
+  - Correct answer: (x + 2)(x + 3)
+  - Explanation: 2 and 3 multiply to 6 and add to 5, so the factors are (x + 2)(x + 3).
+- [ ] **2. Multiple choice** (`q10-mq-2`, core)
+  - Prompt: What are the solutions to x² − 9 = 0?
+  - Options: A) x = 3 only · B) x = −3 only · C) x = 3 or x = −3 · D) x = 9 or x = −9
+  - Correct answer: x = 3 or x = −3
+  - Explanation: x² = 9, so x = ±3.
+- [ ] **3. Multiple choice** (`q10-mq-3`, hard)
+  - Prompt: What does the discriminant of x² + 4x + 8 tell you?
+  - Options: A) Two distinct real roots · B) One repeated real root · C) No real roots · D) The vertex is at (0,0)
+  - Correct answer: No real roots
+  - Explanation: b² − 4ac = 16 − 32 = −16. A negative discriminant means no real roots.
+- [ ] **4. Fill in the blank** (`w10-mq-blank`, core)
+  - Prompt: Factorise: x² + 5x + 6 = (x + 2)(x + ____)
+  - Correct answer: 3
+  - Also accepted: 3
+  - Explanation: 2 × 3 = 6 and 2 + 3 = 5, so x² + 5x + 6 = (x + 2)(x + 3).
+- [ ] **5. Short answer** (`w10-mq-short`, core)
+  - Prompt: Solve x² − 9 = 0. Give both solutions.
+  - Correct answer: x = 3 or x = −3
+  - Also accepted: 3 and -3 · -3 and 3 · 3 or -3 · -3 or 3 · 3, -3 · -3, 3 · ±3 · +-3 · +/-3 (exact: numbers not compared by value)
+  - Model answer: x = 3 or x = −3
+  - Explanation: x² = 9, so x = 3 or x = −3 (both square to 9).
+- [ ] **6. Long answer** (`w10-mq-long`, hard)
+  - Prompt: Explain how to solve x² − 5x + 6 = 0 by factorising, and state the solutions.
+  - Correct answer: Find two numbers that multiply to 6 and add to −5: −2 and −3. So x² − 5x + 6 = (x − 2)(x − 3) = 0. Set each bracket equal to zero: x − 2 = 0 or x − 3 = 0, so x = 2 or x = 3.
+  - Key points (3 needed, at least 20 words): Factorise into brackets · Find numbers that multiply to 6 and add to −5 · Set each bracket equal to zero · x = 2 · x = 3
+  - Model answer: Find two numbers that multiply to 6 and add to −5: −2 and −3. So x² − 5x + 6 = (x − 2)(x − 3) = 0. Set each bracket equal to zero: x − 2 = 0 or x − 3 = 0, so x = 2 or x = 3.
+  - Explanation: If a product is zero, at least one of its factors must be zero.
+- [ ] **7. Multiple choice** (`x10-mq-m1`, core)
+  - Prompt: Expand (x + 3)(x − 2).
+  - Options: A) x² + 5x − 6 · B) x² − x − 6 · C) x² + x − 6 · D) x² + x + 6
+  - Correct answer: x² + x − 6
+  - Explanation: x² − 2x + 3x − 6 = x² + x − 6.
+- [ ] **8. Multiple choice** (`x10-mq-m2`, core)
+  - Prompt: Solve x² = 25.
+  - Options: A) x = 5 only · B) x = 625 · C) x = 12.5 · D) x = ±5
+  - Correct answer: x = ±5
+  - Explanation: Both 5² and (−5)² equal 25, so x = ±5.
+- [ ] **9. Multiple choice** (`x10-mq-m3`, hard)
+  - Prompt: What are the solutions of x² − 7x + 10 = 0?
+  - Options: A) x = 2 and x = 5 · B) x = 1 and x = 10 · C) x = −2 and x = −5 · D) x = 3 and x = 4
+  - Correct answer: x = 2 and x = 5
+  - Explanation: x² − 7x + 10 = (x − 2)(x − 5), so x = 2 or x = 5.
+- [ ] **10. Multiple choice** (`x10-mq-m4`, core)
+  - Prompt: What is the y-intercept of y = x² − 4x + 3?
+  - Options: A) −4 · B) 3 · C) 1 · D) −3
+  - Correct answer: 3
+  - Explanation: At x = 0, y = 3, so the curve crosses the y-axis at 3.
+- [ ] **11. Multiple choice** (`x10-mq-m5`, hard)
+  - Prompt: What is the turning point of y = (x − 2)² + 5?
+  - Options: A) (−2, 5) · B) (5, 2) · C) (2, 5) · D) (2, −5)
+  - Correct answer: (2, 5)
+  - Explanation: In y = (x − a)² + b the turning point is (a, b), so (2, 5).
+- [ ] **12. Fill in the blank** (`x10-mq-b1`, core)
+  - Prompt: Factorise: x² − 16 = (x + 4)(x − ____)
+  - Correct answer: 4
+  - Also accepted: 4
+  - Explanation: This is a difference of two squares: x² − 4² = (x + 4)(x − 4).
+- [ ] **13. Fill in the blank** (`x10-mq-b2`, core)
+  - Prompt: The discriminant of ax² + bx + c is b² − ____
+  - Correct answer: 4ac
+  - Also accepted: 4ac
+  - Explanation: The discriminant is b² − 4ac. It tells you how many real roots there are.
+- [ ] **14. Short answer** (`x10-mq-s1`, core)
+  - Prompt: Solve x² + 2x − 8 = 0. Give both solutions.
+  - Correct answer: x = 2 or x = −4
+  - Key points (2 needed): x = 2 · x = −4
+  - Model answer: x = 2 or x = −4
+  - Explanation: x² + 2x − 8 = (x + 4)(x − 2), so x = −4 or x = 2.
+- [ ] **15. Short answer** (`x10-mq-s2`, core)
+  - Prompt: How many real solutions does x² + 6x + 9 = 0 have?
+  - Correct answer: 1
+  - Also accepted: 1 · one
+  - Explanation: x² + 6x + 9 = (x + 3)², so there is one repeated solution, x = −3.
+
+Reviewed by: ________  Date: ________
+
+#### Trigonometry
+
+- [ ] **Note: SOH CAH TOA** (`n10-math-trig`)
+  - Summary: Trigonometric ratios connect angles and side lengths in right-angled triangles.
+  - Key idea: sin θ = opposite ÷ hypotenuse.
+  - Key idea: cos θ = adjacent ÷ hypotenuse.
+  - Key idea: tan θ = opposite ÷ adjacent.
+  - Key idea: Use the inverse functions (sin⁻¹, cos⁻¹, tan⁻¹) to find an angle.
+  - Worked example: A 10 m ladder makes a 60° angle with the ground. How high does it reach? The height is opposite the 60° angle; the ladder is the hypotenuse. Use sin: sin 60° = height ÷ 10. Height = 10 × sin 60° ≈ 8.66 m.
+
+- [ ] **1. Multiple choice** (`q10-mt-1`, core)
+  - Prompt: What is sin 30°?
+  - Options: A) 0 · B) 0.5 · C) 0.866 · D) 1
+  - Correct answer: 0.5
+  - Explanation: sin 30° = 0.5 exactly.
+- [ ] **2. Multiple choice** (`q10-mt-2`, core)
+  - Prompt: In a right-angled triangle, tan θ equals...
+  - Options: A) opposite ÷ hypotenuse · B) adjacent ÷ hypotenuse · C) opposite ÷ adjacent · D) hypotenuse ÷ opposite
+  - Correct answer: opposite ÷ adjacent
+  - Explanation: SOH CAH TOA: tan θ = opposite ÷ adjacent.
+- [ ] **3. Multiple choice** (`q10-mt-3`, hard)
+  - Prompt: A 10 m ladder makes a 60° angle with the ground. How high up the wall does it reach?
+  - Options: A) 5 m · B) 8.66 m · C) 10 m · D) 17.32 m
+  - Correct answer: 8.66 m
+  - Explanation: Height is opposite the angle: 10 × sin 60° ≈ 8.66 m.
+- [ ] **4. Fill in the blank** (`w10-mt-blank`, core)
+  - Prompt: In a right-angled triangle, sin θ = opposite ÷ ____
+  - Correct answer: hypotenuse
+  - Also accepted: hypotenuse
+  - Explanation: SOH: sin = opposite ÷ hypotenuse.
+- [ ] **5. Short answer** (`w10-mt-short`, core)
+  - Prompt: What is the exact value of cos 60°?
+  - Correct answer: 1/2
+  - Also accepted: 1/2 · half · one half
+  - Explanation: cos 60° = 1/2 (= 0.5), from the half-equilateral triangle.
+- [ ] **6. Long answer** (`w10-mt-long`, hard)
+  - Prompt: A 5 m ladder leans against a wall and makes an angle of 60° with the ground. Explain how to find how high up the wall it reaches, and give the answer to 1 decimal place.
+  - Correct answer: The ladder is the hypotenuse (5 m) and the height up the wall is opposite the 60° angle, so use sin: height = 5 × sin 60° = 4.33…, which is 4.3 m to 1 d.p.
+  - Key points (3 needed, at least 15 words): Uses sine · Height is the opposite side · Ladder is the hypotenuse · Answer about 4.3 m
+  - Model answer: The ladder is the hypotenuse (5 m) and the height up the wall is opposite the 60° angle, so use sin: height = 5 × sin 60° = 4.33…, which is 4.3 m to 1 d.p.
+  - Explanation: Opposite and hypotenuse → use sine.
+- [ ] **7. Multiple choice** (`x10-mt-m1`, core)
+  - Prompt: In a right-angled triangle, cos θ equals...
+  - Options: A) opposite ÷ hypotenuse · B) hypotenuse ÷ adjacent · C) opposite ÷ adjacent · D) adjacent ÷ hypotenuse
+  - Correct answer: adjacent ÷ hypotenuse
+  - Explanation: SOH CAH TOA: cos θ = adjacent ÷ hypotenuse.
+- [ ] **8. Multiple choice** (`x10-mt-m2`, core)
+  - Prompt: What is tan 45°?
+  - Options: A) 1 · B) 0.5 · C) 0 · D) √2
+  - Correct answer: 1
+  - Explanation: In a right-angled isosceles triangle the opposite and adjacent sides are equal, so tan 45° = 1.
+- [ ] **9. Multiple choice** (`x10-mt-m3`, core)
+  - Prompt: The longest side of a right-angled triangle is the...
+  - Options: A) adjacent · B) hypotenuse · C) opposite · D) base
+  - Correct answer: hypotenuse
+  - Explanation: The hypotenuse is opposite the right angle and is always the longest side.
+- [ ] **10. Multiple choice** (`x10-mt-m4`, hard)
+  - Prompt: In a right-angled triangle, the side opposite angle θ is 3 cm and the hypotenuse is 6 cm. What is θ?
+  - Options: A) 60° · B) 45° · C) 30° · D) 90°
+  - Correct answer: 30°
+  - Explanation: sin θ = 3 ÷ 6 = 0.5, so θ = 30°.
+- [ ] **11. Multiple choice** (`x10-mt-m5`, hard)
+  - Prompt: A ramp rises 2 m over a horizontal distance of 2 m. What angle does it make with the ground?
+  - Options: A) 30° · B) 90° · C) 60° · D) 45°
+  - Correct answer: 45°
+  - Explanation: tan θ = 2 ÷ 2 = 1, so θ = 45°.
+- [ ] **12. Fill in the blank** (`x10-mt-b1`, core)
+  - Prompt: tan θ = opposite ÷ ____
+  - Correct answer: adjacent
+  - Also accepted: adjacent
+  - Explanation: SOH CAH TOA: tan θ = opposite ÷ adjacent.
+- [ ] **13. Fill in the blank** (`x10-mt-b2`, core)
+  - Prompt: sin 90° = ____
+  - Correct answer: 1
+  - Also accepted: 1
+  - Explanation: sin 90° = 1.
+- [ ] **14. Short answer** (`x10-mt-s1`, core)
+  - Prompt: A right-angled triangle has shorter sides of 6 cm and 8 cm. How long is the hypotenuse in cm?
+  - Correct answer: 10
+  - Also accepted: 10
+  - Explanation: By Pythagoras, 6² + 8² = 36 + 64 = 100, and √100 = 10 cm.
+- [ ] **15. Short answer** (`x10-mt-s2`, core)
+  - Prompt: What is the exact value of cos 0°?
+  - Correct answer: 1
+  - Also accepted: 1 · one
+  - Explanation: cos 0° = 1.
+
+Reviewed by: ________  Date: ________
+
+#### Statistics
+
+- [ ] **Note: Averages and spread** (`n10-math-stats`)
+  - Summary: Mean, median and mode summarise data; range and interquartile range describe spread.
+  - Key idea: Mean = total of values ÷ number of values.
+  - Key idea: Median = middle value when data is ordered.
+  - Key idea: Mode = most frequent value; range = highest − lowest.
+  - Key idea: The mean is affected by extreme values; the median is more resistant.
+  - Worked example: Five test scores have a mean of 70. A new score of 100 is added. What is the new mean? Total of the five scores = 5 × 70 = 350. Add 100: 450 in total. Divide by 6: 450 ÷ 6 = 75.
+
+- [ ] **1. Multiple choice** (`q10-ms-1`, core)
+  - Prompt: What is the mean of 4, 6, 8 and 10?
+  - Options: A) 6 · B) 7 · C) 8 · D) 9
+  - Correct answer: 7
+  - Explanation: Total = 28; 28 ÷ 4 = 7.
+- [ ] **2. Multiple choice** (`q10-ms-2`, core)
+  - Prompt: What is the median of 3, 7, 9, 12, 15?
+  - Options: A) 7 · B) 9 · C) 10.5 · D) 12
+  - Correct answer: 9
+  - Explanation: The data is ordered and the middle value is 9.
+- [ ] **3. Multiple choice** (`q10-ms-3`, hard)
+  - Prompt: Five scores have a mean of 70. A score of 100 is added. What is the new mean?
+  - Options: A) 70 · B) 72 · C) 75 · D) 85
+  - Correct answer: 75
+  - Explanation: Original total = 5 × 70 = 350. New total = 450 over 6 values → 75.
+- [ ] **4. Fill in the blank** (`w10-ms-blank`, core)
+  - Prompt: The ____ is the middle value when the data is put in order.
+  - Correct answer: median
+  - Also accepted: median
+  - Explanation: The median is the middle value of ordered data.
+- [ ] **5. Short answer** (`w10-ms-short`, core)
+  - Prompt: Find the mean of 4, 7, 9 and 10.
+  - Correct answer: 7.5
+  - Also accepted: 7.5
+  - Explanation: (4 + 7 + 9 + 10) ÷ 4 = 30 ÷ 4 = 7.5.
+- [ ] **6. Long answer** (`w10-ms-long`, hard)
+  - Prompt: Explain when the median is a better average to use than the mean. Give an example.
+  - Correct answer: The median is better when the data has outliers, because the mean is pulled towards extreme values but the median is not. For example, if four people earn about $500 a week and one earns $10,000, the mean is misleading but the median shows a typical wage.
+  - Key points (3 needed, at least 20 words): When there are outliers / extreme values · The mean is pulled by them · The median is not affected · Gives an example
+  - Model answer: The median is better when the data has outliers, because the mean is pulled towards extreme values but the median is not. For example, if four people earn about $500 a week and one earns $10,000, the mean is misleading but the median shows a typical wage.
+  - Explanation: The median resists outliers; the mean uses every value.
+- [ ] **7. Multiple choice** (`x10-ms-m1`, core)
+  - Prompt: What is the mode of 2, 3, 3, 5, 7?
+  - Options: A) 3 · B) 2 · C) 4 · D) 5
+  - Correct answer: 3
+  - Explanation: The mode is the most common value: 3 appears twice.
+- [ ] **8. Multiple choice** (`x10-ms-m2`, core)
+  - Prompt: What is the range of 4, 9, 12, 20?
+  - Options: A) 20 · B) 16 · C) 11.25 · D) 4
+  - Correct answer: 16
+  - Explanation: Range = largest − smallest = 20 − 4 = 16.
+- [ ] **9. Multiple choice** (`x10-ms-m3`, core)
+  - Prompt: Which graph is best for showing how temperature changes during a day?
+  - Options: A) Pie chart · B) Venn diagram · C) Line graph · D) Pictogram
+  - Correct answer: Line graph
+  - Explanation: Line graphs show how a value changes over time.
+- [ ] **10. Multiple choice** (`x10-ms-m4`, hard)
+  - Prompt: A scatter graph shows that more hours of revision go with higher test scores. This is...
+  - Options: A) negative correlation · B) no correlation · C) a bar chart · D) positive correlation
+  - Correct answer: positive correlation
+  - Explanation: When both values increase together, there is positive correlation.
+- [ ] **11. Multiple choice** (`x10-ms-m5`, hard)
+  - Prompt: The mean of three numbers is 8. Two of them are 5 and 9. What is the third?
+  - Options: A) 10 · B) 8 · C) 24 · D) 14
+  - Correct answer: 10
+  - Explanation: The total is 3 × 8 = 24, so the third number is 24 − 5 − 9 = 10.
+- [ ] **12. Fill in the blank** (`x10-ms-b1`, core)
+  - Prompt: The difference between the largest and smallest values is the ____.
+  - Correct answer: range
+  - Also accepted: range
+  - Explanation: The range measures the spread of the data.
+- [ ] **13. Fill in the blank** (`x10-ms-b2`, core)
+  - Prompt: The most common value in a data set is the ____.
+  - Correct answer: mode
+  - Also accepted: mode
+  - Explanation: The mode is the value that appears most often.
+- [ ] **14. Short answer** (`x10-ms-s1`, core)
+  - Prompt: Find the median of 8, 2, 10, 4, 6.
+  - Correct answer: 6
+  - Also accepted: 6
+  - Explanation: In order: 2, 4, 6, 8, 10. The middle value is 6.
+- [ ] **15. Short answer** (`x10-ms-s2`, core)
+  - Prompt: In a pie chart, how many degrees represent 25% of the data?
+  - Correct answer: 90
+  - Also accepted: 90
+  - Explanation: 25% of 360° = 90°.
+
+Reviewed by: ________  Date: ________
+
+### Grade 10 · Science
+
+#### Chemical reactions
+
+- [ ] **Note: Reactants into products** (`n10-science-chemical`)
+  - Summary: Chemical reactions rearrange atoms. Equations must be balanced because atoms are conserved.
+  - Key idea: Reactants are on the left of the arrow; products are on the right.
+  - Key idea: Balance equations by changing coefficients, never subscripts.
+  - Key idea: Acids have pH below 7; alkalis above 7; neutral is 7.
+  - Key idea: Exothermic reactions release energy; endothermic reactions absorb it.
+  - Worked example: Balance: H₂ + O₂ → H₂O. There are 2 oxygen atoms on the left and 1 on the right. Put 2 in front of H₂O: H₂ + O₂ → 2H₂O. Now hydrogen is unbalanced: use 2H₂ + O₂ → 2H₂O.
+
+- [ ] **1. Multiple choice** (`q10-sch-1`, core)
+  - Prompt: In 2H₂ + O₂ → 2H₂O, what is water?
+  - Options: A) A reactant · B) A product · C) A catalyst · D) An acid
+  - Correct answer: A product
+  - Explanation: Products are on the right of the arrow; water is produced.
+- [ ] **2. Multiple choice** (`q10-sch-2`, core)
+  - Prompt: A solution with pH 3 is...
+  - Options: A) Acidic · B) Neutral · C) Alkaline · D) Pure water
+  - Correct answer: Acidic
+  - Explanation: pH below 7 is acidic; 7 is neutral; above 7 is alkaline.
+- [ ] **3. Multiple choice** (`q10-sch-3`, hard)
+  - Prompt: How many oxygen atoms are in 2H₂SO₄?
+  - Options: A) 4 · B) 6 · C) 8 · D) 10
+  - Correct answer: 8
+  - Explanation: Each H₂SO₄ has 4 oxygen atoms; 2 × 4 = 8.
+- [ ] **4. Fill in the blank** (`w10-sc-blank`, core)
+  - Prompt: Balance the equation: 2H₂ + O₂ → ____H₂O
+  - Correct answer: 2
+  - Also accepted: 2
+  - Explanation: 4 hydrogen atoms and 2 oxygen atoms on the left make 2H₂O on the right.
+- [ ] **5. Short answer** (`w10-sc-short`, core)
+  - Prompt: Name the gas produced when a metal reacts with an acid.
+  - Correct answer: hydrogen
+  - Also accepted: hydrogen · h2
+  - Explanation: Metal + acid → salt + hydrogen. The gas gives a squeaky pop with a lit splint.
+- [ ] **6. Long answer** (`w10-sc-long`, hard)
+  - Prompt: Explain how increasing the temperature affects the rate of a reaction, using collision theory.
+  - Correct answer: At a higher temperature the particles gain kinetic energy and move faster. They collide more often, and more of the collisions have at least the activation energy, so more collisions are successful and the rate of reaction increases.
+  - Key points (3 needed, at least 25 words): Particles gain kinetic energy · They move faster · They collide more often · More collisions have enough energy (activation energy) · So the rate increases
+  - Model answer: At a higher temperature the particles gain kinetic energy and move faster. They collide more often, and more of the collisions have at least the activation energy, so more collisions are successful and the rate of reaction increases.
+  - Explanation: Two effects: more frequent collisions and more energetic collisions.
+- [ ] **7. Multiple choice** (`x10-sc-m1`, core)
+  - Prompt: What is produced when an acid reacts with an alkali?
+  - Options: A) Hydrogen only · B) Salt and water · C) Oxygen and carbon · D) A metal
+  - Correct answer: Salt and water
+  - Explanation: Neutralisation: acid + alkali → salt + water.
+- [ ] **8. Multiple choice** (`x10-sc-m2`, core)
+  - Prompt: Which pH is neutral?
+  - Options: A) 1 · B) 10 · C) 7 · D) 14
+  - Correct answer: 7
+  - Explanation: pH 7 is neutral; below 7 is acidic and above 7 is alkaline.
+- [ ] **9. Multiple choice** (`x10-sc-m3`, core)
+  - Prompt: What does a catalyst do?
+  - Options: A) Slows a reaction and is used up · B) Changes the products · C) Stops a reaction · D) Speeds up a reaction without being used up
+  - Correct answer: Speeds up a reaction without being used up
+  - Explanation: A catalyst speeds up a reaction by lowering the activation energy and is not used up.
+- [ ] **10. Multiple choice** (`x10-sc-m4`, hard)
+  - Prompt: In an exothermic reaction, the temperature of the surroundings...
+  - Options: A) rises · B) stays the same · C) falls · D) becomes zero
+  - Correct answer: rises
+  - Explanation: Exothermic reactions release energy to the surroundings, so the temperature rises.
+- [ ] **11. Multiple choice** (`x10-sc-m5`, hard)
+  - Prompt: Which test shows that carbon dioxide is present?
+  - Options: A) A glowing splint relights · B) It turns limewater milky · C) It bleaches damp litmus paper · D) A squeaky pop with a lit splint
+  - Correct answer: It turns limewater milky
+  - Explanation: Carbon dioxide turns limewater milky (cloudy). The others test for oxygen, hydrogen and chlorine.
+- [ ] **12. Fill in the blank** (`x10-sc-b1`, core)
+  - Prompt: Hydrogen gas burns with a squeaky ____ when a lit splint is held near it.
+  - Correct answer: pop
+  - Also accepted: pop
+  - Explanation: The squeaky pop test shows hydrogen is present.
+- [ ] **13. Fill in the blank** (`x10-sc-b2`, core)
+  - Prompt: Atoms are not created or destroyed in a reaction, so the total ____ stays the same.
+  - Correct answer: mass
+  - Also accepted: mass
+  - Explanation: This is the law of conservation of mass.
+- [ ] **14. Short answer** (`x10-sc-s1`, core)
+  - Prompt: What colour does universal indicator turn in a strong acid?
+  - Correct answer: red
+  - Also accepted: red
+  - Explanation: Strong acids (pH 0–2) turn universal indicator red.
+- [ ] **15. Short answer** (`x10-sc-s2`, core)
+  - Prompt: What is the name for a reaction in which a fuel burns in oxygen?
+  - Correct answer: combustion
+  - Also accepted: combustion · burning · oxidation · oxidisation · oxidization
+  - Explanation: Burning a fuel in oxygen is combustion, a type of oxidation.
+
+Reviewed by: ________  Date: ________
+
+#### Electricity
+
+- [ ] **Note: Current, voltage and resistance** (`n10-science-electricity`)
+  - Summary: Ohm's law links voltage (V), current (I) and resistance (R): V = I × R.
+  - Key idea: Current is measured in amperes (A) with an ammeter in series.
+  - Key idea: Voltage is measured in volts (V) with a voltmeter in parallel.
+  - Key idea: Resistance is measured in ohms (Ω).
+  - Key idea: More resistance means less current for the same voltage.
+  - Worked example: A 12 V supply is connected to a 4 Ω resistor. Find the current. V = I × R, so I = V ÷ R. I = 12 ÷ 4. I = 3 A.
+
+- [ ] **1. Multiple choice** (`q10-sce-1`, core)
+  - Prompt: What is electric current measured in?
+  - Options: A) Volts · B) Ohms · C) Amperes · D) Watts
+  - Correct answer: Amperes
+  - Explanation: Current is measured in amperes (A).
+- [ ] **2. Multiple choice** (`q10-sce-2`, core)
+  - Prompt: Which equation is Ohm's law?
+  - Options: A) V = I ÷ R · B) V = I × R · C) I = V × R · D) R = V × I
+  - Correct answer: V = I × R
+  - Explanation: Voltage = current × resistance.
+- [ ] **3. Multiple choice** (`q10-sce-3`, hard)
+  - Prompt: A 12 V supply is connected to a 4 Ω resistor. What is the current?
+  - Options: A) 0.33 A · B) 3 A · C) 8 A · D) 48 A
+  - Correct answer: 3 A
+  - Explanation: I = V ÷ R = 12 ÷ 4 = 3 A.
+- [ ] **4. Fill in the blank** (`w10-se-blank`, core)
+  - Prompt: Ohm's law: V = I × ____
+  - Correct answer: r
+  - Also accepted: r · resistance
+  - Explanation: Potential difference = current × resistance.
+- [ ] **5. Short answer** (`w10-se-short`, core)
+  - Prompt: A 12 V battery drives a current of 2 A through a resistor. What is its resistance in ohms?
+  - Correct answer: 6
+  - Also accepted: 6 · 6 ohms
+  - Explanation: R = V ÷ I = 12 ÷ 2 = 6 Ω.
+- [ ] **6. Long answer** (`w10-se-long`, hard)
+  - Prompt: Compare series and parallel circuits. Explain what happens to the other bulbs if one bulb breaks in each type of circuit.
+  - Correct answer: A series circuit has only one path for the current, so if one bulb breaks the circuit is broken and all the bulbs go out. A parallel circuit has several branches, so if one bulb breaks the current still flows through the other branches and those bulbs stay on.
+  - Key points (3 needed, at least 25 words): Series: one path for the current · Parallel: more than one path / branches · Series: the other bulbs go out · Parallel: the other bulbs stay on
+  - Model answer: A series circuit has only one path for the current, so if one bulb breaks the circuit is broken and all the bulbs go out. A parallel circuit has several branches, so if one bulb breaks the current still flows through the other branches and those bulbs stay on.
+  - Explanation: Houses are wired in parallel so one broken lamp does not turn everything off.
+- [ ] **7. Multiple choice** (`x10-se-m1`, core)
+  - Prompt: What is the unit of resistance?
+  - Options: A) Volt · B) Amp · C) Ohm · D) Watt
+  - Correct answer: Ohm
+  - Explanation: Resistance is measured in ohms (Ω).
+- [ ] **8. Multiple choice** (`x10-se-m2`, core)
+  - Prompt: Power = current × ...
+  - Options: A) resistance · B) charge · C) time · D) voltage
+  - Correct answer: voltage
+  - Explanation: P = I × V: power equals current times voltage.
+- [ ] **9. Multiple choice** (`x10-se-m3`, core)
+  - Prompt: How is an ammeter connected in a circuit?
+  - Options: A) In series · B) In parallel · C) It is not connected · D) Across the battery only
+  - Correct answer: In series
+  - Explanation: An ammeter is placed in series so all the current flows through it.
+- [ ] **10. Multiple choice** (`x10-se-m4`, hard)
+  - Prompt: Two 3 Ω resistors are connected in series. What is the total resistance?
+  - Options: A) 1.5 Ω · B) 6 Ω · C) 3 Ω · D) 9 Ω
+  - Correct answer: 6 Ω
+  - Explanation: In series, resistances add: 3 + 3 = 6 Ω.
+- [ ] **11. Multiple choice** (`x10-se-m5`, hard)
+  - Prompt: A 2 kW heater is used for 3 hours. How much energy does it transfer?
+  - Options: A) 0.67 kWh · B) 5 kWh · C) 6 kWh · D) 1.5 kWh
+  - Correct answer: 6 kWh
+  - Explanation: Energy = power × time = 2 kW × 3 h = 6 kWh.
+- [ ] **12. Fill in the blank** (`x10-se-b1`, core)
+  - Prompt: A voltmeter is connected in ____ with a component.
+  - Correct answer: parallel
+  - Also accepted: parallel
+  - Explanation: Voltmeters go in parallel to measure the potential difference across a component.
+- [ ] **13. Fill in the blank** (`x10-se-b2`, core)
+  - Prompt: Power (W) = voltage (V) × ____ (A)
+  - Correct answer: current
+  - Also accepted: current
+  - Explanation: P = V × I, where I is current in amps.
+- [ ] **14. Short answer** (`x10-se-s1`, core)
+  - Prompt: A 230 V kettle draws a current of 10 A. What is its power in watts?
+  - Correct answer: 2300
+  - Also accepted: 2300
+  - Explanation: P = V × I = 230 × 10 = 2300 W.
+- [ ] **15. Short answer** (`x10-se-s2`, core)
+  - Prompt: If the resistance in a circuit increases and the voltage stays the same, what happens to the current?
+  - Correct answer: decrease
+  - Also accepted: decrease · decreases · goes down · falls · less · lower · smaller · drops · reduce
+  - Explanation: I = V ÷ R, so a larger resistance means a smaller current.
+
+Reviewed by: ________  Date: ________
+
+#### Genetics
+
+- [ ] **Note: Genes and inheritance** (`n10-science-genetics`)
+  - Summary: Genes are sections of DNA that carry instructions. Alleles are different versions of a gene.
+  - Key idea: DNA is found in the nucleus and is packaged into chromosomes.
+  - Key idea: A dominant allele is expressed even if only one copy is present.
+  - Key idea: A recessive allele is only expressed when two copies are present.
+  - Key idea: Punnett squares show the probability of offspring genotypes.
+  - Worked example: Two heterozygous parents (Bb × Bb) have a child. What is the chance of bb? Possible combinations: BB, Bb, Bb, bb. One of the four is bb. Probability = 1/4 = 25%.
+
+- [ ] **1. Multiple choice** (`q10-sg-1`, core)
+  - Prompt: What carries genetic information?
+  - Options: A) DNA · B) Water · C) Glucose · D) Protein only
+  - Correct answer: DNA
+  - Explanation: DNA carries the instructions for inherited characteristics.
+- [ ] **2. Multiple choice** (`q10-sg-2`, core)
+  - Prompt: What does a dominant allele do?
+  - Options: A) It is hidden by a recessive allele · B) It is expressed even with one copy · C) It only appears in plants · D) It always causes disease
+  - Correct answer: It is expressed even with one copy
+  - Explanation: A dominant allele is expressed when at least one copy is present.
+- [ ] **3. Multiple choice** (`q10-sg-3`, hard)
+  - Prompt: Two heterozygous parents (Bb × Bb) have a child. What is the probability the child is bb?
+  - Options: A) 0% · B) 25% · C) 50% · D) 75%
+  - Correct answer: 25%
+  - Explanation: The Punnett square gives BB, Bb, Bb, bb — one of four is bb, so 25%.
+- [ ] **4. Fill in the blank** (`w10-sg-blank`, core)
+  - Prompt: Different versions of the same gene are called ____.
+  - Correct answer: alleles
+  - Also accepted: alleles · allele
+  - Explanation: Alleles are different forms of a gene, e.g. B (brown) and b (blue).
+- [ ] **5. Short answer** (`w10-sg-short`, core)
+  - Prompt: B (brown eyes) is dominant over b (blue eyes). What eye colour does a person with genotype Bb have?
+  - Correct answer: brown
+  - Also accepted: brown
+  - Explanation: One dominant allele is enough, so Bb gives brown eyes.
+- [ ] **6. Long answer** (`w10-sg-long`, hard)
+  - Prompt: Two parents are both Bb (B = brown, dominant; b = blue, recessive). Using a Punnett square, explain the chance that their child has blue eyes.
+  - Correct answer: The Punnett square gives BB, Bb, Bb and bb. Blue eyes are recessive, so the child needs two b alleles (bb). That is 1 of the 4 outcomes, so the chance is 1 in 4, or 25%.
+  - Key points (3 needed, at least 20 words): Uses a Punnett square / cross · Blue eyes need two recessive alleles · Chance is 1 in 4 (25%) · Lists the outcomes
+  - Model answer: The Punnett square gives BB, Bb, Bb and bb. Blue eyes are recessive, so the child needs two b alleles (bb). That is 1 of the 4 outcomes, so the chance is 1 in 4, or 25%.
+  - Explanation: Bb × Bb gives a 3 : 1 ratio of brown to blue.
+- [ ] **7. Multiple choice** (`x10-sg-m1`, core)
+  - Prompt: Where is DNA found in a human cell?
+  - Options: A) Cell wall · B) Cell membrane · C) Vacuole · D) Nucleus
+  - Correct answer: Nucleus
+  - Explanation: DNA is stored in chromosomes inside the nucleus.
+- [ ] **8. Multiple choice** (`x10-sg-m2`, core)
+  - Prompt: An organism with two identical alleles for a gene (BB or bb) is...
+  - Options: A) homozygous · B) heterozygous · C) recessive only · D) a mutation
+  - Correct answer: homozygous
+  - Explanation: 'Homo' means same: two identical alleles.
+- [ ] **9. Multiple choice** (`x10-sg-m3`, core)
+  - Prompt: How many chromosomes are in a normal human body cell?
+  - Options: A) 23 · B) 46 · C) 44 · D) 92
+  - Correct answer: 46
+  - Explanation: Body cells have 46 chromosomes in 23 pairs.
+- [ ] **10. Multiple choice** (`x10-sg-m4`, hard)
+  - Prompt: Bb × bb. What fraction of the offspring are expected to show the recessive trait?
+  - Options: A) 0 · B) 1/4 · C) 1/2 · D) 3/4
+  - Correct answer: 1/2
+  - Explanation: The Punnett square gives Bb, Bb, bb, bb, so half are bb.
+- [ ] **11. Multiple choice** (`x10-sg-m5`, hard)
+  - Prompt: What is a mutation?
+  - Options: A) A new species · B) A type of cell division · C) A dominant allele · D) A change in the DNA sequence
+  - Correct answer: A change in the DNA sequence
+  - Explanation: A mutation is a change in the base sequence of DNA.
+- [ ] **12. Fill in the blank** (`x10-sg-b1`, core)
+  - Prompt: The observable characteristics produced by genes are called the ____.
+  - Correct answer: phenotype
+  - Also accepted: phenotype
+  - Explanation: The phenotype is what you can see, such as eye colour.
+- [ ] **13. Fill in the blank** (`x10-sg-b2`, core)
+  - Prompt: The combination of alleles an organism has, such as Bb, is its ____.
+  - Correct answer: genotype
+  - Also accepted: genotype
+  - Explanation: The genotype is the pair of alleles; the phenotype is the result.
+- [ ] **14. Short answer** (`x10-sg-s1`, core)
+  - Prompt: What are the sex chromosomes of a typical human female?
+  - Correct answer: xx
+  - Also accepted: xx
+  - Explanation: Females usually have XX; males usually have XY.
+- [ ] **15. Short answer** (`x10-sg-s2`, core)
+  - Prompt: Which scientist is known for experiments on inheritance in pea plants?
+  - Correct answer: mendel
+  - Also accepted: mendel
+  - Explanation: Gregor Mendel studied pea plants and discovered patterns of inheritance.
+
+Reviewed by: ________  Date: ________
+
+### Grade 10 · English
+
+#### Essay writing
+
+- [ ] **Note: Build a convincing essay** (`n10-english-essay`)
+  - Summary: A strong essay has a clear thesis, structured paragraphs and evidence that supports each point.
+  - Key idea: The thesis states your overall argument in one sentence.
+  - Key idea: PEEL: Point, Evidence, Explanation, Link.
+  - Key idea: Address a counter-argument to show balanced thinking.
+  - Key idea: The conclusion should connect the evidence back to the thesis, not add new points.
+  - Worked example: Turn the idea 'school uniforms reduce bullying' into a thesis statement. State the position clearly. Add why it matters. Example: 'School uniforms can reduce bullying because they remove visible differences in clothing, although they are not a complete solution.'
+
+- [ ] **1. Multiple choice** (`q10-ee-1`, core)
+  - Prompt: What is the purpose of a thesis statement?
+  - Options: A) To list sources · B) To state the essay's main argument · C) To summarise the conclusion · D) To entertain the reader
+  - Correct answer: To state the essay's main argument
+  - Explanation: A thesis states the central argument that the essay will support.
+- [ ] **2. Multiple choice** (`q10-ee-2`, core)
+  - Prompt: In PEEL, what does the 'E' after Point stand for?
+  - Options: A) Example only · B) Evidence · C) Ending · D) Emotion
+  - Correct answer: Evidence
+  - Explanation: PEEL = Point, Evidence, Explanation, Link.
+- [ ] **3. Multiple choice** (`q10-ee-3`, hard)
+  - Prompt: Which sentence best introduces a counter-argument?
+  - Options: A) Therefore, uniforms are useful. · B) However, some students argue that uniforms limit self-expression. · C) Uniforms are blue. · D) In conclusion, uniforms exist.
+  - Correct answer: However, some students argue that uniforms limit self-expression.
+  - Explanation: It acknowledges an opposing view before responding to it.
+- [ ] **4. Fill in the blank** (`w10-ee-blank`, core)
+  - Prompt: The sentence that states the main argument of an essay is called the ____ statement.
+  - Correct answer: thesis
+  - Also accepted: thesis
+  - Explanation: The thesis statement gives the essay's main argument, usually in the introduction.
+- [ ] **5. Short answer** (`w10-ee-short`, core)
+  - Prompt: Name one technique for opening an essay introduction strongly.
+  - Correct answer: hook
+  - Also accepted: hook · rhetorical question · question · quote · quotation · statistic · fact · anecdote · bold statement
+  - Explanation: Hooks such as a question, statistic, quotation or anecdote grab the reader's attention.
+- [ ] **6. Long answer** (`w10-ee-long`, hard)
+  - Prompt: Plan an argument essay on "Homework should be banned". Outline your thesis, two main points with evidence, a counter-argument and your conclusion.
+  - Correct answer: Thesis: homework should be limited, not banned. Firstly, too much homework causes stress (evidence: a school survey). Secondly, practice at home helps memory (evidence: research on spaced practice). Counter-argument: some say homework takes away family time; however, short tasks can fix this. Conclusion: set less, better homework.
+  - Key points (4 needed, at least 35 words): A clear thesis / position · First main point · Second main point · Evidence for points · Counter-argument · Conclusion
+  - Model answer: Thesis: homework should be limited, not banned. Firstly, too much homework causes stress (evidence: a school survey). Secondly, practice at home helps memory (evidence: research on spaced practice). Counter-argument: some say homework takes away family time; however, short tasks can fix this. Conclusion: set less, better homework.
+  - Explanation: Good essays have a clear thesis, evidenced points, a counter-argument and a conclusion that answers the question.
+- [ ] **7. Multiple choice** (`x10-ee-m1`, core)
+  - Prompt: What should an essay conclusion do?
+  - Options: A) Sum up the main points and restate the thesis · B) Introduce a brand new argument · C) List your sources only · D) Copy the introduction word for word
+  - Correct answer: Sum up the main points and restate the thesis
+  - Explanation: A conclusion pulls the argument together and restates the thesis in a fresh way.
+- [ ] **8. Multiple choice** (`x10-ee-m2`, core)
+  - Prompt: Which is the strongest piece of evidence?
+  - Options: A) 'Everyone knows this is true.' · B) 'A 2023 survey of 2,000 students found 68% felt less stressed.' · C) 'My friend thinks so.' · D) 'It is obvious.'
+  - Correct answer: 'A 2023 survey of 2,000 students found 68% felt less stressed.'
+  - Explanation: Specific, sourced statistics are stronger than opinion or assumption.
+- [ ] **9. Multiple choice** (`x10-ee-m3`, core)
+  - Prompt: Which word best introduces a rebuttal to a counter-argument?
+  - Options: A) Firstly · B) For example · C) Nevertheless · D) In conclusion
+  - Correct answer: Nevertheless
+  - Explanation: 'Nevertheless' signals that you are pushing back against the point you just described.
+- [ ] **10. Multiple choice** (`x10-ee-m4`, hard)
+  - Prompt: What is a discursive essay?
+  - Options: A) It tells a story · B) It describes a place · C) It is a poem · D) It explores different sides of an issue
+  - Correct answer: It explores different sides of an issue
+  - Explanation: A discursive essay discusses several viewpoints before reaching a balanced conclusion.
+- [ ] **11. Multiple choice** (`x10-ee-m5`, hard)
+  - Prompt: Which is a rhetorical question?
+  - Options: A) Can we really ignore the suffering of millions? · B) What time is it? · C) Where is the library? · D) Is it raining?
+  - Correct answer: Can we really ignore the suffering of millions?
+  - Explanation: A rhetorical question is asked for effect, not for an answer.
+- [ ] **12. Fill in the blank** (`x10-ee-b1`, core)
+  - Prompt: In PEEL, the final L stands for ____.
+  - Correct answer: link
+  - Also accepted: link
+  - Explanation: PEEL: Point, Evidence, Explain, Link back to the question.
+- [ ] **13. Fill in the blank** (`x10-ee-b2`, core)
+  - Prompt: An argument against your own view is called a ____.
+  - Correct answer: counter-argument
+  - Also accepted: counter-argument · counterargument · counter argument · counterclaim · counter-claim
+  - Explanation: Addressing a counter-argument makes your essay more convincing.
+- [ ] **14. Short answer** (`x10-ee-s1`, core)
+  - Prompt: What does the first P in PEEL stand for?
+  - Correct answer: point
+  - Also accepted: point
+  - Explanation: PEEL starts with a clear Point.
+- [ ] **15. Short answer** (`x10-ee-s2`, core)
+  - Prompt: Name one persuasive technique.
+  - Correct answer: rhetorical question
+  - Also accepted: rhetorical question · statistic · emotive language · repetition · rule of three · anecdote · expert opinion · direct address · exaggeration · hyperbole · fact · imperative · flattery · alliteration
+  - Explanation: Common techniques include rhetorical questions, statistics, emotive language and the rule of three.
+
+Reviewed by: ________  Date: ________
+
+#### Macbeth
+
+- [ ] **Note: Ambition and appearances** (`n10-english-macbeth`)
+  - Summary: Macbeth explores unchecked ambition, guilt and the difference between appearance and reality.
+  - Key idea: The witches' prophecy plants the idea of kingship in Macbeth's mind.
+  - Key idea: Lady Macbeth pushes Macbeth towards murder, then is consumed by guilt.
+  - Key idea: The motif 'fair is foul, and foul is fair' signals moral confusion.
+  - Key idea: Macbeth's downfall comes from choosing ambition over morality.
+  - Worked example: Analyse 'fair is foul, and foul is fair'. It is a paradox, pairing opposites. It introduces appearance versus reality. It foreshadows deception and moral disorder in the play.
+
+- [ ] **1. Multiple choice** (`q10-em-1`, core)
+  - Prompt: Who is the tragic hero of Macbeth?
+  - Options: A) Macduff · B) Banquo · C) Macbeth · D) Duncan
+  - Correct answer: Macbeth
+  - Explanation: Macbeth is the tragic hero whose ambition leads to his downfall.
+- [ ] **2. Multiple choice** (`q10-em-2`, core)
+  - Prompt: What do the witches first prophesy about Macbeth?
+  - Options: A) He will be a farmer · B) He will become Thane of Cawdor and later king · C) He will leave Scotland · D) He will marry Lady Macbeth
+  - Correct answer: He will become Thane of Cawdor and later king
+  - Explanation: They greet him as Thane of Glamis, Thane of Cawdor and 'king hereafter'.
+- [ ] **3. Multiple choice** (`q10-em-3`, hard)
+  - Prompt: 'Fair is foul, and foul is fair' mainly explores...
+  - Options: A) The weather in Scotland · B) Appearance versus reality and moral confusion · C) Macbeth's love for Lady Macbeth · D) The importance of kingship
+  - Correct answer: Appearance versus reality and moral confusion
+  - Explanation: The paradox blurs good and evil, introducing appearance versus reality.
+- [ ] **4. Fill in the blank** (`w10-em-blank`, core)
+  - Prompt: The witches tell Macbeth he will become Thane of Cawdor and later ____.
+  - Correct answer: king
+  - Also accepted: king · king of scotland
+  - Explanation: The witches hail Macbeth as Thane of Glamis, Thane of Cawdor and "king hereafter".
+- [ ] **5. Short answer** (`w10-em-short`, core)
+  - Prompt: Who persuades Macbeth to murder King Duncan?
+  - Correct answer: lady macbeth
+  - Also accepted: lady macbeth (exact: numbers not compared by value)
+  - Explanation: Lady Macbeth questions his courage and pushes him to kill Duncan.
+- [ ] **6. Long answer** (`w10-em-long`, hard)
+  - Prompt: How does Shakespeare present ambition in Macbeth? Refer to at least one character and one moment in the play.
+  - Correct answer: Shakespeare presents ambition as dangerous. The witches' prophecy awakens Macbeth's ambition, and Lady Macbeth pushes him to murder Duncan. Their ambition leads to guilt: Lady Macbeth sleepwalks and Macbeth becomes a tyrant, which ends in both their deaths.
+  - Key points (4 needed, at least 35 words): Discusses ambition · Macbeth's ambition · Lady Macbeth's role · The murder of Duncan · The witches' prophecies · Ambition leads to guilt or downfall
+  - Model answer: Shakespeare presents ambition as dangerous. The witches' prophecy awakens Macbeth's ambition, and Lady Macbeth pushes him to murder Duncan. Their ambition leads to guilt: Lady Macbeth sleepwalks and Macbeth becomes a tyrant, which ends in both their deaths.
+  - Explanation: Strong answers link ambition to the characters' choices and the tragic consequences.
+- [ ] **7. Multiple choice** (`x10-em-m1`, core)
+  - Prompt: Who is the King of Scotland at the start of Macbeth?
+  - Options: A) Banquo · B) Duncan · C) Macduff · D) Malcolm
+  - Correct answer: Duncan
+  - Explanation: Duncan is king at the start; Macbeth murders him in Act 2.
+- [ ] **8. Multiple choice** (`x10-em-m2`, core)
+  - Prompt: What do the witches predict for Banquo?
+  - Options: A) He will be king · B) He will die in battle · C) His descendants will be kings · D) He will be Thane of Cawdor
+  - Correct answer: His descendants will be kings
+  - Explanation: The witches say Banquo will 'get kings, though thou be none'.
+- [ ] **9. Multiple choice** (`x10-em-m3`, core)
+  - Prompt: What does Lady Macbeth try to wash from her hands while sleepwalking?
+  - Options: A) Mud · B) Paint · C) Ink · D) Blood
+  - Correct answer: Blood
+  - Explanation: She imagines blood on her hands, a symbol of her guilt.
+- [ ] **10. Multiple choice** (`x10-em-m4`, hard)
+  - Prompt: Who kills Macbeth at the end of the play?
+  - Options: A) Macduff · B) Malcolm · C) Banquo · D) Fleance
+  - Correct answer: Macduff
+  - Explanation: Macduff, who was 'from his mother's womb untimely ripped', kills Macbeth.
+- [ ] **11. Multiple choice** (`x10-em-m5`, hard)
+  - Prompt: What does Macbeth see before he murders Duncan?
+  - Options: A) A ghost · B) A dagger · C) A crown · D) A cauldron
+  - Correct answer: A dagger
+  - Explanation: Macbeth sees an imaginary dagger: 'Is this a dagger which I see before me'.
+- [ ] **12. Fill in the blank** (`x10-em-b1`, core)
+  - Prompt: At the banquet, Macbeth sees the ghost of ____.
+  - Correct answer: banquo
+  - Also accepted: banquo
+  - Explanation: Banquo's ghost appears at the banquet after Macbeth has him murdered.
+- [ ] **13. Fill in the blank** (`x10-em-b2`, core)
+  - Prompt: 'Out, damned ____!' says Lady Macbeth while sleepwalking.
+  - Correct answer: spot
+  - Also accepted: spot
+  - Explanation: She is trying to rub out an imaginary spot of blood.
+- [ ] **14. Short answer** (`x10-em-s1`, core)
+  - Prompt: Name one of Duncan's sons who flees after the murder.
+  - Correct answer: malcolm
+  - Also accepted: malcolm · donalbain
+  - Explanation: Malcolm flees to England and Donalbain to Ireland.
+- [ ] **15. Short answer** (`x10-em-s2`, core)
+  - Prompt: Whose son, Fleance, escapes the murderers?
+  - Correct answer: banquo
+  - Also accepted: banquo
+  - Explanation: Banquo is killed but his son Fleance escapes.
+
+Reviewed by: ________  Date: ________
+
+#### Language analysis
+
+- [ ] **Note: Name it, explain it, effect** (`n10-english-language`)
+  - Summary: Strong analysis names the technique, quotes it, then explains the effect on the reader.
+  - Key idea: Simile compares using like/as; metaphor says one thing is another.
+  - Key idea: Personification gives human qualities to non-human things.
+  - Key idea: Short sentences can create tension or urgency.
+  - Key idea: Always link the effect back to the writer's purpose.
+  - Worked example: Analyse 'The wind whispered through the trees.' Technique: personification ('whispered'). Effect: the wind feels secretive and alive. Link: it builds an eerie, uneasy mood.
+
+- [ ] **1. Multiple choice** (`q10-el-1`, core)
+  - Prompt: What is a simile?
+  - Options: A) A comparison using like or as · B) A comparison saying one thing is another · C) Giving human qualities to objects · D) Repeating a sound
+  - Correct answer: A comparison using like or as
+  - Explanation: A simile compares using 'like' or 'as'.
+- [ ] **2. Multiple choice** (`q10-el-2`, core)
+  - Prompt: 'The wind whispered through the trees' is an example of...
+  - Options: A) A metaphor · B) Personification · C) Alliteration · D) Irony
+  - Correct answer: Personification
+  - Explanation: Whispering is a human action given to the wind: personification.
+- [ ] **3. Multiple choice** (`q10-el-3`, hard)
+  - Prompt: What effect does the short sentence 'She ran.' most likely create?
+  - Options: A) A calm, relaxed mood · B) Tension and urgency · C) A humorous tone · D) A detailed description
+  - Correct answer: Tension and urgency
+  - Explanation: The abrupt short sentence creates pace and tension.
+- [ ] **4. Fill in the blank** (`w10-el-blank`, core)
+  - Prompt: Giving human qualities to something non-human, as in "the wind whispered", is called ____.
+  - Correct answer: personification
+  - Also accepted: personification
+  - Explanation: Wind cannot really whisper, so this is personification.
+- [ ] **5. Short answer** (`w10-el-short`, core)
+  - Prompt: Name the technique: "The classroom was a zoo."
+  - Correct answer: metaphor
+  - Also accepted: metaphor
+  - Explanation: It says the classroom IS a zoo (no "like" or "as"), so it is a metaphor.
+- [ ] **6. Long answer** (`w10-el-long`, hard)
+  - Prompt: Analyse the effect of this sentence: "The city never sleeps; its neon veins pulse through the night."
+  - Correct answer: "Never sleeps" is personification, suggesting the city is constantly busy. The metaphor "neon veins" compares the lit streets to blood vessels, and "pulse" makes the city seem alive, so the reader imagines an energetic, living place at night.
+  - Key points (3 needed, at least 30 words): Names personification · Names the metaphor · The city seems alive / busy · Explains the effect on the reader · Quotes key words
+  - Model answer: "Never sleeps" is personification, suggesting the city is constantly busy. The metaphor "neon veins" compares the lit streets to blood vessels, and "pulse" makes the city seem alive, so the reader imagines an energetic, living place at night.
+  - Explanation: Name the technique, quote the words, then explain the effect.
+- [ ] **7. Multiple choice** (`x10-el-m1`, core)
+  - Prompt: What is alliteration?
+  - Options: A) An exaggeration · B) A comparison using like or as · C) Repeating the same starting sound in nearby words · D) A word that sounds like its meaning
+  - Correct answer: Repeating the same starting sound in nearby words
+  - Explanation: Alliteration repeats initial sounds, e.g. 'big brown bear'.
+- [ ] **8. Multiple choice** (`x10-el-m2`, core)
+  - Prompt: 'Buzz', 'crash' and 'sizzle' are examples of...
+  - Options: A) metaphor · B) oxymoron · C) alliteration · D) onomatopoeia
+  - Correct answer: onomatopoeia
+  - Explanation: Onomatopoeia is when a word sounds like what it describes.
+- [ ] **9. Multiple choice** (`x10-el-m3`, core)
+  - Prompt: 'I've told you a million times' is an example of...
+  - Options: A) hyperbole · B) personification · C) sibilance · D) simile
+  - Correct answer: hyperbole
+  - Explanation: Hyperbole is deliberate exaggeration for effect.
+- [ ] **10. Multiple choice** (`x10-el-m4`, hard)
+  - Prompt: What is an oxymoron?
+  - Options: A) A long sentence · B) Two contradictory words together, e.g. 'deafening silence' · C) A question that needs no answer · D) A repeated sound
+  - Correct answer: Two contradictory words together, e.g. 'deafening silence'
+  - Explanation: An oxymoron places opposites side by side, like 'deafening silence'.
+- [ ] **11. Multiple choice** (`x10-el-m5`, hard)
+  - Prompt: What is pathetic fallacy?
+  - Options: A) When the writer uses a list · B) When a character tells a lie · C) When the weather reflects the characters' feelings or the mood · D) When a word is repeated
+  - Correct answer: When the weather reflects the characters' feelings or the mood
+  - Explanation: Pathetic fallacy uses weather or setting to mirror emotions, e.g. a storm during conflict.
+- [ ] **12. Fill in the blank** (`x10-el-b1`, core)
+  - Prompt: 'The silent, slithering snake' repeats the 's' sound. This is called ____.
+  - Correct answer: sibilance
+  - Also accepted: sibilance · alliteration
+  - Explanation: Repeated 's' sounds are sibilance, a type of alliteration.
+- [ ] **13. Fill in the blank** (`x10-el-b2`, core)
+  - Prompt: A comparison saying something IS something else is a ____.
+  - Correct answer: metaphor
+  - Also accepted: metaphor
+  - Explanation: A metaphor states one thing is another, e.g. 'the classroom was a zoo'.
+- [ ] **14. Short answer** (`x10-el-s1`, core)
+  - Prompt: Name the technique: 'as brave as a lion'.
+  - Correct answer: simile
+  - Also accepted: simile
+  - Explanation: It compares using 'as', so it is a simile.
+- [ ] **15. Short answer** (`x10-el-s2`, core)
+  - Prompt: Name the technique: 'The thunder grumbled angrily.'
+  - Correct answer: personification
+  - Also accepted: personification
+  - Explanation: Grumbling angrily is human behaviour given to thunder.
+
+Reviewed by: ________  Date: ________

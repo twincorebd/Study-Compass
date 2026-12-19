@@ -1,4 +1,4 @@
-﻿import type { Deck, Grade, Note, Question, QuizAttempt } from "../types";
+﻿import type { Deck, Grade, Note, PersonalNote, Question, QuizAttempt } from "../types";
 import { findNote, notesFor, questionsFor, topicsFor } from "../data/curriculum";
 import { quizKey, weakTopics, type TopicStat } from "./scoring";
 import { correctAnswerText } from "./questions";
@@ -32,6 +32,14 @@ export interface OfflineAnswer {
   confidence: "notes" | "general";
   /** false when the question is outside the reviewed notes. */
   matched: boolean;
+  /** The student's own note that best matches the question (question mode only). Not reviewed. */
+  personal?: PersonalMatch;
+}
+
+export interface PersonalMatch {
+  note: PersonalNote;
+  /** The sentences of the note's body that share the most words with the question. */
+  quote: string[];
 }
 
 function tokenize(text: string): string[] {
@@ -91,6 +99,44 @@ export function matchNote(question: string, grade: Grade, subjectId: string, att
   return { note: byWeak ?? notes[0], matched: true };
 }
 
+/**
+ * Finds the student's own note that best matches the question, with the same
+ * word matching as the reviewed notes: a question word in the title scores 4,
+ * in the body 2. Words that only say what kind of help is wanted are skipped.
+ */
+export function matchPersonalNote(question: string, subjectId: string, personalNotes: PersonalNote[]): PersonalMatch | null {
+  const tokens = tokenize(question).filter((token) => !REQUEST_WORDS.has(token));
+  if (!tokens.length) return null;
+  let best: { note: PersonalNote; score: number } | null = null;
+  for (const note of personalNotes) {
+    if (note.subjectId !== subjectId) continue;
+    const title = note.title.toLowerCase();
+    const body = note.body.toLowerCase();
+    let score = 0;
+    for (const token of tokens) {
+      if (title.includes(token)) score += 4;
+      if (body.includes(token)) score += 2;
+    }
+    if (score > 0 && (!best || score > best.score)) best = { note, score };
+  }
+  if (!best) return null;
+
+  // Split into lines and sentences ("1. Find…" stays one piece), then keep up
+  // to three that share the most words with the question, in their own order.
+  const sentences = best.note.body
+    .split(/\n+|(?<=[^\d\s][.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const scored = sentences.map((text, index) => ({
+    text,
+    index,
+    hits: tokens.filter((token) => text.toLowerCase().includes(token)).length,
+  }));
+  const relevant = scored.filter((s) => s.hits > 0).sort((a, b) => b.hits - a.hits || a.index - b.index).slice(0, 3);
+  const quote = (relevant.length ? relevant.sort((a, b) => a.index - b.index) : scored.slice(0, 3)).map((s) => s.text);
+  return { note: best.note, quote };
+}
+
 export function findRelevantNote(question: string, grade: Grade, subjectId: string, attempts: QuizAttempt[]): Note | null {
   return matchNote(question, grade, subjectId, attempts).note;
 }
@@ -140,10 +186,28 @@ export function offlineAnswer(params: {
   grade: Grade;
   subjectId: string;
   attempts: QuizAttempt[];
+  /** The student's own notes. Only searched in question mode; never sent to the live AI. */
+  personalNotes?: PersonalNote[];
 }): OfflineAnswer {
   const { question, mode, grade, subjectId, attempts } = params;
   const { note } = matchNote(question, grade, subjectId, attempts);
   const subject = SUBJECT_NAMES[subjectId] ?? "this subject";
+  const personal = mode === "question" ? matchPersonalNote(question, subjectId, params.personalNotes ?? []) : null;
+
+  if (!note && personal) {
+    return {
+      title: `From your own note “${personal.note.title}”`,
+      paragraphs: [
+        `This is not in your reviewed Grade ${grade} ${subject} notes, so check your note with your teacher. The reviewed notes cover these topics:`,
+      ],
+      bullets: topicsFor(grade, subjectId),
+      suggestedQuestions: [],
+      draftCards: [],
+      confidence: "general",
+      matched: false,
+      personal,
+    };
+  }
 
   if (!note) {
     const hasNotes = notesFor(grade, subjectId).length > 0;
@@ -221,8 +285,8 @@ export function offlineAnswer(params: {
   // Question mode
   const lead =
     ideas.length && tokens.length
-      ? `From your “${note.title}” notes: ${ideas[0]}`
-      : `${note.summary}`;
+      ? `From your ${personal ? "reviewed " : ""}“${note.title}” notes: ${ideas[0]}`
+      : `${personal ? "From your reviewed notes: " : ""}${note.summary}`;
   const extras = ideas.slice(1, 3);
   return {
     title: `Answer · ${note.topic}`,
@@ -235,6 +299,7 @@ export function offlineAnswer(params: {
     followUp: `Want to check it stuck? Try a ${questions.length || 3}-question practice quiz on ${note.topic.toLowerCase()}.`,
     confidence: "notes",
     matched: true,
+    ...(personal ? { personal } : {}),
   };
 }
 
@@ -359,11 +424,12 @@ export async function askLiveAssistant(payload: {
 }
 
 export const HOW_IT_WORKS = [
-  "Your question is matched against the reviewed notes and question bank for your grade and subject. Common words are ignored, and topic titles count extra.",
-  "If there is no direct match, Study Compass uses your weakest topic in that subject — the one with the most missed questions — so the answer is still useful.",
-  "Suggested practice questions come straight from the question bank, and draft flashcards are built from the note's key ideas plus two questions.",
-  "The study planner ranks unfinished work by deadline, priority, estimated effort and your weak topics, then fits short blocks into the minutes you have.",
-  "Everything above runs offline in your browser. If the school adds an AI key on the server, live answers are used first, with these rules as the fallback.",
+  "Your question is matched against the reviewed notes for your grade and subject. Common words are ignored, and words in a note's topic or title count extra.",
+  "If a specific question matches none of the notes, Study Compass says it is not in your notes and lists the topics they cover, instead of guessing. Only a general request such as “help me study” uses your weakest topic in that subject (the one with the most missed questions).",
+  "When you ask a question, your own notes for that subject are searched the same way (words in the title count more). If one matches, its most relevant lines are quoted and labelled as your own note, not checked by a teacher, next to any reviewed answer. Your own notes stay in your browser and are never sent to the live AI.",
+  "Hints and suggested practice questions come straight from the question bank for that topic, and draft flashcards are built from the note's summary and key ideas plus two questions.",
+  "The study planner ranks unfinished work by how soon it is due, whether it is a test, its priority and your weak topics, then uses each task's estimated time to fit short blocks into the minutes you have.",
+  "Everything above runs offline in your browser. If a live AI model is set up on the server, Study Compass also asks it and shows its reply marked “Live AI”; if it does not answer, you see the notes answer instead.",
 ];
 
 export function liveAiDisclaimer(): string {

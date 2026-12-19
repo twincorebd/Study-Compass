@@ -2,7 +2,7 @@
   "src": "demo/study-compass-demo.mp4",
   "poster": "demo/poster.jpg",
   "type": "video/mp4",
-  "duration": 120,
+  "duration": 122,
   "narrated": true,
   "music": true,
   "chapters": [
@@ -12,43 +12,43 @@
     },
     {
       "label": "Sign in",
-      "time": 11.2
+      "time": 11
     },
     {
       "label": "Home",
-      "time": 21.7
+      "time": 22.9
     },
     {
       "label": "1 · Add work",
-      "time": 33
+      "time": 34
     },
     {
       "label": "2 · Get a plan",
-      "time": 47.8
+      "time": 48.2
     },
     {
       "label": "3 · Practise",
-      "time": 56.8
+      "time": 57.3
     },
     {
       "label": "Arena",
-      "time": 80.1
+      "time": 80.5
     },
     {
       "label": "4 · Progress",
-      "time": 86.5
+      "time": 87
     },
     {
       "label": "Parents",
-      "time": 95.1
+      "time": 93.8
     },
     {
       "label": "Make it yours",
-      "time": 103.7
+      "time": 105.7
     },
     {
       "label": "Get started",
-      "time": 111.6
+      "time": 113.5
     }
   ]
 }

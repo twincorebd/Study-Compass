@@ -26,7 +26,7 @@ export async function requestNotificationPermission(): Promise<PermissionState> 
 export function showBrowserNotification(title: string, body: string, tag = `study-compass-${Date.now()}`): boolean {
   if (!notificationsSupported() || Notification.permission !== "granted") return false;
   try {
-    const alert = new Notification(title, { body, icon: "/compass.svg", tag });
+    const alert = new Notification(title, { body, icon: `${import.meta.env.BASE_URL}compass.svg`, tag });
     alert.onclick = () => {
       window.focus();
       alert.close();

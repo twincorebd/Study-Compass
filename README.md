@@ -11,7 +11,6 @@ All people, classes, marks and study history in the app are fictional demo data.
 ## Quick start
 
 ```bash
-cd study-compass
 npm install
 npm run dev
 ```
@@ -33,7 +32,7 @@ Tested with Node 24, React 19 and Vite 7. No database or account is required.
 | Student | Ava Reyes — Grade 7 | Plan, work, reminders, flashcards, quizzes, assistant, progress, grades |
 | Parent | Mia Reyes — parent of Ava | Upcoming tests, weekly activity, progress cards, reminder preferences |
 
-**Create an account** from the login page (`#/signup`): pick student or parent, enter your name, email and a password (8+ characters with a letter and a number), choose a grade (students) or link to your child's student email (parents), and pass the robot check. Passwords are stored only as a salted PBKDF2-SHA-256 hash in this browser, never as plain text, and a new account then logs in with its own password. Settings → Reset demo removes accounts made this way.
+**Create an account** from the login page (`#/signup`): pick student or parent, enter a display name (a nickname is fine), an email and a password (8+ characters with a letter and a number), choose a grade (students) or link to your child's student email (parents), and pass the robot check. Passwords are stored only as a salted PBKDF2-SHA-256 hash in this browser, never as plain text, and a new account then logs in with its own password. Settings → Reset demo removes accounts made this way. This is a demo, so the form says so at the top: use a made-up name and email and a password you do not use anywhere else, and the browser is told not to autofill your real name or email. (With the optional Supabase accounts below, a real email is needed for the confirmation message.)
 
 **Use it from another device on your network.** Run `npm run dev:lan` (and `npm run mail:lan` for reset emails), then open `http://<this PC's IP>:5173` on the laptop or phone; Vite prints the address as "Network". Windows may ask to allow Node through the firewall the first time. Everything works there, including sign-up and password reset: browsers block WebCrypto on plain `http://` addresses, so the app falls back to a built-in JavaScript PBKDF2 that gives the same hashes. Reset links use the address you opened, and the inbox is at `http://<this PC's IP>:8025`. Each device keeps its own accounts and progress, because data is saved in that browser. Anyone on the same network can reach these while they run, so use them on a home network.
 
@@ -41,7 +40,9 @@ Tested with Node 24, React 19 and Vite 7. No database or account is required.
 
 **Online accounts (optional).** Add a free Supabase project and the accounts people create are stored online: real confirmation and reset emails, the same login on every device, and parents link to a child with the child's email plus a family code from the child's Settings. Without the keys nothing changes. Setup steps: [SUPABASE.md](SUPABASE.md).
 
-Sign in from the landing page in two steps: first log in (`ava.reyes@glentech.school` or `mia.reyes@example.com`, password `study123`; the **Fill it in** link enters the demo login), then choose **Student** or **Parent**. Before logging in you must pass an **I'm not a robot** check: tick the box and pick every picture that matches (three wrong answers lock it for 30 seconds, a pass lasts 2 minutes, and a failed login asks for the check again). A hidden honeypot field also rejects bots that fill in every input. There is no server, so the password and the robot check are demo front doors, not real security; a real deployment would verify a CAPTCHA such as reCAPTCHA or Turnstile on a server. The landing page and the first visit to the student home show a four-step **How to use Study Compass** guide (add work → get a plan → practise → see progress). Bring it back any time from **Settings → Show guide**.
+**Fastest way in:** on the login page, click **Try the demo student** or **Try the demo parent**. That opens Ava or Mia straight away, with no typing and no robot check.
+
+Accounts you create sign in in two steps: first log in (`ava.reyes@glentech.school` or `mia.reyes@example.com`, password `study123`; the **Fill it in** link enters the demo login), then choose **Student** or **Parent**. Before this login you must pass an **I'm not a robot** check (sign-up and password reset use it too): tick the box and pick every picture that matches (three wrong answers lock it for 30 seconds, a pass lasts 2 minutes, and a failed login asks for the check again). A hidden honeypot field also rejects bots that fill in every input. There is no server, so the password and the robot check are demo front doors, not real security; a real deployment would verify a CAPTCHA such as reCAPTCHA or Turnstile on a server. The landing page and the first visit to the student home show a four-step **How to use Study Compass** guide (add work → get a plan → practise → see progress). Bring it back any time from **Settings → Show guide**.
 
 The active session, all work, quiz attempts, cards and settings survive a refresh in `localStorage` (`study-compass:v1`). Use **Settings → Reset demo** to restore the starting data and sign out.
 
@@ -49,7 +50,7 @@ The active session, all work, quiz attempts, cards and settings survive a refres
 
 ## What is implemented
 
-### One sign-in, three distinct spaces
+### One sign-in, two distinct spaces
 - Student and Parent demo profiles; the session is remembered on refresh, with a Sign Out control.
 - **Student:** today's plan, upcoming tests/homework, recommended practice, weekly progress, leaderboard, recent activity — all adapted to the grade preset.
 - **Parent:** linked learner's tests, homework completion, quiz progress, weekly study activity, configurable dashboard cards, appearance, and reminder preferences.
@@ -82,8 +83,8 @@ Students can switch between **Grade 5, Grade 7 and Grade 10** at any time (Setti
 ### Ask Study Compass (offline-first AI helper)
 - Ask a question, request a hint, see a worked example, start a practice quiz, or turn notes into draft flashcards you can edit before saving.
 - Recommendations use recent wrong answers and flashcard “Review again” results, and explain why the topic was suggested.
-- **Plan my study time:** enter the available minutes and an optional subject focus. The planner ranks unfinished work by deadline, priority, estimated effort and weak topics, fits short blocks into the time, and recalculates when work is completed or the time changes.
-- Works with **no API key**. The offline helper retrieves from the reviewed notes/question bank using the selected grade + subject + question keywords, then falls back to the weakest topic.
+- **Plan my study time:** enter the available minutes and an optional subject focus. The planner ranks unfinished work by deadline, tests, priority and weak topics, sizes each block from the task's estimated effort, fits the blocks into the time, and recalculates when work is completed or the time changes.
+- Works with **no API key**. The offline helper retrieves from the reviewed notes/question bank using the selected grade + subject + question keywords. A specific question the notes do not cover gets an honest "not in your notes" reply; only a general request ("help me study") falls back to the weakest topic. Questions also search the student's own notes for that subject; a matching one is quoted and labelled as their own note, not checked by a teacher.
 - If a server-side AI key is configured, the browser calls `/api/assistant`; the key never reaches the client. On failure it silently falls back to the offline helper. Live answers display: *“AI can make mistakes. Check important answers against your notes or with your teacher.”*
 
 ### Progress, grades and settings
@@ -122,9 +123,10 @@ Students can switch between **Grade 5, Grade 7 and Grade 10** at any time (Setti
 
 1. Tokenises the question (stop words removed) and scores each note for the selected grade/subject using topic, title, summary, key ideas and example.
 2. Uses the best note to answer with its summary and matching key ideas; `hint` and `worked example` modes pick the relevant question or note example.
-3. If the question names something the notes do not cover (e.g. "area of a triangle" in Grade 7), it says so instead of guessing and lists the topics the notes do cover. Only a general request ("help me study") falls back to the student's weakest topic. With live AI, an uncovered question gets a plain live answer with no unrelated note attached, plus a reminder to check with a teacher.
-4. Draft flashcards are generated from the note's key ideas plus two reviewed questions; the student edits and saves them.
-5. “Why this topic?” compares missed answers per topic and counts “Review again” cards.
+3. **Your own notes too.** In question mode it also scores the student's personal notes for that subject with the same word matching (a question word in the title counts 4, in the body 2; words like "study" or "notes" are skipped). The best one is quoted (its two or three lines that share the most words with the question) under the label *From your own note "…" (not checked by a teacher)*. If a reviewed note also matches, both are shown and the reviewed one is labelled as reviewed. Personal notes are never sent to the live AI.
+4. If the question names something the notes do not cover (e.g. "area of a triangle" in Grade 7), it says so instead of guessing and lists the topics the notes do cover. Only a general request ("help me study") falls back to the student's weakest topic. With live AI, an uncovered question gets a plain live answer with no unrelated note attached, plus a reminder to check with a teacher.
+5. Draft flashcards are generated from the note's key ideas plus two reviewed questions; the student edits and saves them.
+6. “Why this topic?” compares missed answers per topic and counts “Review again” cards.
 
 ### Local live AI with Ollama
 `vite.config.ts` exposes `POST /api/assistant` from the Vite dev/preview server. It reads `OPENAI_API_KEY` (or `AI_API_KEY`) on the server and calls the configured model. The helper works offline when no model is available.
@@ -193,8 +195,12 @@ Question bank review checklist: one correct option, a useful explanation, a hint
 
 ## Verification performed
 
-- `npx tsc --noEmit` — clean.
-- Marking checks: 40 sample right and wrong answers across all question types are marked as expected, and every model answer passes its own marking.
+- `npm test` (Vitest) — 261 automated checks pass:
+  - **Question bank** (`src/data/curriculum.test.ts`): 27 topics with exactly 15 questions each (405 in all), unique ids, every multiple-choice question has four different options and a valid answer, and every question has an explanation and a hint.
+  - **Marking** (`src/lib/questions.test.ts`): each of the 189 written questions' own model answer is marked correct, plus 23 hand-written right and wrong answers across all four types (`.6` = `0.6`, `15 cm²` counts as `15`, `photosynthsis` is forgiven, "It is 60" counts for `60`, and a too-short long answer fails).
+  - **Planner** (`src/lib/planner.test.ts`): overdue work comes first, a test outranks homework due the same day, the plan never goes over the minutes available, Grade 5 blocks are 10 minutes or less, and every block has a reason.
+  - **Helper matching** (`src/lib/assistant.test.ts`): a question that names a topic finds that note, a question outside the notes is reported as not matched, and "help me study" picks the weakest topic. With the student's own notes: a matching personal note is quoted and named, a question matching both shows both with the right labels, other subjects' notes are ignored, the answer is unchanged when there are no personal notes, and personal notes never appear in what is sent to the live AI.
+- `npm run typecheck` — clean.
 - `npm run build` — succeeds (Vite production bundle).
 - Student journey: sign in → Dark mode → add a test with a reminder → review a flashcard with keyboard → pass a topic quiz → see the leaderboard move → refresh and confirm persistence.
 - Parent: appearance/accent and dashboard cards save to the parent profile without changing the student profile.

@@ -11,7 +11,7 @@ import { playSound } from "../../lib/sound";
 import { notesFor, SUBJECT_NAMES, topicsFor } from "../../data/curriculum";
 import {
   askLiveAssistant, buildAiContext, HOW_IT_WORKS, liveAiDisclaimer, offlineAnswer, plainText, weaknessInsight,
-  type AssistantMode, type DraftCard, type OfflineAnswer,
+  type AssistantMode, type DraftCard, type OfflineAnswer, type PersonalMatch,
 } from "../../lib/assistant";
 import { buildStudyPlan, planTotal } from "../../lib/planner";
 import { weakTopics } from "../../lib/scoring";
@@ -71,6 +71,7 @@ export function AssistantPage() {
   if (!student) return null;
   const grade = (student.grade ?? 7) as Grade;
   const preset = gradePreset(grade);
+  const studentId = student.id;
   const attempts = useMemo(
     () => state.attempts.filter((a) => a.studentId === student.id),
     [state.attempts, student.id],
@@ -109,7 +110,8 @@ export function AssistantPage() {
     setAskedPulse(true);
     window.setTimeout(() => setAskedPulse(false), 700);
     setMode(nextMode);
-    const offline = offlineAnswer({ question: finalText, mode: nextMode, grade, subjectId: activeSubjectId, attempts });
+    const personalNotes = state.personalNotes.filter((n) => n.studentId === studentId && n.subjectId === activeSubjectId);
+    const offline = offlineAnswer({ question: finalText, mode: nextMode, grade, subjectId: activeSubjectId, attempts, personalNotes });
     setAnswer(offline);
     setAnswerMode(nextMode);
     setLiveText(null);
@@ -315,9 +317,11 @@ export function AssistantPage() {
                   <h2>{liveText && !answer.matched ? "Live AI answer" : answer.title}</h2>
                 </div>
                 {answer.note ? (
-                  <span className="answer-source"><Icon name="book-open" size={14} /> {answer.note.title}</span>
+                  <span className="answer-source"><Icon name="book-open" size={14} /> {answer.personal ? "Reviewed: " : ""}{answer.note.title}</span>
                 ) : null}
               </div>
+
+              {answer.personal && !answer.note ? <PersonalNoteQuote match={answer.personal} /> : null}
 
               {liveText ? (
                 <div className="answer-live">
@@ -336,6 +340,8 @@ export function AssistantPage() {
                   ) : null}
                 </>
               )}
+
+              {answer.personal && answer.note ? <PersonalNoteQuote match={answer.personal} /> : null}
 
               {liveText && !answer.matched ? (
                 <p className="answer-followup">This is outside your reviewed notes, so check it with your teacher. Your notes cover these topics:</p>
@@ -405,7 +411,7 @@ export function AssistantPage() {
               ) : null}
 
               <p className="answer-foot">
-                <Icon name="lock" size={13} /> {answer.matched ? "Built from reviewed notes and your saved progress." : "Not from your reviewed notes."} Nothing you type is stored.
+                <Icon name="lock" size={13} /> {answer.matched ? (answer.personal ? "Built from reviewed notes, your own note and your saved progress." : "Built from reviewed notes and your saved progress.") : answer.personal ? "From your own note, not your reviewed notes." : "Not from your reviewed notes."} Nothing you type is stored.
               </p>
             </Card>
           ) : (
@@ -509,7 +515,7 @@ export function AssistantPage() {
             <span className="page-eyebrow">Plan my study time</span>
             <h2>Turn the next {minutes} minutes into a plan</h2>
             <p>
-              Deadlines, unfinished work, estimated effort and weak topics decide the order. Change the time or finish a task and the plan recalculates.
+              Deadlines, tests, priority and weak topics decide the order, and estimated effort sets each block’s length. Change the time or finish a task and the plan recalculates.
             </p>
           </div>
           <Badge tone="accent" icon="sparkles">Rule-based planner</Badge>
@@ -675,6 +681,20 @@ export function AssistantPage() {
           {draftError ? <p className="form-error" role="alert">{draftError}</p> : null}
         </div>
       </Modal>
+    </div>
+  );
+}
+
+/** A quote from the student's own note. These notes are not reviewed, so the label says so. */
+function PersonalNoteQuote({ match }: { match: PersonalMatch }) {
+  return (
+    <div className="answer-personal">
+      <p className="answer-personal-label">
+        <Icon name="pencil" size={14} /> From your own note “{match.note.title}” (not checked by a teacher)
+      </p>
+      <blockquote>
+        {match.quote.map((line) => <p key={line}>{line}</p>)}
+      </blockquote>
     </div>
   );
 }

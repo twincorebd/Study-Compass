@@ -1155,6 +1155,30 @@
 }
 .answer-why svg { color: var(--accent-strong); flex: none; margin-top: .15rem; }
 .answer-why strong { color: var(--text); }
+.answer-personal {
+  border: 1px dashed var(--border);
+  border-radius: .65rem;
+  padding: .6rem .75rem;
+  margin: .5rem 0;
+  background: var(--surface);
+}
+.answer-personal-label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.answer-personal blockquote {
+  margin: .4rem 0 0;
+  padding-left: .7rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.answer-personal blockquote p + p { margin-top: .2rem; }
 .answer-alt-actions { display: flex; gap: .8rem; align-items: center; margin-left: auto; flex-wrap: wrap; }
 .answer-alt-actions .link-btn { font-size: .74rem; color: var(--muted); }
 .answer-alt-actions .link-btn:hover { color: var(--accent-strong); }
@@ -1390,6 +1414,11 @@
 }
 .login-reveal:hover, .login-reveal[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft, transparent); }
 .login-error { display: flex; align-items: center; gap: .4rem; color: var(--danger, #c0392b); font-size: .78rem; font-weight: 600; }
+.login-quick { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.login-quick-note { font-size: .74rem; color: var(--muted); margin-top: -.25rem; }
+.login-or { display: flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.login-or::before, .login-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+@media (max-width: 420px) { .login-quick { grid-template-columns: 1fr; } }
 .login-demo { font-size: .74rem; color: var(--muted); }
 .login-demo code { font-size: .74rem; padding: .05rem .3rem; border-radius: .3rem; background: var(--surface-2, rgba(0,0,0,.05)); color: var(--text); }
 .login-demo button { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
@@ -1455,6 +1484,8 @@
 .login-signup { font-size: .78rem; color: var(--muted); text-align: center; padding-top: .2rem; border-top: 1px solid var(--border); padding-top: .75rem; }
 .login-signup button { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
 .login-signup button:hover { text-decoration: underline; }
+.signup-demo-notice { display: flex; align-items: flex-start; gap: .45rem; padding: .6rem .75rem; border-radius: .6rem; border: 1px solid var(--border); background: var(--surface-2, rgba(0,0,0,.04)); color: var(--text); font-size: .8rem; line-height: 1.45; font-weight: 600; }
+.signup-demo-notice svg { flex: none; margin-top: .15rem; color: var(--accent-strong); }
 .login-created { display: flex; align-items: center; gap: .4rem; padding: .55rem .7rem; border-radius: .6rem; background: var(--accent-soft); color: var(--good, #0d8a66); font-size: .8rem; font-weight: 600; }
 @media (max-width: 480px) { .signup-roles { grid-template-columns: 1fr; } }
 

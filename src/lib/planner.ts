@@ -147,11 +147,11 @@ export function buildStudyPlan(input: PlanInput): PlanBlock[] {
       id: uid("block"),
       title: `Quick recap: ${pick?.name ?? "your notes"}`,
       subjectId: pick?.id ?? "math",
-      minutes: Math.min(remaining, 15),
+      minutes: Math.min(remaining, 15, maxBlock),
       reason: "Spare minutes at the end are perfect for a low-pressure recap.",
       kind: "practice",
     });
-    remaining -= Math.min(remaining, 15);
+    remaining -= Math.min(remaining, 15, maxBlock);
   }
 
   if (plan.length === 0) {

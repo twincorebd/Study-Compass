@@ -42,7 +42,7 @@ export function SignUpPage() {
     event.preventDefault();
     if (busy) return;
     const trimmedName = name.trim();
-    if (trimmedName.length < 2) return setError("Enter your full name.");
+    if (trimmedName.length < 2) return setError(cloudEnabled ? "Enter your full name." : "Enter a display name (a nickname is fine).");
     if (!EMAIL_PATTERN.test(email.trim())) return setError("Enter a valid email address.");
     if (role === "parent" && !EMAIL_PATTERN.test(childEmail.trim())) return setError("Enter your child's Study Compass email.");
     if (problems.length) return setError(`Your password needs ${problems.join(", ")}.`);
@@ -179,6 +179,11 @@ export function SignUpPage() {
             </div>
           ) : (
           <form className="login-card" onSubmit={submit} noValidate>
+            {!cloudEnabled ? (
+              <p className="signup-demo-notice" role="note">
+                <Icon name="alert" size={14} /> This is a demo. Use a made-up name and email, and a password you do not use anywhere else. Everything stays in this browser.
+              </p>
+            ) : null}
             <div className="signup-roles" role="radiogroup" aria-label="I am a">
               {(["student", "parent"] as Role[]).map((option) => (
                 <button
@@ -198,13 +203,13 @@ export function SignUpPage() {
               ))}
             </div>
 
-            <Field label="Full name" htmlFor="signup-name">
-              <input id="signup-name" className="input" autoComplete="name" placeholder="e.g. Sam Patel"
+            <Field label={cloudEnabled ? "Full name" : "Display name"} htmlFor="signup-name" hint={cloudEnabled ? undefined : "A nickname is fine."}>
+              <input id="signup-name" className="input" autoComplete={cloudEnabled ? "name" : "off"} placeholder="e.g. Sam Patel"
                 value={name} onChange={(e) => { setName(e.target.value); clear(); }} />
             </Field>
 
             <Field label="Email" htmlFor="signup-email">
-              <input id="signup-email" className="input" type="email" autoComplete="email" placeholder="you@school.com"
+              <input id="signup-email" className="input" type="email" autoComplete={cloudEnabled ? "email" : "off"} placeholder="you@school.com"
                 value={email} onChange={(e) => { setEmail(e.target.value); clear(); }} />
             </Field>
 

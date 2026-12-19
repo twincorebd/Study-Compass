@@ -15,9 +15,11 @@ npm run dev        # Vite dev server on http://localhost:5173 (includes /api/ass
 npm run build      # tsc -b && vite build -> dist/
 npm run preview    # serve dist/ on :4173 (AI proxy also works here)
 npm run typecheck  # tsc --noEmit
+npm test           # vitest run (src/**/*.test.ts)
+npx vitest run src/lib/planner.test.ts   # one test file
 ```
 
-There is no test runner and no linter configured. Verification is `npm run typecheck`, `npm run build`, and a manual run-through in the browser (README "Verification performed" and `DEMO.md` list the journeys checked). TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`, so unused imports break the build.
+Tests (Vitest, no config file) sit next to the code they check: question bank shape, marking, planner and helper matching. There is no linter. Verification is `npm test`, `npm run typecheck`, `npm run build`, and a manual run-through in the browser (README "Verification performed" and `DEMO.md` list the journeys checked). TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`, so unused imports break the build.
 
 ## Architecture
 
@@ -49,7 +51,7 @@ There is no test runner and no linter configured. Verification is `npm run typec
 
 **Planner and assistant** are rule-based and offline-first:
 - `src/lib/planner.ts` ranks unfinished work (overdue/due-soon, tests, priority, weak topics), turns items into 10–25 min blocks (≤10 for Grade 5), and attaches a plain-language `reason` to each block. Plans are recomputed from current state, not stored.
-- `src/lib/assistant.ts` does keyword retrieval over `src/data/curriculum.ts` (the only knowledge source; `answerIndex` is 0-based) for the selected grade + subject via `matchNote`. A specific question with no matching note returns `matched: false` (the UI says it is outside the notes and attaches no unrelated topic); only general requests fall back to the weakest topic. `askLiveAssistant` POSTs to `/api/assistant` and silently falls back to the offline answer on any failure.
+- `src/lib/assistant.ts` does keyword retrieval over `src/data/curriculum.ts` (the only knowledge source; `answerIndex` is 0-based) for the selected grade + subject via `matchNote`. A specific question with no matching note returns `matched: false` (the UI says it is outside the notes and attaches no unrelated topic); only general requests fall back to the weakest topic. In question mode `offlineAnswer` also takes the active student's `personalNotes` for that subject and scores them with `matchPersonalNote` (title word 4, body word 2, request words skipped); the best match is returned as `personal` (note + quoted lines) and the page shows it labelled "From your own note … (not checked by a teacher)", alongside the reviewed answer if one matched. Personal notes are never passed to `buildAiContext`. `askLiveAssistant` POSTs to `/api/assistant` and silently falls back to the offline answer on any failure.
 
 **AI proxy.** `assistantPlugin` in `vite.config.ts` mounts `POST /api/assistant` on the dev and preview servers. It reads `OPENAI_API_KEY`/`AI_API_KEY`, `AI_API_URL`, `AI_MODEL`, `AI_REASONING_EFFORT` from `.env` (see `.env.example`; default local setup is Ollama with `qwen3`), calls an OpenAI-compatible chat-completions endpoint, and returns `{ ok, text }` or `{ ok: false, reason }` (503 `no-key` when unconfigured). The key must stay server-side, and only question, grade/subject, a note excerpt and weak-topic summary are sent — no profile name or email. The system prompt demands plain text (no Markdown/LaTeX); `plainText()` in `assistant.ts` cleans responses further. A static deployment of `dist/` has no `/api/assistant`.
 

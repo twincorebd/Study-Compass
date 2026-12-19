@@ -49,7 +49,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* --------------------------------- narration --------------------------------- */
 const LINES = {
   welcome: "Welcome to Study Compass, your smart study space. In the next two minutes, you'll see how it helps you plan your work, practise, and watch your progress grow.",
-  signin: "First, sign in, or create an account. A quick I'm not a robot check keeps the app safe. Then you choose whether you're a student or a parent.",
+  signin: "First, sign in. Tap Try the demo student to jump straight in. Or create your own account, with a quick I'm not a robot check to keep the app safe.",
   home: "This is your Home page. It shows today's plan, your upcoming tests, and your streak. New students also get a simple four step guide, and this video.",
   work: "Step one: add your work. Put in your homework and tests with a due date, like this science poster.",
   reminders: "Tests get reminders, so nothing sneaks up on you. They pop up in the app, and as browser alerts.",
@@ -58,7 +58,7 @@ const LINES = {
   quiz: "Then test yourself with quizzes: multiple choice, fill in the blank, and short and long answers. You get feedback on every question.",
   arena: "In the Arena, you can challenge your classmates to fifteen question rounds, and climb the leaderboard.",
   progress: "Step four: see your progress. Points, streaks, quiz scores and grades all update as you go.",
-  parents: "Parents get their own view, with progress at a glance, alerts, and reminders, so they can support you.",
+  parents: "Parents get their own view. Sign out, then tap Try the demo parent. Progress, alerts, and reminders are all at a glance, so they can support you.",
   style: "And you can make it yours, with themes, animated backgrounds, study music, and sound effects.",
   outro: "You're ready! Just follow the four steps on your Home page. Happy studying with Study Compass.",
 };
@@ -66,7 +66,8 @@ const LINES = {
 /** Text shown on screen. Same words as the voice, with normal punctuation. */
 const SUBTITLE_TEXT = {
   ...LINES,
-  signin: "First, sign in, or create an account. A quick “I’m not a robot” check keeps the app safe. Then you choose whether you’re a student or a parent.",
+  signin: "First, sign in. Tap “Try the demo student” to jump straight in. Or create your own account, with a quick “I’m not a robot” check to keep the app safe.",
+  parents: "Parents get their own view. Sign out, then tap “Try the demo parent”. Progress, alerts and reminders are all at a glance, so they can support you.",
   home: "This is your Home page. It shows today’s plan, your upcoming tests and your streak. New students also get a simple four-step guide, and this video.",
   arena: "In the Arena, you can challenge your classmates to 15-question rounds, and climb the leaderboard.",
 };
@@ -293,6 +294,16 @@ async function speechDone(gap = 0.35) {
   const left = speechEnds + gap - Date.now() / 1000;
   if (left > 0) await sleep(left * 1000);
 }
+let lastSubs = null;
+/** After a page reload, shows the rest of the current line's subtitles again. */
+async function resumeSubtitles() {
+  if (!lastSubs) return;
+  const elapsed = Date.now() / 1000 - lastSubs.at;
+  const shown = lastSubs.timed.filter(([, at]) => at <= elapsed).pop();
+  const rest = lastSubs.timed.filter(([, at]) => at > elapsed).map(([t, at]) => [t, at - elapsed]);
+  const parts = shown ? [[shown[0], 0], ...rest] : rest;
+  await page.evaluate(([s, t]) => window.__demo.subtitles(s, t), [lastSubs.step, parts]);
+}
 async function say(step, key) {
   await speechDone();
   const now = Date.now() / 1000;
@@ -306,6 +317,7 @@ async function say(step, key) {
     return item;
   });
   await page.evaluate(([s, t]) => window.__demo.subtitles(s, t), [step, timed]);
+  lastSubs = { step, timed, at: now };
   if (clips[key]) cues.push({ key, at: now - start });
   speechEnds = now + seconds;
 }
@@ -393,14 +405,19 @@ await title("");
 await sleep(500);
 chapter("Sign in");
 await say("Start", "signin");
+let signedIn = false;
 await tryStep("sign in", async () => {
-  await point(page.locator("input").first());
-  await sleep(1500);
-  await point(page.getByRole("button", { name: /sign in|log in/i }));
+  await point(page.getByRole("button", { name: "Try the demo student" }));
+  await sleep(2600);
+  await point(page.locator("#login-email"));
+  await sleep(2200);
+  await speechDone(0.2);
+  await click(page.getByRole("button", { name: "Try the demo student" }), { pause: 700, sound: "login" });
+  signedIn = (await page.evaluate(() => location.hash)).includes("home");
 });
 
 // Home
-await signInAs("stu-ava");
+if (!signedIn) await signInAs("stu-ava");
 chapter("Home");
 await say("Home", "home");
 await sleep(1500);
@@ -490,11 +507,25 @@ await smoothScroll(480);
 await sleep(1600);
 await smoothScroll(420);
 
-// Parents
-await signInAs("par-mia");
+// Parents: the line is spoken while the pointer signs out and taps the demo parent button.
+await speechDone(0.2);
 chapter("Parents");
 await say("Parents", "parents");
-await sleep(2200);
+await page.evaluate((key) => {
+  const state = JSON.parse(localStorage.getItem(key));
+  state.activeProfileId = null;
+  localStorage.setItem(key, JSON.stringify(state));
+}, STATE_KEY);
+await page.reload({ waitUntil: "networkidle" });
+await resumeSubtitles();
+let parentIn = false;
+await tryStep("parent sign in", async () => {
+  await sleep(1200);
+  await click(page.getByRole("button", { name: "Try the demo parent" }), { pause: 700, sound: "login" });
+  parentIn = (await page.evaluate(() => location.hash)).includes("parent");
+});
+if (!parentIn) await signInAs("par-mia");
+await sleep(1600);
 await smoothScroll(460);
 
 // Make it yours

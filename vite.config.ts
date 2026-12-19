@@ -252,11 +252,13 @@ function assistantPlugin(env: Record<string, string | undefined>): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const proc = (globalThis as unknown as { process?: { cwd?: () => string; env?: Record<string, string | undefined> } }).process;
   const cwd = proc?.cwd?.() ?? ".";
   const env = { ...loadEnv(mode, cwd, ""), ...(proc?.env ?? {}) };
   return {
+    // Relative asset paths in the build, so it also works from a sub-folder (GitHub Pages).
+    base: command === "build" ? "./" : "/",
     plugins: [react(), tailwindcss(), assistantPlugin(env)],
     // dist-share holds the shareable build; watching its video crashed the watcher on Windows.
     server: { port: 5173, watch: { ignored: ["**/dist-share/**"] } },

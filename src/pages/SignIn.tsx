@@ -193,6 +193,23 @@ export function SignInPage() {
                 {created === "reset" ? "Password reset. Log in with your new password." : "Account created. Log in with your new password."}
               </p>
             ) : null}
+            <div className="login-quick" role="group" aria-label="Try the demo">
+              {(Object.keys(PROFILES) as Role[]).map((role) => (
+                <Button
+                  key={role}
+                  variant={role === "student" ? "primary" : "secondary"}
+                  icon={role === "student" ? "graduation" : "home"}
+                  disabled={!state.profiles[PROFILES[role].id]}
+                  onClick={() => enter(PROFILES[role].id)}
+                >
+                  Try the demo {role}
+                </Button>
+              ))}
+            </div>
+            <p className="login-quick-note">
+              Opens {PROFILES.student.name} or {PROFILES.parent.name} straight away. Accounts you create log in below.
+            </p>
+            <p className="login-or"><span>or log in</span></p>
             <Field label="Email" htmlFor="login-email">
               <input
                 id="login-email"
